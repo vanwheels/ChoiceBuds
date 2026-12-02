@@ -14,8 +14,6 @@
  * This is every item any regulation allows, not one regulation's pool:
  * which regulation added each item lives in config/regulationItems.ts, and
  * utils/pokemonRules.ts's getLegalItems/validateItemLegality scope it.
- * Reg M-D's eight datamined hold items (Choice Band/Specs, Assault Vest,
- * etc.) are listed there but not here yet; see that file's header.
  *
  * Reg M-C (shipped 2026-09-08 6pm PST) added 12 new hold items, re-verified
  * live against the Serebii page above 2026-09-09 (all 12 confirmed present,
@@ -33,20 +31,25 @@
  * needed there).
  */
 export const VGC_HOLD_ITEMS = [
+  'Adrenaline Orb',
   'Air Balloon',
+  'Assault Vest',
   'Big Root',
   'Binding Band',
   'Black Belt',
   'Black Glasses',
   'Bright Powder',
   'Charcoal',
+  'Choice Band',
   'Choice Scarf',
+  'Choice Specs',
   'Damp Rock',
   'Dragon Fang',
   'Eject Button',
   'Electric Seed',
   'Expert Belt',
   'Fairy Feather',
+  'Flame Orb',
   'Focus Band',
   'Focus Sash',
   'Grassy Seed',
@@ -65,6 +68,7 @@ export const VGC_HOLD_ITEMS = [
   'Metal Coat',
   'Metronome',
   'Miracle Seed',
+  'Mirror Herb',
   'Misty Seed',
   'Muscle Band',
   'Mystic Water',
@@ -85,7 +89,9 @@ export const VGC_HOLD_ITEMS = [
   'Soft Sand',
   'Spell Tag',
   'Terrain Extender',
+  'Toxic Orb',
   'Twisted Spoon',
+  'Weakness Policy',
   'White Herb',
   'Wide Lens',
   'Wise Glasses',

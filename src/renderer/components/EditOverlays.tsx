@@ -83,7 +83,7 @@ export default function EditOverlays({
   megaAbilityOverride,
 }: EditOverlaysProps) {
   const {
-    items,
+    getItems,
     getItemData,
     getAbilityData,
     getMoveData,
@@ -317,14 +317,15 @@ export default function EditOverlays({
     [legalAbilities, abilityPercentByName],
   );
   // Items aren't species-legality-filtered like moves/abilities (any item can
-  // be held), so this sorts the full `items` list from gameDataState rather
-  // than a per-species legal subset.
+  // be held), only regulation-filtered. Keyed on balanceRegulation, not
+  // rulesetId: the Box has no regulation of its own and gets the latest
+  // pool, per docs/investigations/reg-m-d.md §7.
   const sortedItems = useMemo(
     () =>
-      [...items].sort(
+      getItems(balanceRegulation).sort(
         (a, b) => (itemPercentByName[b.name] ?? -1) - (itemPercentByName[a.name] ?? -1),
       ),
-    [items, itemPercentByName],
+    [getItems, balanceRegulation, itemPercentByName],
   );
 
   // Resets sprite-failed flags and clears stale item data the moment

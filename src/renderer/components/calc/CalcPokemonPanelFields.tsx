@@ -104,9 +104,9 @@ export default function CalcPokemonPanelFields({
   );
 
   // Synchronous cache-only read (same convention as the item/ability
-  // dropdowns' own usage ranking just below) - gameDataState.items is
-  // already a background-warmed collection covering every VGC-legal item
-  // (see useGameData.ts's own header comment), so this is cold only for the
+  // dropdowns' own usage ranking just below) - useGameData's background
+  // loader warms the item cache for every config/vgcData.ts item, so this
+  // is cold only for the
   // brief window before that first background fetch completes.
   const itemData = state.item ? gameDataState.getCachedItem(state.item) : null;
   const itemFallbackSpriteUrl = state.item ? getItemFallbackSpriteUrl(state.item) : null;

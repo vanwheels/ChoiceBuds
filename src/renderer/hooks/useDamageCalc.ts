@@ -32,6 +32,7 @@ import { Generations, toID } from '@smogon/calc';
 import type { StatsTable, NatureName } from '@smogon/calc/dist/data/interface';
 import {
   validateSpeciesLegality,
+  getLegalItems,
   ALL_REGULATION_IDS,
   type RegulationId,
 } from '../utils/pokemonRules';
@@ -40,7 +41,6 @@ import { resolveCalcSpecies } from '../utils/championsStats';
 import { resolveAutoField } from '../utils/calcAutoField';
 import { useCalcLegalOptions, type CalcLegalOptions } from './useCalcLegalOptions';
 import { getMegaAbility } from '../config/megaAbilities';
-import { VGC_ITEMS } from '../config/vgcData';
 import type { UseGameDataReturn } from './useGameData';
 import {
   getNatureStatEffect,
@@ -157,9 +157,9 @@ export function useDamageCalc(
     [gen, regulationId],
   );
   const moveOptions = useMemo(() => [...gen.moves].map((m) => m.name).sort(), [gen]);
-  // Champions pool only; names are @smogon/calc's own spelling (asserted in
-  // useDamageCalc.test.ts) so a pick always resolves in the damage calc.
-  const itemOptions = useMemo(() => [...VGC_ITEMS].sort(), []);
+  // The selected regulation's Champions pool; names are @smogon/calc's own
+  // spelling (asserted in useDamageCalc.test.ts) so a pick always resolves.
+  const itemOptions = useMemo(() => [...getLegalItems(regulationId)].sort(), [regulationId]);
   // Full mainline list, kept for the later "All" section (Calc Item Picker Leg 5).
   const allItemOptions = useMemo(() => [...gen.items].map((i) => i.name).sort(), [gen]);
   const abilityOptions = useMemo(() => [...gen.abilities].map((a) => a.name).sort(), [gen]);

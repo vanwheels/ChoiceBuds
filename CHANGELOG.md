@@ -5,8 +5,11 @@
 ### New
 - **Teams:** Reg M-D adds 20 more Pokémon: Grumpig, Flygon, Zangoose, Seviper, Kecleon, Regirock, Regice, Registeel, Latias, Latios, Porygon-Z, Regigigas, Cryogonal, Cobalion, Terrakion, Virizion, Regieleki, Regidrago, Grafaiai and Flamigo.
 - **Teams:** Mega Latias and Mega Latios are in. Latiasite and Latiosite are holdable, and the Mega toggle shows Levitate.
+- **Teams:** Reg M-D teams can hold Choice Band, Choice Specs, Assault Vest, Weakness Policy, Toxic Orb, Flame Orb, Adrenaline Orb and Mirror Herb.
 
 ### Changed
+- **Teams:** The item picker only lists items the team's regulation allows. The Box lists the latest regulation's items.
+- **Calc:** The item picker follows the selected regulation.
 - **Teams:** Validate Team now flags items the team's regulation doesn't allow yet, such as Rocky Helmet on a Reg M-B team, or items that aren't in Champions at all.
 
 ## [0.17.0] - 2026-11-25

@@ -4,7 +4,7 @@
  * services/pokeapiService and cache read/merge/fetch handling to utils/cacheManager
  */
 
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import type {
   GameDataCache,
   MoveData,
@@ -24,7 +24,11 @@ import {
   fetchSpeciesLearnset,
 } from '../services/pokeapiService';
 import { fetchChampionsUsage, normalizeUsageCacheKey } from '../services/championsBattleData';
-import { normalizeSlug, type RegulationId } from '../utils/pokemonRules';
+import {
+  normalizeSlug,
+  validateItemLegality,
+  type RegulationId,
+} from '../utils/pokemonRules';
 import {
   readCacheEntry,
   runCachedFetch,
@@ -53,8 +57,10 @@ export interface UseGameDataReturn {
   isLoading: boolean;
   error: string | null;
 
-  // Global legal items collection (VGC_ITEMS enriched with live PokeAPI metadata)
-  items: ItemData[];
+  // The item picker's pool: the items legal in `regulation`
+  // (utils/pokemonRules.ts's validateItemLegality) enriched with cached
+  // PokeAPI metadata. Same required-regulation rule as the getters below.
+  getItems: (regulation: RegulationId) => ItemData[];
 
   // Every move/ability/learnset getter takes the regulation whose balance
   // patches to apply (config/championsRegulationPatches.ts). Required, not
@@ -445,8 +451,8 @@ export function useGameData(): UseGameDataReturn {
   );
 
   /**
-   * The true global items collection: every VGC-legal item (config/vgcData.ts),
-   * enriched with live PokeAPI metadata as each entry is fetched and cached.
+   * Every item legal in `regulation`, in config/vgcData.ts's order, enriched
+   * with live PokeAPI metadata as each entry is fetched and cached.
    *
    * Reads the raw cache entry directly rather than through getCachedItem -
    * that helper deliberately treats a spriteUrl-less entry (including the
@@ -457,12 +463,15 @@ export function useGameData(): UseGameDataReturn {
    * effect's own "still shows up and is selectable, just without a sprite"
    * comment - any cached entry, placeholder or not, belongs in this list.
    */
-  const items = useMemo((): ItemData[] => {
-    if (!cache) return [];
-    return VGC_ITEMS.map((itemName) =>
-      readCacheEntry(cache.items, normalizeNameForAPI(itemName)),
-    ).filter((item): item is ItemData => item !== null);
-  }, [cache]);
+  const getItems = useCallback(
+    (regulation: RegulationId): ItemData[] => {
+      if (!cache) return [];
+      return VGC_ITEMS.filter((itemName) => validateItemLegality(itemName, regulation))
+        .map((itemName) => readCacheEntry(cache.items, normalizeNameForAPI(itemName)))
+        .filter((item): item is ItemData => item !== null);
+    },
+    [cache],
+  );
 
   /**
    * Background-load every VGC-legal item once the cache is ready, so the
@@ -541,7 +550,7 @@ export function useGameData(): UseGameDataReturn {
     isInitialized,
     isLoading,
     error,
-    items,
+    getItems,
     getMoveData,
     getCachedMove,
     getItemData,

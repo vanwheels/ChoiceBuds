@@ -161,9 +161,7 @@ const LEGAL_ITEM_SLUGS: Record<RegulationId, Set<string>> = {
 
 /**
  * Every item legal in `rulesetId` (hold items, Mega Stones, berries), as
- * display names. Includes items vgcData.ts's VGC_ITEMS doesn't list yet
- * (Reg M-D's datamined hold items), so callers needing item metadata must
- * handle a name with no cache entry.
+ * display names.
  */
 export function getLegalItems(rulesetId: RegulationId): readonly string[] {
   return LEGAL_ITEMS[rulesetId];

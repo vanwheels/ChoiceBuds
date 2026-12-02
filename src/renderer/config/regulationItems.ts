@@ -20,10 +20,7 @@
  * - M-C: Serebii's items page, verified 2026-09-09 (see vgcData.ts's
  *   header): 12 hold items and 6 Mega Stones.
  * - M-D: datamine batch 1, final per Vanny 2026-12-01 (reg-m-d.md §9), plus
- *   §3's Heatranite and Tatsugirinite. The eight hold items aren't in
- *   vgcData.ts's VGC_HOLD_ITEMS yet; TODO.md's Item Legality Wiring leg adds
- *   them there along with the regulation-filtered picker, so they can't
- *   appear in an M-C picker first.
+ *   §3's Heatranite and Tatsugirinite.
  *
  * No regulation has added or removed berries, and none bans an item.
  */

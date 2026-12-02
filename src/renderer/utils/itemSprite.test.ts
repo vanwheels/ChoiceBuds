@@ -3,23 +3,29 @@ import { VGC_ITEMS, VGC_MEGA_STONES } from '../config/vgcData';
 import { getItemFallbackSpriteUrl, getItemSpriteUrl } from './itemSprite';
 
 // Hold items and berries whose PokeAPI sprite file (sprites/items/<slug>.png)
-// was confirmed to exist on 2026-10-27. A new VGC_ITEMS entry isn't here until
+// was confirmed to exist on 2026-10-27 (Reg M-D's eight hold items on
+// 2026-12-01). A new VGC_ITEMS entry isn't here until
 // someone checks PokeAPI for it, so it fails the coverage test below instead
 // of silently shipping a blank picker icon.
 const POKEAPI_SPRITE_VERIFIED: ReadonlySet<string> = new Set([
+  'Adrenaline Orb',
   'Air Balloon',
+  'Assault Vest',
   'Big Root',
   'Binding Band',
   'Black Belt',
   'Black Glasses',
   'Bright Powder',
   'Charcoal',
+  'Choice Band',
   'Choice Scarf',
+  'Choice Specs',
   'Damp Rock',
   'Dragon Fang',
   'Eject Button',
   'Electric Seed',
   'Expert Belt',
+  'Flame Orb',
   'Focus Band',
   'Focus Sash',
   'Grassy Seed',
@@ -37,6 +43,7 @@ const POKEAPI_SPRITE_VERIFIED: ReadonlySet<string> = new Set([
   'Metal Coat',
   'Metronome',
   'Miracle Seed',
+  'Mirror Herb',
   'Misty Seed',
   'Muscle Band',
   'Mystic Water',
@@ -57,7 +64,9 @@ const POKEAPI_SPRITE_VERIFIED: ReadonlySet<string> = new Set([
   'Soft Sand',
   'Spell Tag',
   'Terrain Extender',
+  'Toxic Orb',
   'Twisted Spoon',
+  'Weakness Policy',
   'White Herb',
   'Wide Lens',
   'Wise Glasses',

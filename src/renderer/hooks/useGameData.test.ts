@@ -3,7 +3,8 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 import { useGameData } from './useGameData';
 import { VGC_ITEMS } from '../config/vgcData';
 import { NEVER_EXPIRES } from '../utils/cacheExpiry';
-import { LATEST_REGULATION_ID } from '../utils/pokemonRules';
+import { LATEST_REGULATION_ID, type RegulationId } from '../utils/pokemonRules';
+import { REG_MD_ADDED_HOLD_ITEMS } from '../config/regulationItems';
 import type {
   AbilityData,
   ChampionsUsageEntry,
@@ -316,8 +317,27 @@ describe('useGameData', () => {
       // marker, so a later launch keeps retrying it against PokeAPI) but
       // still belongs in the picker's item list - see the background-load
       // effect's "still shows up and is selectable" comment.
-      expect(result.current.items.length).toBe(VGC_ITEMS.length);
-      expect(result.current.items.every((item) => item.spriteUrl === '')).toBe(true);
+      const items = result.current.getItems(LATEST_REGULATION_ID);
+      expect(items.length).toBe(VGC_ITEMS.length);
+      expect(items.every((item) => item.spriteUrl === '')).toBe(true);
+    });
+
+    it("limits getItems to the regulation's legal pool", async () => {
+      const { result } = renderHook(() => useGameData());
+      await waitFor(() => expect(result.current.isInitialized).toBe(true));
+      await waitFor(() =>
+        expect(Object.keys(result.current.cache?.items ?? {}).length).toBe(VGC_ITEMS.length),
+      );
+
+      const names = (regulation: RegulationId) =>
+        result.current.getItems(regulation).map((item) => item.name);
+      const regMdHoldItems = REG_MD_ADDED_HOLD_ITEMS.map(normalizeNameForAPI);
+      for (const slug of regMdHoldItems) {
+        expect(names('REG-MC')).not.toContain(slug);
+        expect(names('REG-MD')).toContain(slug);
+      }
+      expect(names('REG-MC')).toContain('rocky-helmet');
+      expect(names('REG-MB')).not.toContain('rocky-helmet');
     });
   });
 

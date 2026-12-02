@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useDamageCalc } from './useDamageCalc';
 import type { UseGameDataReturn } from './useGameData';
-import type { RegulationId } from '../utils/pokemonRules';
+import { getLegalItems, type RegulationId } from '../utils/pokemonRules';
 import { VGC_ITEMS } from '../config/vgcData';
 
 const ZERO_STATS = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
@@ -28,7 +28,7 @@ function setup(
     isInitialized: true,
     isLoading: false,
     error: null,
-    items: [],
+    getItems: vi.fn().mockReturnValue([]),
     getMoveData: vi.fn(),
     getCachedMove: vi.fn(),
     getItemData: vi.fn(),
@@ -131,16 +131,28 @@ describe('useDamageCalc', () => {
     expect(result.current.natureOptions).toEqual([...result.current.natureOptions].sort());
   });
 
-  it('itemOptions is exactly the Champions pool, and every entry exists in @smogon/calc', () => {
+  it("itemOptions is exactly the selected regulation's Champions pool", () => {
     const { result } = setup();
 
-    expect(result.current.itemOptions).toHaveLength(VGC_ITEMS.length);
+    expect(result.current.itemOptions).toEqual([...getLegalItems('REG-MB')].sort());
     expect(result.current.itemOptions).not.toContain('Choice Band');
+    expect(result.current.itemOptions).not.toContain('Rocky Helmet');
+
+    act(() => result.current.setRegulationId('REG-MD'));
+
+    expect(result.current.itemOptions).toEqual([...getLegalItems('REG-MD')].sort());
+    expect(result.current.itemOptions).toContain('Choice Band');
+    expect(result.current.itemOptions).toContain('Mirror Herb');
+    expect(result.current.itemOptions).toHaveLength(VGC_ITEMS.length);
+  });
+
+  it('every Champions item exists in @smogon/calc', () => {
+    const { result } = setup({}, 'REG-MD');
+
     const missing = result.current.itemOptions.filter(
       (name) => !result.current.allItemOptions.includes(name),
     );
     expect(missing).toEqual([]);
-    expect(result.current.allItemOptions).toContain('Choice Band');
   });
 
   it('setPokemon1/setPokemon2 merge a partial update without disturbing other fields', () => {
