@@ -146,6 +146,12 @@ Entries prior to this file's oldest are in:
   boundary - named with the milestone slug since it overlaps the
   2026-11-24 archive above)
 
+## [Stale Globally Removed Moves] — Leg 1 (2026-12-02)
+
+Removed 20 moves from `GLOBALLY_REMOVED_MOVES` that species in Showdown's
+`champions` mod still learn. A new test now checks the list against a saved
+snapshot of the mod's learnsets. See commit bd5149b.
+
 ## [Calc Forme Toggle Legality] — Leg 1 (2026-12-02)
 
 The calc's forme toggle now drops stat formes the selected regulation bans,
