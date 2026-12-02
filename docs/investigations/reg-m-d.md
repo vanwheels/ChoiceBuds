@@ -30,6 +30,9 @@ datamine Vanny relayed (§9), and needs a Serebii re-check after launch.
 | D1 | smogon/pokemon-showdown `data/pokedex.ts`, `data/items.ts` (master) | 2026-11-24 |
 | D2 | `@smogon/calc` in node_modules, `dist/data/items.js`/`species.js` | 2026-11-24 |
 | DM1 | Pre-launch datamine, relayed by Vanny (§9) | 2026-12-01 |
+| GD | Launch game data diff, [`reg-m-d-game-data-diff.txt`](reg-m-d-game-data-diff.txt), from Vanny, "reliable" (§10) | 2026-12-02 |
+| S8 | serebii.net/pokemonchampions/rankedbattle/seasonm-9.shtml; regulationm-d.shtml and pokedex-champions/{tatsugiri,greninja,latias,latios} re-read | 2026-12-02 |
+| D3 | smogon/pokemon-showdown `data/mods/champions/learnsets.ts`, `moves.ts`, `abilities.ts` at master after 273d6e767 ("Implement Champions v1.3.0 data") and d5a4a8f1e (balance changes) | 2026-12-02 |
 
 Showdown's `data/mods/champions/` has no M-D changes yet. Its last commit
 was 2026-11-15, Last Resort. No source returned a 404 except
@@ -247,18 +250,59 @@ Latiosite. This contradicts S3/S5 (no items) and `vgcData.ts`'s header
   reachable from the calc's item picker. The orbs and Mirror Herb have
   no damage effect at selection time.
 
+## 10. Launch-day data (GD, S8, D3; 2026-12-02)
+
+GD is the game's own version diff: 32 new entries with full stats,
+abilities and movepools, plus 47 changed entries (the §5 additions,
+listed per form including Megas and Castform/Rotom forms). It supersedes
+DM1 where they differ:
+
+- **Mega Tatsugiri's ability is Special Order**, not Premium Grade
+  (GD, all three Megas; Serebii's Mega Tatsugiri entry agrees, effect
+  "Sp. Atk +1 stage on entering battle"). Applied: `megaAbilities.ts`,
+  `onSwitchInAbilities.ts`.
+- **Greninja (Battle Bond) is a Reg M-D addition** (GD `0658001`, S8's
+  regulation table). This reverses DM1's "Ash-Greninja is out": it's the
+  Battle Bond form, not Ash-Greninja (no form change; Serebii: "+1 Atk,
+  SpA and Spe once per battle on a KO", and it can Mega Evolve into Mega
+  Greninja). Its movepool equals base Greninja's (D3 `greninjabond: {}`
+  inherits Greninja's). Showdown id `Greninja-Bond`. Not yet applied:
+  TODO.md's Greninja Battle Bond Legality leg.
+- **Mega Latias/Latios are Levitate**, stats mainline. Every new entry's
+  stats and abilities match mainline, so no stat/ability overrides apply.
+- **Movepools.** GD lists each new species' full Champions movepool, and
+  Megas and Tatsugiri's forms share their base's list. After dropping
+  GD's entries that are in `GLOBALLY_REMOVED_MOVES` (Poison Tail,
+  Astonish, Camouflage, Metal Claw, Double Kick, Tera Blast, Splash:
+  learnset-table leftovers no species can use in Champions), GD matches
+  D3's learnsets exactly for all 24 species. Not yet applied: TODO.md
+  Leg 17.
+- **Changed entries.** D3's learnset diff over pre-M-D species is exactly
+  GD's changed list, which matches §5's dated additions (already applied).
+  D3's balance-change moves match §4, and its Flash Fire change matches §6.
+- **Seasons.** M-9 runs 2026-12-02 to 2027-01-06 (S8). Applied.
+- **Items.** S8's regulation page lists DM1's eight items as new. Mega
+  Stone spellings for Heatran/Tatsugiri/Latias/Latios still aren't on
+  Serebii's items page.
+- **Stale removed-moves rows (pre-existing).** Ten moves in
+  `GLOBALLY_REMOVED_MOVES` already had learners in D3 before M-D (Slash
+  with 36, plus Milk Drink, Drum Beating, Court Change, Pyro Ball,
+  Overdrive, Shift Gear, Zing Zap, Jaw Lock, Glaive Rush). Nine more
+  gained M-D learners (Magma Storm, Crush Grip, Mist Ball, Luster Purge,
+  Conversion, Thunder Cage, Dragon Energy, Doodle, Order Up). Tracked in
+  TODO.md.
+
 ## Gaps to close after launch (~2026-12-02)
 
-1. ~~The other 21 Reg M-D species~~: 20 named by DM1 (§9), final per
-   Vanny (2026-12-01). No 24th species; Ash-Greninja is out.
-2. The M-D season rows (M-9 onward, three seasons per S4).
-3. ~~Mega Tatsugiri's ability name~~: Premium Grade (Vanny, 2026-11-24).
-   Still confirm the spelling against Serebii once it's listed.
+1. ~~The other 21 Reg M-D species~~: 20 named by DM1 (§9), plus
+   Greninja (Battle Bond) per GD (§10).
+2. ~~The M-D season rows~~: M-9 added (§10). M-10/M-11 not published yet.
+3. ~~Mega Tatsugiri's ability name~~: Special Order (GD, §10).
 4. Heatranite and Tatsugirinite on S7, to confirm the provisional spelling.
 5. A Bulbapedia cross-check of everything above, once its pages are
    reachable.
-6. Showdown's `champions` mod, once M-D lands there, to cross-check the S5
-   balance changes.
-7. Latiasite/Latiosite spelling against S7, and Mega Latias/Latios's
-   abilities against Showdown's `champions` mod (TODO.md Leg 17).
+6. ~~Showdown's `champions` mod cross-check of the S5 balance changes~~:
+   matches (D3, §10).
+7. Latiasite/Latiosite spelling against S7. ~~Mega Latias/Latios's
+   abilities~~: Levitate (GD, §10).
 8. ~~DM1's eight hold items against S7~~: final per Vanny (2026-12-01).

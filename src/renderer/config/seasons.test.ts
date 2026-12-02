@@ -16,7 +16,13 @@ describe('SEASONS', () => {
     expect(getSeasonForDate(Date.parse('2026-11-15'))?.regulation).toBe('Reg M-C');
   });
 
-  it('has no season for dates past M-8 until Reg M-D rows are published', () => {
-    expect(getSeasonForDate(Date.parse('2026-12-02'))).toBeUndefined();
+  it('places M-9 (Dec 2 - Jan 6) under Reg M-D', () => {
+    expect(getSeasonForDate(Date.parse('2026-12-02'))?.id).toBe('M-9');
+    expect(getSeasonForDate(Date.parse('2027-01-05T23:59:59Z'))?.id).toBe('M-9');
+    expect(getSeasonForDate(Date.parse('2026-12-15'))?.regulation).toBe('Reg M-D');
+  });
+
+  it('has no season past M-9 until M-10 is published', () => {
+    expect(getSeasonForDate(Date.parse('2027-01-06'))).toBeUndefined();
   });
 });

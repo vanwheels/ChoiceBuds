@@ -96,19 +96,19 @@ describe('Reg M-D Mega abilities', () => {
     expect(getMegaAbility('heatran-mega')).toBe('Water Compaction');
   });
 
-  it.each(['latias-mega', 'latios-mega'])('gives %s Levitate (provisional)', (slug) => {
+  it.each(['latias-mega', 'latios-mega'])('gives %s Levitate', (slug) => {
     expect(getMegaAbility(slug)).toBe('Levitate');
   });
 
   it.each(['tatsugiri-curly-mega', 'tatsugiri-droopy-mega', 'tatsugiri-stretchy-mega'])(
-    'gives %s Premium Grade',
+    'gives %s Special Order',
     (slug) => {
-      expect(getMegaAbility(slug)).toBe('Premium Grade');
+      expect(getMegaAbility(slug)).toBe('Special Order');
     },
   );
 
-  it('raises Sp. Atk by one stage on switch-in for Premium Grade', () => {
-    expect(getSwitchInEffect('Premium Grade')).toEqual({
+  it('raises Sp. Atk by one stage on switch-in for Special Order', () => {
+    expect(getSwitchInEffect('Special Order')).toEqual({
       kind: 'stat',
       stat: 'spa',
       stages: 1,

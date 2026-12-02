@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+- **Teams:** Mega Tatsugiri's ability is now Special Order, its name in the released game.
+- **Statistics:** Battles from December 2 onward are grouped under Season M-9 (Reg M-D).
+
 ## [0.18.0] - 2026-12-01
 
 A Reg M-D pre-release: the rest of the regulation's roster, Mega Latias and Mega Latios, and regulation-aware item legality.

@@ -84,15 +84,12 @@
  *   confirms all 3: Mega Absol Z -> Sharpness, Mega Garchomp Z -> Levitate,
  *   Mega Lucario Z -> Aura Guard.
  *
- * Group 4 - Reg M-D (pre-launch, sourced in docs/investigations/reg-m-d.md).
- * Mega Heatran -> Water Compaction is confirmed by Serebii. Mega Tatsugiri
- * -> Premium Grade (all three forms) came from Vanny on 2026-11-24, before
- * Serebii filled in the ability. `@smogon/calc` still shows placeholder
- * abilities for both (Flash Fire, Commander), the same stale pattern as
- * Group 3. Re-check the spelling in TODO.md's Reg M-D Post-Launch Re-check.
- * Mega Latias/Latios -> Levitate (datamine batch 1) is mainline's ability,
- * provisional until Showdown's `champions` mod lists them (TODO.md Leg 17),
- * since Champions has changed Mega abilities before.
+ * Group 4 - Reg M-D (sourced in docs/investigations/reg-m-d.md §10).
+ * Mega Heatran -> Water Compaction, Mega Tatsugiri -> Special Order (all
+ * three forms) and Mega Latias/Latios -> Levitate are all confirmed by the
+ * launch-day game data diff and Serebii. `@smogon/calc` still shows
+ * placeholder abilities for Heatran and Tatsugiri (Flash Fire, Commander),
+ * the same stale pattern as Group 3.
  */
 export const MEGA_ABILITIES: Record<string, string> = {
   'abomasnow-mega': 'Snow Warning',
@@ -177,9 +174,9 @@ export const MEGA_ABILITIES: Record<string, string> = {
   'starmie-mega': 'Huge Power',
   'steelix-mega': 'Sand Force',
   'swampert-mega': 'Swift Swim',
-  'tatsugiri-curly-mega': 'Premium Grade',
-  'tatsugiri-droopy-mega': 'Premium Grade',
-  'tatsugiri-stretchy-mega': 'Premium Grade',
+  'tatsugiri-curly-mega': 'Special Order',
+  'tatsugiri-droopy-mega': 'Special Order',
+  'tatsugiri-stretchy-mega': 'Special Order',
   'tyranitar-mega': 'Sand Stream',
   'venusaur-mega': 'Thick Fat',
   'victreebel-mega': 'Innards Out',

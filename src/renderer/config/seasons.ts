@@ -29,8 +29,9 @@
  *
  * M-7/M-8 added 2026-11-24 from Serebii's per-season pages (M-8 ends
  * "December 2nd at 01:59 UTC") - sources in docs/investigations/reg-m-d.md.
- * Reg M-D (from 2026-12-02) has no published season rows yet; add them only
- * once Serebii or Bulbapedia lists them.
+ * M-9 added 2026-12-02 from Serebii's seasonm-9.shtml and regulationm-d.shtml
+ * ("December 2nd 2026 - January 6th 2027"). Reg M-D runs to 2027-03-03 over
+ * three seasons; add M-10/M-11 only once a source publishes their rows.
  */
 
 import type { RegulationLabel } from '../types/pokemon';
@@ -99,6 +100,13 @@ export const SEASONS: SeasonDef[] = [
     regulation: 'Reg M-C',
     start: Date.parse('2026-11-04'),
     end: Date.parse('2026-12-02'),
+  },
+  {
+    id: 'M-9',
+    label: 'M-9',
+    regulation: 'Reg M-D',
+    start: Date.parse('2026-12-02'),
+    end: Date.parse('2027-01-06'),
   },
 ];
 

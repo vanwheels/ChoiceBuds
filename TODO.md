@@ -5,60 +5,88 @@ highest-to-lowest priority within each section.
 
 ## Current Milestone: Reg M-D Update
 
-Resumed 2026-12-01 from its 2026-11-24 deferral, with Legs 1-8 and 10
-done. Datamine batch 1 (`docs/investigations/reg-m-d.md` §9) is final
-per Vanny, 2026-12-01: its 20 species, Mega Latias/Latios and eight
-items are the whole M-D addition, and Ash-Greninja stays out.
+Resumed 2026-12-01 from its 2026-11-24 deferral, with Legs 1-8, 10, 12-16,
+18 and 19 done. Datamine batch 1 (`docs/investigations/reg-m-d.md` §9) is
+final per Vanny, 2026-12-01, except where the launch-day game data diff
+(§10, "reliable" per Vanny 2026-12-02) supersedes it: Mega Tatsugiri's
+ability is Special Order, and Greninja (Battle Bond) is an M-D addition.
 
 Done when:
 - Every Reg M-D change in `docs/investigations/reg-m-d.md` has a source
-  (DM1 counts as final) and is either applied in `config/` or deferred
-  with a TODO.md item, with the post-launch gaps closed.
-- All 23 Reg M-D species are legal in M-D and not M-C, with their Megas,
-  and each has a Champions movepool, reconciled against Showdown's
-  `champions` mod.
+  (DM1 and the §10 game data diff count as final) and is either applied
+  in `config/` or deferred with a TODO.md item, with the post-launch
+  gaps closed.
+- All 23 Reg M-D species plus Greninja (Battle Bond) are legal in M-D and
+  not M-C, with their Megas, and each has its Champions movepool from
+  §10 (which matches Showdown's `champions` mod).
 - Item legality is regulation-scoped: DM1's items and each regulation's
   Mega Stones are legal only from their regulation onward, in import
   validation, the team item picker and the calc.
 - `config/seasons.ts` covers M-D's seasons.
 
-Clause map: line 1 → Legs 12, 13, 16 apply, Leg 9 closes the gaps;
-line 2 → Leg 12 (legality, Megas), Leg 16 (movepools), Leg 17
-(Showdown); line 3 → Leg 13 (import), Leg 14 (picker, calc); line 4 →
-Leg 9. Leg 18 is cap cleanup Leg 14 left behind.
+Clause map: line 1 → Legs 12, 13, 16, 19 apply, Leg 9 closes the gaps;
+line 2 → Leg 12 (legality, Megas), Leg 16 (interim movepools), Leg 17
+(exact movepools), Leg 20 (Greninja Battle Bond); line 3 → Leg 13
+(import), Leg 14 (picker, calc); line 4 → Leg 19 (M-9), Leg 9 (M-10,
+M-11).
 
-Order: Leg 17 needs Leg 16 (done). Leg 18 runs before
-any further leg that touches `useGameData.ts` or `useDamageCalc.ts`.
-Legs 9 and 17 are blocked on outside data.
+Order: Leg 17 runs before Leg 20, so Greninja-Bond's movepool lands on
+the exact-movepool path. Leg 9 is blocked on outside data.
 
 - **[Reg M-D Showdown Movepool Reconcile] — Leg 17** *(Last touched:
-  2026-12-01 · Re-checks: 0)*
-  Blocked: Showdown's `champions` mod has no M-D species learnsets yet
-  (expected within a few days of launch).
-  Diff Leg 16's interim movepools against each species' Showdown
-  `learnsets.ts` entry, the usual method, and apply the differences.
-  M-D species skip the gated hand tables (`championsInterimMovepools.ts`),
-  so corrections need an always-on path or the interim list retired.
-  Also confirm Mega Latias/Latios's abilities from the mod's data.
-  Done check: tests show each of the 23 species' movepool matches its
-  Showdown entry. Full suite passes.
+  2026-12-02 · Re-checks: 0)*
+  Unblocked 2026-12-02: Showdown's mod now has every M-D learnset, and
+  they match the §10 game data diff exactly once `GLOBALLY_REMOVED_MOVES`
+  is filtered out. Replace Leg 16's SV ∪ Z-A interim movepools with the
+  exact lists through an always-on path, since M-D species skip the
+  gated hand tables (`championsInterimMovepools.ts`). Megas and
+  Tatsugiri's forms share their base's list.
+  Done check: tests show each of the 23 species' movepool equals its §10
+  list (e.g. Heatran has Magma Storm, Seviper lacks Poison Tail, Kecleon
+  lacks Astonish). Full suite passes.
   Manual verification: no · Review: no
 
-- **[Reg M-D Post-Launch Re-check] — Leg 9** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  Blocked: Reg M-D launches 2026-12-02; the data isn't published before then.
-  Close the doc's "Gaps to close after launch" list: the M-D season rows
-  (three seasons), the Premium Grade/Heatranite/Tatsugirinite/Latiasite/
-  Latiosite spellings on Serebii, and a Bulbapedia and Showdown
-  `champions`-mod cross-check of the S5 balance changes. DM1's species,
-  Megas and items need no re-confirmation (final per Vanny). Also add
+- **[Greninja Battle Bond Legality] — Leg 20** *(Last touched:
+  2026-12-02 · Re-checks: 0)*
+  §10's game data diff and Serebii's M-D page add Greninja (Battle Bond)
+  in Reg M-D: a separate form with Battle Bond (Gen 9 effect, +1
+  Atk/SpA/Spe once on a KO, no Ash form), base Greninja's movepool, and
+  Mega Evolution into Mega Greninja. Make it legal from M-D only, import
+  Showdown's `Greninja-Bond`, and resolve its PokeAPI slug, sprite, calc
+  species and Greninjite mapping. Check the gender/form rule
+  (`.claude/rules/gender-form-handling.md`) and list every property the
+  form changes before building (`.claude/rules/form-toggle-features.md`).
+  Done check: a `Greninja-Bond` import validates in M-D, fails in M-C,
+  shows Battle Bond and can Mega Evolve; tests cover the legality and
+  parse. Full suite passes.
+  Manual verification: yes (import, card, calc) · Review: yes
+
+- **[Reg M-D Post-Launch Re-check] — Leg 9** *(Last touched: 2026-12-02 ·
+  Re-checks: 1)*
+  Blocked: M-10/M-11 dates, Mega Stone spellings and the VGCPastes M-D
+  tab weren't published on 2026-12-02.
+  Close the doc's remaining "Gaps to close after launch": the M-10/M-11
+  season rows, the Heatranite/Tatsugirinite/Latiasite/Latiosite spellings
+  on Serebii's items page, and a Bulbapedia cross-check. Also add
   `'Reg M-D': 'Champions M-D'` to `services/vgcPastes.ts`'s tab map once
-  the VGCPastes sheet has that tab (absent 2026-11-24).
+  the VGCPastes sheet has that tab.
   Done check: every gap in `docs/investigations/reg-m-d.md` is closed or
   has its own TODO item.
   Manual verification: no · Review: no
 
 ## Unscheduled
+
+- **[Stale Globally Removed Moves] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 0)*
+  `GLOBALLY_REMOVED_MOVES` lists ten moves Showdown's `champions` mod
+  already let species learn before M-D (Slash with 36 learners, Milk
+  Drink, Pyro Ball, Glaive Rush and six other signatures), plus nine M-D
+  signature moves. It only feeds the untagged PokeAPI fallback path, so
+  re-derive it from the current mod. List in
+  `docs/investigations/reg-m-d.md` §10.
+  Done check: a test asserts no listed move has a learner in a saved
+  Showdown learnset fixture. Full suite passes.
+  Manual verification: no · Review: no
 
 - **[Move Effect Chance Text] — Leg 1** *(Last touched: 2026-11-24 ·
   Re-checks: 0)*
