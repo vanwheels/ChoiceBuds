@@ -301,3 +301,11 @@ output. See commit f1926422fba93248efc736e93b6640a0a7bc9014.
 ## [Reg M-D Launch Data Corrections] — Leg 19 (2026-12-02)
 
 Applied the launch-day game data diff (now `docs/investigations/reg-m-d-game-data-diff.txt`): Mega Tatsugiri is Special Order, Season M-9 is in, and its movepools were verified against Showdown's `champions` mod, unblocking Leg 17 and filing Greninja Battle Bond as Leg 20. No manual verification (not required). See commit 8bf8284a6d81db9eeaeba4503c295c72dc01d4e6.
+
+## [Reg M-D Showdown Movepool Reconcile] — Leg 17 (2026-12-02)
+
+The 23 M-D species now take their exact §10 movepools from
+`config/championsRegMdMovepools.ts`, applied always-on at the read boundary,
+and the interim SV ∪ Z-A path is gone. A test parses the game data diff
+directly and checks every species, tagged and untagged. No manual
+verification (not required). See commit f382cc119b3247f31834ca6bfc3f43955d7212d0.
