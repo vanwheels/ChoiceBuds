@@ -1,6 +1,10 @@
-# Changelog
+﻿# Changelog
 
 ## Unreleased
+
+## [0.18.0] - 2026-12-01
+
+A Reg M-D pre-release: the rest of the regulation's roster, Mega Latias and Mega Latios, and regulation-aware item legality.
 
 ### New
 - **Teams:** Reg M-D adds 20 more Pokémon: Grumpig, Flygon, Zangoose, Seviper, Kecleon, Regirock, Regice, Registeel, Latias, Latios, Porygon-Z, Regigigas, Cryogonal, Cobalion, Terrakion, Virizion, Regieleki, Regidrago, Grafaiai and Flamigo.
