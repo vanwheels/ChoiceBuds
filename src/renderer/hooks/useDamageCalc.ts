@@ -82,6 +82,7 @@ export function useDamageCalc(
   const p1Stats = useCalcSideStats(
     gen,
     allSpecies,
+    regulationId,
     pokemon1,
     field.weather,
     field.terrain,
@@ -90,6 +91,7 @@ export function useDamageCalc(
   const p2Stats = useCalcSideStats(
     gen,
     allSpecies,
+    regulationId,
     pokemon2,
     field.weather,
     field.terrain,

@@ -9,6 +9,7 @@ import { toID } from '@smogon/calc';
 import type { Generation, StatsTable } from '@smogon/calc/dist/data/interface';
 import { getFormeFamily, type CalcSpeciesRef, type FormeFamily } from '../utils/calcFormes';
 import { resolveCalcSpecies } from '../utils/championsStats';
+import { validateSpeciesLegality, type RegulationId } from '../utils/pokemonRules';
 import {
   getNatureStatEffect,
   computeBoostedStats,
@@ -31,14 +32,18 @@ export interface CalcSideStats {
 export function useCalcSideStats(
   gen: Generation,
   allSpecies: CalcSpeciesRef[],
+  regulationId: RegulationId,
   pokemon: CalcPokemonState,
   weather: CalcFieldState['weather'],
   terrain: CalcFieldState['terrain'],
   side: CalcSideConditions,
 ): CalcSideStats {
   const formes = useMemo(
-    () => getFormeFamily(allSpecies, pokemon.species),
-    [allSpecies, pokemon.species],
+    () =>
+      getFormeFamily(allSpecies, pokemon.species, (name) =>
+        validateSpeciesLegality(name, regulationId),
+      ),
+    [allSpecies, pokemon.species, regulationId],
   );
   const natureEffect = useMemo(
     () => getNatureStatEffect(gen, pokemon.nature),

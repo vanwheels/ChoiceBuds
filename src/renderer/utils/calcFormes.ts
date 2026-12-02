@@ -75,7 +75,18 @@ export interface FormeFamily {
   megaFormes: string[];
 }
 
-export function getFormeFamily(allSpecies: CalcSpeciesRef[], speciesName: string): FormeFamily {
+/**
+ * The forme family `speciesName` belongs to. `isLegal`, when given, drops
+ * stat formes the selected regulation doesn't allow (@smogon/calc's dex has
+ * Greninja-Ash, Pikachu caps, Totems...), except `speciesName` itself: a
+ * species picked under one regulation stays selectable after switching to
+ * one that bans it, so the toggle never loses the current pick.
+ */
+export function getFormeFamily(
+  allSpecies: CalcSpeciesRef[],
+  speciesName: string,
+  isLegal?: (name: string) => boolean,
+): FormeFamily {
   if (!speciesName) return { root: '', statFormes: [], megaFormes: [] };
 
   const byName = new Map(allSpecies.map((s) => [s.name, s]));
@@ -84,7 +95,10 @@ export function getFormeFamily(allSpecies: CalcSpeciesRef[], speciesName: string
 
   return {
     root,
-    statFormes: family.filter((s) => classify(s.name) === 'other').map((s) => s.name),
+    statFormes: family
+      .filter((s) => classify(s.name) === 'other')
+      .filter((s) => !isLegal || s.name === speciesName || isLegal(s.name))
+      .map((s) => s.name),
     megaFormes: family
       .filter(
         (s) => classify(s.name) === 'mega' && CURATED_MEGA_FORM_SLUGS.has(s.name.toLowerCase()),

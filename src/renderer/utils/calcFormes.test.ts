@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
+import { Generations } from '@smogon/calc';
 import { getFormeFamily, formeDisplayLabel, type CalcSpeciesRef } from './calcFormes';
+import { validateSpeciesLegality, type RegulationId } from './pokemonRules';
 
 const CHARIZARD_FAMILY: CalcSpeciesRef[] = [
   { name: 'Charizard' },
@@ -106,6 +108,47 @@ describe('getFormeFamily', () => {
   it("lists both of Reg M-C's curated Mega formes for the same species (ordinary Mega + Mega Z)", () => {
     const family = getFormeFamily(ALL_SPECIES, 'Absol');
     expect(family.megaFormes).toEqual(['Absol-Mega', 'Absol-Mega-Z']);
+  });
+});
+
+// Against the real @smogon/calc dex and real regulation rosters: the calc's
+// forme toggle offers only formes the selected regulation allows, plus the
+// currently picked species.
+describe('getFormeFamily with a regulation legality filter', () => {
+  const gen = Generations.get(9);
+  const realSpecies: CalcSpeciesRef[] = [...gen.species].map((s) => ({
+    name: s.name,
+    baseSpecies: s.baseSpecies,
+  }));
+  const legalIn = (reg: RegulationId) => (name: string) => validateSpeciesLegality(name, reg);
+
+  it("offers Greninja's toggle as Base/Bond in Reg M-D, never Ash", () => {
+    const family = getFormeFamily(realSpecies, 'Greninja', legalIn('REG-MD'));
+    expect([...family.statFormes].sort()).toEqual(['Greninja', 'Greninja-Bond']);
+    expect(family.statFormes.map((n) => formeDisplayLabel(family.statFormes, n)).sort()).toEqual([
+      'Base',
+      'Bond',
+    ]);
+  });
+
+  it("leaves Greninja with no toggle in Reg M-C (Bond isn't legal yet)", () => {
+    const family = getFormeFamily(realSpecies, 'Greninja', legalIn('REG-MC'));
+    expect(family.statFormes).toEqual(['Greninja']);
+  });
+
+  it('keeps the current species even when the regulation bans it', () => {
+    const family = getFormeFamily(realSpecies, 'Greninja-Bond', legalIn('REG-MC'));
+    expect([...family.statFormes].sort()).toEqual(['Greninja', 'Greninja-Bond']);
+  });
+
+  it('keeps both legal Aegislash stances', () => {
+    const family = getFormeFamily(realSpecies, 'Aegislash-Shield', legalIn('REG-MA'));
+    expect([...family.statFormes].sort()).toEqual(['Aegislash-Blade', 'Aegislash-Shield']);
+  });
+
+  it('is unfiltered without a legality predicate', () => {
+    const family = getFormeFamily(realSpecies, 'Greninja');
+    expect(family.statFormes).toContain('Greninja-Ash');
   });
 });
 

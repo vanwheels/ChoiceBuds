@@ -1,9 +1,10 @@
-﻿# Changelog
+# Changelog
 
 ## Unreleased
 
 ### Fixed
 - **Teams:** Validate Team now flags two forms of the same Pokémon, such as Rotom-Wash and Rotom-Heat or Greninja and Greninja (Battle Bond), under the Species Clause.
+- **Calc:** The forme toggle offers only forms legal in the selected regulation, so Greninja no longer shows Ash-Greninja, and shows Battle Bond only from Reg M-D.
 
 ## [0.19.0] - 2026-12-02
 

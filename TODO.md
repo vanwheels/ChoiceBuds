@@ -50,6 +50,25 @@ Done when:
 
 ## Unscheduled
 
+- **[Default Form Legality Slugs] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 0)*
+  `validateSpeciesLegality` rejects Showdown's bare default-form names
+  Lycanroc, Gourgeist, Toxtricity and Tatsugiri (PokeAPI has only
+  `-midday`/`-average`/`-amped`/`-curly`), so they're missing from the
+  calc's species picker in every regulation and from its forme toggles.
+  Check `SHOWDOWN_FORM_TO_POKEAPI_SLUG` and team validation before mapping.
+  Done check: tests show all four legal where their roster has them.
+  Manual verification: no · Review: no
+
+- **[Calc Forme Toggle Classification] — Leg 1** *(Last touched:
+  2026-12-02 · Re-checks: 0)*
+  `calcFormes.ts`'s header says separately searchable forms aren't
+  toggles, but `classify` puts Rotom's appliances and Tauros-Paldea-Aqua/
+  Blaze/Combat in `statFormes` (their suffixes aren't caught). Decide which
+  families should toggle, then fix the classifier and its tests.
+  Done check: tests pin the decided Rotom and Tauros behavior.
+  Manual verification: yes (calc) · Review: no
+
 - **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 1)*
   Blocked: Mega Stone spellings, Bulbapedia pages and the VGCPastes M-D
