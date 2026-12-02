@@ -146,6 +146,13 @@ Entries prior to this file's oldest are in:
   boundary - named with the milestone slug since it overlaps the
   2026-11-24 archive above)
 
+## [Flaky Regulation Patches Test] — Leg 1 (2026-12-02)
+
+The REG-MD case's two uncached moves sent `getMoveData` to the live PokeAPI,
+so the test's speed depended on the network; it now mocks `fetchMoveData`,
+and a suite run with `fetch` forced to throw showed no other test reaches
+the network. Three consecutive full-suite runs pass. See commit b604a49.
+
 ## [Screenshot & GIF Script] — Leg 1 (2026-10-31)
 
 Added `npm run media` (`scripts/media.mjs`) and a fixed, invented Reg M-A demo
