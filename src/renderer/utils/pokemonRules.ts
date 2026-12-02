@@ -110,11 +110,20 @@ function canonicalizeGenderDivergentSlug(slug: string): string {
  * back to the single 'squawkabilly' legality entry rather than listing all 4,
  * since none of them differ in stats/ability the way Gourgeist's or
  * Lycanroc's varieties do.
+ *
+ * Pyroar is the inverse case: gender is cosmetic, but the roster holds
+ * PokeAPI's 'pyroar-male' resource rather than a bare slug, so bare Showdown
+ * "Pyroar" and every gendered spelling collapse onto that one entry. Unlike
+ * GENDER_DIVERGENT_BASE_SPECIES, a female Pyroar must not map to a
+ * "-female" slug the roster lacks.
  */
 const SQUAWKABILLY_PLUMAGE_RE = /^squawkabilly-(green|blue|yellow|white)-plumage$/;
+const PYROAR_SPELLING_RE = /^pyroar(-(m|f|male|female))?$/;
 
 function canonicalizeCosmeticVariantSlug(slug: string): string {
-  return SQUAWKABILLY_PLUMAGE_RE.test(slug) ? 'squawkabilly' : slug;
+  if (SQUAWKABILLY_PLUMAGE_RE.test(slug)) return 'squawkabilly';
+  if (PYROAR_SPELLING_RE.test(slug)) return 'pyroar-male';
+  return slug;
 }
 
 const REG_MA_SPECIES_SET = new Set(REG_MA_SPECIES.map(normalizeSlug));

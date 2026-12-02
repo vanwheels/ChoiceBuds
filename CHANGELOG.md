@@ -13,6 +13,9 @@
 - **Teams:** Reg M-D's new Pokémon now offer their Scarlet/Violet and Legends Z-A moves until Champions data for them is out, signature moves like Magma Storm included.
 - **Teams:** Validate Team now flags items the team's regulation doesn't allow yet, such as Rocky Helmet on a Reg M-B team, or items that aren't in Champions at all.
 
+### Fixed
+- **Teams:** Validate Team no longer flags a Pyroar imported from Showdown as illegal.
+
 ## [0.17.0] - 2026-11-25
 
 Reg M-D arrives with its new Pokémon, Megas and the December 2 balance changes. Teams on earlier regulations keep their old values.

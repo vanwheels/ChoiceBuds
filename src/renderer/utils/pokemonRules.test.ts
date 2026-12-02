@@ -116,6 +116,15 @@ describe('validateSpeciesLegality', () => {
     expect(validateSpeciesLegality('squawkabilly-white-plumage', 'REG-MC')).toBe(true);
   });
 
+  it('accepts bare and gendered Pyroar spellings from Reg M-B on (cosmetic gender, roster lists only pyroar-male)', () => {
+    for (const spelling of ['Pyroar', 'Pyroar-F', 'Pyroar-M', 'pyroar-female']) {
+      expect(validateSpeciesLegality(spelling, 'REG-MA')).toBe(false);
+      expect(validateSpeciesLegality(spelling, 'REG-MB')).toBe(true);
+      expect(validateSpeciesLegality(spelling, 'REG-MC')).toBe(true);
+      expect(validateSpeciesLegality(spelling, 'REG-MD')).toBe(true);
+    }
+  });
+
   it('rejects a Reg M-C-only species under REG-MB', () => {
     expect(validateSpeciesLegality('rillaboom', 'REG-MB')).toBe(false);
   });
@@ -254,7 +263,7 @@ describe('Reg M-D plumbing', () => {
     'flamigo',
   ];
 
-  it("makes every M-D species legal in REG-MD but not REG-MC", () => {
+  it('makes every M-D species legal in REG-MD but not REG-MC', () => {
     for (const slug of MD_ADDITIONS) {
       expect(validateSpeciesLegality(slug, 'REG-MD'), slug).toBe(true);
       expect(validateSpeciesLegality(slug, 'REG-MC'), slug).toBe(false);

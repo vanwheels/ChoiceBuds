@@ -102,13 +102,9 @@ describe('regulation-scoped item legality', () => {
   });
 
   it('never makes a Mega Stone legal before its species is', () => {
-    // The stone table says bare "pyroar"; the roster only has "pyroar-male",
-    // and validateSpeciesLegality doesn't collapse the two yet (TODO.md's
-    // Pyroar Species Legality Alias item).
-    const rosterSlug = (species: string) => (species === 'pyroar' ? 'pyroar-male' : species);
     const mismatches = MEGA_FORMS.filter(({ item, species }) => {
       const firstLegal = ALL_REGULATION_IDS.find((r) => validateItemLegality(item, r));
-      return !firstLegal || !validateSpeciesLegality(rosterSlug(species), firstLegal);
+      return !firstLegal || !validateSpeciesLegality(species, firstLegal);
     }).map(({ item, species }) => `${item} -> ${species}`);
     expect(mismatches).toEqual([]);
   });
