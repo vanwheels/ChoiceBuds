@@ -2,13 +2,17 @@
 
 ## Unreleased
 
+## [0.19.0] - 2026-12-02
+
+Reg M-D launch-day updates: Greninja (Battle Bond), the new Pokémon's exact Champions moves, and Season M-9.
+
 ### New
-- **Teams:** Greninja (Battle Bond) is legal in Reg M-D. Import it from Showdown as Greninja-Bond. Battle Bond raises Attack, Sp. Atk and Speed once per battle after a KO, and it can still Mega Evolve with Greninjite.
+- **Teams:** Greninja (Battle Bond) is legal in Reg M-D. Import it as Greninja-Bond, and it can still Mega Evolve with Greninjite.
 
 ### Changed
+- **Teams:** Reg M-D's new Pokémon now offer exactly their Champions moves. For example, Seviper no longer offers Poison Tail.
 - **Teams:** Mega Tatsugiri's ability is now Special Order, its name in the released game.
 - **Statistics:** Battles from December 2 onward are grouped under Season M-9 (Reg M-D).
-- **Teams:** Reg M-D's new Pokémon now offer exactly their Champions moves from the released game, replacing the interim Scarlet/Violet and Legends Z-A lists. For example, Seviper no longer offers Poison Tail and Kecleon no longer offers Astonish.
 
 ## [0.18.0] - 2026-12-01
 
