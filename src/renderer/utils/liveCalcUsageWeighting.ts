@@ -40,7 +40,7 @@
  *   single value (at its own usage % if present, or unranked via the
  *   never-empty-axis fallback if not) - there's nothing for usage data to
  *   add or remove either way.
- * - Name matching uses `normalizeSlug()` (same helper `useGameData.ts`'s own
+ * - Name matching uses `normalizeSlug()` (same helper `utils/gameDataReadBoundary.ts`'s
  *   usage-based move/ability sort already uses) rather than exact string
  *   equality, so incidental case/whitespace differences between a ranked
  *   entry's `name` and a candidate string never cause a false "absent from

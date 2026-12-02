@@ -2,7 +2,7 @@
  * Test suite for the Champions movepool corrections applied on top of a
  * species' PokeAPI all-time movepool (see file header). Tests the pure
  * `applyChampionsMovepoolChanges` function directly, independent of the
- * `hasChampionsMoveData` gating in useGameData.ts - `GLOBALLY_REMOVED_MOVES`
+ * `hasChampionsMoveData` gating in utils/gameDataReadBoundary.ts - `GLOBALLY_REMOVED_MOVES`
  * stays real data (covers the Leg 4b findings: the game-wide removal list
  * and the moves it strips that used to be carved out for Floette, see
  * docs/investigations/champions-showdown-mod-audit.md's Leg 4b section),

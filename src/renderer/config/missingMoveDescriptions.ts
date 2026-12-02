@@ -14,7 +14,7 @@
  * a Champions balance difference, so this table is separate from
  * championsMoveOverrides.ts and applies regardless of mode.
  *
- * Applied at the read boundary in useGameData.ts (getCachedMove and the
+ * Applied at the read boundary in utils/gameDataReadBoundary.ts (getCachedMove and the
  * fresh-fetch path), same self-healing precedent as
  * championsMoveOverrides.ts/championsAbilityOverrides.ts - so this
  * self-heals against move data already sitting in a user's

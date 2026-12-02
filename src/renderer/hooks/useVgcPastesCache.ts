@@ -35,11 +35,11 @@ export function useVgcPastesCache(): UseVgcPastesCacheReturn {
   const [error, setError] = useState<string | null>(null);
 
   // Snapshot of what was actually on disk at mount - see useDebouncedWrite.ts's
-  // header and useDatabase.ts/useGameData.ts's identical use of this pattern.
+  // header and useDatabase.ts/useGameDataPersistence.ts's identical use of this pattern.
   const [diskSnapshot, setDiskSnapshot] = useState<string | undefined>(undefined);
 
   // Read the persisted cache from disk on mount (SWR-style, matching
-  // useDatabase.ts/useGameData.ts) - never fetches live on its own, only
+  // useDatabase.ts/useGameDataPersistence.ts) - never fetches live on its own, only
   // ever reads what a prior manual refresh() already wrote.
   useEffect(() => {
     let cancelled = false;

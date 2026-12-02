@@ -5,7 +5,9 @@ Deep-dive split out of `ARCHITECTURE.md`; the summary there links here.
 `CalcPage.tsx` renders the damage calculator: two `CalcMoveGrid`s (one per
 Pokémon) above a shared `CalcResultPanel`, then a 3-column row
 (`CalcPokemonPanel` | `CalcFieldPanel` | `CalcPokemonPanel`). `useDamageCalc.ts`
-wraps `@smogon/calc` and owns both sides' state; `CalcPage.tsx` instantiates
+wraps `@smogon/calc` and owns both sides' state (picker option lists come
+from `useCalcOptions.ts`, each side's derived stats from
+`useCalcSideStats.ts`); `CalcPage.tsx` instantiates
 it (not `App.tsx`) so the engine stays behind the lazy-loaded tab boundary.
 
 - **Result selection**: `useDamageCalc.ts`'s `effectiveSelectedResult` is

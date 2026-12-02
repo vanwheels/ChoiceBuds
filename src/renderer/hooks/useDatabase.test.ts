@@ -171,7 +171,7 @@ describe('useDatabase', () => {
   it('setCacheEntry updates state optimistically even when the underlying debounced write later fails', async () => {
     // The write-through effect no longer gates state on disk success - a
     // failed/rejected write is log-only (see useDebouncedWrite.ts), same
-    // as useGameData.ts's write-through already behaves. The in-memory
+    // as useGameDataPersistence.ts's write-through already behaves. The in-memory
     // cache is the source of truth for the running session; a failed
     // write just means next launch re-fetches whatever didn't persist.
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});

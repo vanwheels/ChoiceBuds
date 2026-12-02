@@ -170,7 +170,7 @@ export default function SpeedTiersPage({
   const [speciesFilter, setSpeciesFilter] = useState('');
   const [speedOverrides, setSpeedOverrides] = useState<Map<string, TeamSpeedOverride>>(new Map());
   const gen = useMemo(() => Generations.get(GEN_NUM), []);
-  // Same construction useDamageCalc.ts uses for its own Calc-tab forme
+  // Same construction useCalcOptions.ts uses for the Calc tab's forme
   // toggles - see TeamPreviewCard.tsx's Mega/stat-forme rows.
   const allSpecies = useMemo(
     () => [...gen.species].map((s) => ({ name: s.name, baseSpecies: s.baseSpecies })),

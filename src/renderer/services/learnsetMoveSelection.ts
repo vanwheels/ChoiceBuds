@@ -35,10 +35,10 @@ function inVersionGroups(entries: PokeAPIMoveEntry[], groups: readonly string[])
  * 2. For Reg M-D's added species, the SV + Z-A interim movepool
  *    (config/championsInterimMovepools.ts).
  * 3. The untagged all-time list, never an empty movepool, so a species
- *    PokeAPI hasn't caught up on stays usable. useGameData.ts layers
+ *    PokeAPI hasn't caught up on stays usable. utils/gameDataReadBoundary.ts layers
  *    config/championsMovepoolChanges.ts's hand corrections on top.
  *
- * `hasChampionsMoveData` is false for both 2 and 3: useGameData.ts uses it
+ * `hasChampionsMoveData` is false for both 2 and 3: useGameData uses it
  * to decide whether the hand corrections apply and to re-fetch until
  * PokeAPI tags the species.
  */

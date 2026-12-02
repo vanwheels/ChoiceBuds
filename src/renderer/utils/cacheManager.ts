@@ -68,7 +68,7 @@ export function createEmptyGameDataCache(): GameDataCache {
 
 /**
  * Migration hook point for GameDataCache - runs once per load (see
- * useGameData.ts's mount effect). No migrations exist yet beyond
+ * useGameDataPersistence.ts's mount effect). No migrations exist yet beyond
  * backfilling schemaVersion and lastSyncedSpeciesNames for a cache written
  * before they existed; a future on-disk shape change bumps
  * GAME_DATA_CACHE_SCHEMA_VERSION and adds its upgrade step here, keyed off

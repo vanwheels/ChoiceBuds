@@ -107,7 +107,7 @@ export interface SpeciesLearnsetEntry {
   // move tags (real per-species data); false when PokeAPI had zero champions-tagged
   // moves for this species yet and `moves` is the untouched all-time fallback list.
   // Drives whether config/championsMovepoolChanges.ts's hand-curated corrections
-  // get applied at the read boundary - see useGameData.ts. Live PokeAPI data is
+  // get applied at the read boundary - see utils/gameDataReadBoundary.ts. Live PokeAPI data is
   // trusted over the hand table whenever it's actually available.
   hasChampionsMoveData: boolean;
   cachedAt: number; // Unix timestamp

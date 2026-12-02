@@ -15,7 +15,9 @@ Deep-dive split out of `ARCHITECTURE.md`; the summary there links here.
   the storage adapter on every mutation), `useDatabase` (PokeAPI species
   cache — entries never expire once cached, see `utils/cacheExpiry.ts`'s
   `NEVER_EXPIRES`), `useGameData` (move/item/ability/learnset/Champions-usage
-  cache — everything except `ChampionsUsageEntry` is likewise permanent),
+  cache — everything except `ChampionsUsageEntry` is likewise permanent; it
+  composes `useGameDataPersistence` for the disk round trip and
+  `useGameDataItems` for the item slice),
   `useInitialSync` (on launch, diffs the legal species roster against
   `GameDataCache.lastSyncedSpeciesNames` and bulk-syncs whatever's missing;
   gates the app behind a `LoadingScreen` — this plus Champions usage's 5-day
@@ -48,7 +50,7 @@ Deep-dive split out of `ARCHITECTURE.md`; the summary there links here.
   through the `useDatabase` cache getter/setter.
 - `src/renderer/config/` — static lookup tables only (type/move/ability data,
   VGC legality lists, theme maps, Champions balance-patch overrides applied
-  at the read boundary in `useGameData.ts`: `championsMoveOverrides.ts`,
+  at `useGameData`'s read boundary via `utils/gameDataReadBoundary.ts`: `championsMoveOverrides.ts`,
   `championsAbilityOverrides.ts`, `championsMovepoolChanges.ts`;
   `missingMoveDescriptions.ts` fills PokeAPI's own description gaps at the
   same read boundary, same pattern, different reason). Those tables apply

@@ -154,7 +154,7 @@ describe('useGameData', () => {
 
   it('does not rewrite a cache loaded unchanged from disk, even after the debounce window elapses', async () => {
     // Every VGC_ITEMS entry needs a cache hit (real spriteUrl) so the
-    // background item-sync effect (see useGameData.ts) finds nothing
+    // background item-sync effect (see useGameDataItems.ts) finds nothing
     // missing to fetch/fallback-fill - otherwise that unrelated effect's
     // own legitimate mutation would fire a write and mask what this test
     // is actually checking.

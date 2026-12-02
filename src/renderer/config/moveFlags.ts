@@ -71,7 +71,7 @@ export function getMoveFlags(normalizedMoveName: string): MoveFlagKey[] {
   return [...new Set([...base, ...added])];
 }
 
-/** Applied at the same read boundary as the Champions overrides (useGameData.ts) - see that file. */
+/** Applied at the same read boundary as the Champions overrides (utils/gameDataReadBoundary.ts) - see that file. */
 export function applyMoveFlags(move: MoveData): MoveData {
   return { ...move, flags: getMoveFlags(move.name) };
 }

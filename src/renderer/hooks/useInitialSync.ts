@@ -2,7 +2,7 @@
  * useInitialSync Hook - First-Launch / Regulation-Delta Bulk Data Sync
  * Drives the LoadingScreen: whenever the legal species roster contains
  * species not yet in GameDataCache.lastSyncedSpeciesNames (see
- * useGameData.ts) - which on a fresh install is the entire legal roster of
+ * useGameDataPersistence.ts) - which on a fresh install is the entire legal roster of
  * the latest regulation (utils/pokemonRules.ts's LATEST_REGULATION_ID), and
  * after that is only species a future regulation update adds - OR a species
  * that flag claims is already synced but has no real pokeapi-cache.json
@@ -22,7 +22,7 @@
  * getMoveData/getAbilityData (useGameData.ts) already check their own cache
  * before fetching, so a move known by 40 species is only ever fetched once.
  * Item metadata (name/category/description/spriteUrl) is fetched by
- * useGameData's own background effect, not here - this hook only needs to
+ * useGameDataItems.ts's background effect (via useGameData), not here - this hook only needs to
  * wait on getItemData per item to know each one's spriteUrl before it can
  * download the actual sprite image bytes.
  *

@@ -6,7 +6,7 @@
  * whether they can be superseded:
  *
  * - applyChampionsMovepoolChanges: only for species PokeAPI hasn't tagged
- *   yet (`hasChampionsMoveData === false`, gated in useGameData.ts). Applying
+ *   yet (`hasChampionsMoveData === false`, gated in utils/gameDataReadBoundary.ts). Applying
  *   it to tagged species introduced errors PokeAPI already had right.
  *   Data: championsGloballyRemovedMoves.ts, championsSpeciesMovepoolChanges.ts.
  *   Species on an interim movepool (championsInterimMovepools.ts) skip it.

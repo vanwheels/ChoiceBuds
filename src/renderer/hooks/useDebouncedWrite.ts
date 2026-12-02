@@ -1,6 +1,6 @@
 /**
  * useDebouncedWrite - shared trailing-edge debounce for a write-through
- * persistence effect. Extracted so useGameData.ts and useDatabase.ts can
+ * persistence effect. Extracted so useGameDataPersistence.ts and useDatabase.ts can
  * share one implementation instead of duplicating the same setTimeout/
  * cleanup dance - see docs/investigations/app-lag-investigation.md for why
  * this exists: both hooks were persisting their entire cache object to

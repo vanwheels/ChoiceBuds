@@ -21,41 +21,31 @@
  *
  * The actual calc engine (state factories, boost/stat-multiplier math,
  * buildPokemon/computeSideResults) lives in utils/damageCalcEngine.ts, kept
- * pure and React-free so it's independently unit-testable - this file only
- * owns the state and re-exports the engine's types/constants so existing
+ * pure and React-free so it's independently unit-testable; the option lists
+ * live in useCalcOptions.ts and each side's derived stats in
+ * useCalcSideStats.ts - this file only owns the state and re-exports the engine's types/constants so existing
  * `from '../../hooks/useDamageCalc'` imports across the calc components
  * keep working unchanged.
  */
 
-import { useCallback, useMemo, useState } from 'react';
-import { Generations, toID } from '@smogon/calc';
-import type { StatsTable, NatureName } from '@smogon/calc/dist/data/interface';
-import {
-  validateSpeciesLegality,
-  getLegalItems,
-  ALL_REGULATION_IDS,
-  type RegulationId,
-} from '../utils/pokemonRules';
-import { getFormeFamily, type FormeFamily } from '../utils/calcFormes';
-import { resolveCalcSpecies } from '../utils/championsStats';
+import { useMemo, useState } from 'react';
+import { ALL_REGULATION_IDS, type RegulationId } from '../utils/pokemonRules';
 import { resolveAutoField } from '../utils/calcAutoField';
-import { useCalcLegalOptions, type CalcLegalOptions } from './useCalcLegalOptions';
+import { useCalcLegalOptions } from './useCalcLegalOptions';
+import { useCalcOptions } from './useCalcOptions';
+import { useCalcSideStats } from './useCalcSideStats';
 import { getMegaAbility } from '../config/megaAbilities';
 import type { UseGameDataReturn } from './useGameData';
+import type { SelectedResultRef, UseDamageCalcReturn } from './useDamageCalc.types';
 import {
-  getNatureStatEffect,
-  getCalcMoveType,
   defaultPokemonState,
   defaultFieldState,
-  computeBoostedStats,
   computeEffectiveSpeed,
   computeSideResults,
-  type NatureStatEffect,
   type CalcMoveSlot,
   type CalcPokemonState,
   type CalcSideConditions,
   type CalcFieldState,
-  type CalcMoveResultEntry,
 } from '../utils/damageCalcEngine';
 
 export {
@@ -74,63 +64,7 @@ export type {
   CalcMoveResultEntry,
 } from '../utils/damageCalcEngine';
 
-const GEN_NUM = 9;
-
-export interface SelectedResultRef {
-  side: 'p1' | 'p2';
-  index: number;
-}
-
-export interface UseDamageCalcReturn {
-  regulationId: RegulationId;
-  setRegulationId: (id: RegulationId) => void;
-  pokemon1: CalcPokemonState;
-  pokemon2: CalcPokemonState;
-  setPokemon1: (updates: Partial<CalcPokemonState>) => void;
-  setPokemon2: (updates: Partial<CalcPokemonState>) => void;
-  setPokemon1Move: (index: number, updates: Partial<CalcMoveSlot>) => void;
-  setPokemon2Move: (index: number, updates: Partial<CalcMoveSlot>) => void;
-  field: CalcFieldState;
-  setField: (updates: Partial<Pick<CalcFieldState, 'gameType' | 'weather' | 'terrain'>>) => void;
-  setPokemon1Side: (updates: Partial<CalcSideConditions>) => void;
-  setPokemon2Side: (updates: Partial<CalcSideConditions>) => void;
-  speciesOptions: string[];
-  itemOptions: string[];
-  /** Every item @smogon/calc knows, not just the Champions pool in `itemOptions`. */
-  allItemOptions: string[];
-  abilityOptions: string[];
-  natureOptions: NatureName[];
-  /** A move's calc type (e.g. "Fire"), or null if unknown - drives move-row type coloring. */
-  getMoveType: (moveName: string) => string | null;
-  /** Every calc move name - the pickers' unrestricted pool; the per-side lists below are the species-legal subset (or this same list while unresolved). */
-  moveOptions: string[];
-  pokemon1MoveOptions: string[];
-  pokemon2MoveOptions: string[];
-  /** Per-side species-legal moves/abilities (empty until the learnset resolves) - sort first in the pickers. */
-  pokemon1Legal: CalcLegalOptions;
-  pokemon2Legal: CalcLegalOptions;
-  pokemon1Formes: FormeFamily;
-  pokemon2Formes: FormeFamily;
-  pokemon1BaseStats: StatsTable | null;
-  pokemon2BaseStats: StatsTable | null;
-  pokemon1BoostedStats: StatsTable | null;
-  pokemon2BoostedStats: StatsTable | null;
-  pokemon1NatureEffect: NatureStatEffect;
-  pokemon2NatureEffect: NatureStatEffect;
-  pokemon1Speed: number | null;
-  pokemon2Speed: number | null;
-  p1Results: CalcMoveResultEntry[];
-  p2Results: CalcMoveResultEntry[];
-  selectedResult: SelectedResultRef | null;
-  setSelectedResult: (ref: SelectedResultRef | null) => void;
-  /** `selectedResult` once a move's been clicked, otherwise the faster side's
-   * highest-damaging move (Calc Auto Damage-Roll Display) - what the move
-   * grids/result panel should actually render as "selected", so a manual
-   * click always wins over the auto pick without needing an effect to
-   * reconcile the two. */
-  effectiveSelectedResult: SelectedResultRef | null;
-  selectedEntry: CalcMoveResultEntry | null;
-}
+export type { SelectedResultRef, UseDamageCalcReturn } from './useDamageCalc.types';
 
 export function useDamageCalc(
   gameDataState: UseGameDataReturn,
@@ -142,86 +76,27 @@ export function useDamageCalc(
   const [field, setFieldState] = useState<CalcFieldState>(defaultFieldState);
   const [selectedResult, setSelectedResult] = useState<SelectedResultRef | null>(null);
 
-  const gen = useMemo(() => Generations.get(GEN_NUM), []);
-  const allSpecies = useMemo(
-    () => [...gen.species].map((s) => ({ name: s.name, baseSpecies: s.baseSpecies })),
-    [gen],
-  );
+  const options = useCalcOptions(regulationId);
+  const { gen, allSpecies, moveOptions, abilityOptions } = options;
 
-  const speciesOptions = useMemo(
-    () =>
-      [...gen.species]
-        .map((s) => s.name)
-        .filter((name) => validateSpeciesLegality(name, regulationId))
-        .sort(),
-    [gen, regulationId],
+  const p1Stats = useCalcSideStats(
+    gen,
+    allSpecies,
+    pokemon1,
+    field.weather,
+    field.terrain,
+    field.pokemon1Side,
   );
-  const moveOptions = useMemo(() => [...gen.moves].map((m) => m.name).sort(), [gen]);
-  // The selected regulation's Champions pool; names are @smogon/calc's own
-  // spelling (asserted in useDamageCalc.test.ts) so a pick always resolves.
-  const itemOptions = useMemo(() => [...getLegalItems(regulationId)].sort(), [regulationId]);
-  // Full mainline list, kept for the later "All" section (Calc Item Picker Leg 5).
-  const allItemOptions = useMemo(() => [...gen.items].map((i) => i.name).sort(), [gen]);
-  const abilityOptions = useMemo(() => [...gen.abilities].map((a) => a.name).sort(), [gen]);
-  const getMoveType = useCallback(
-    (moveName: string) => getCalcMoveType(gen, moveName, regulationId),
-    [gen, regulationId],
+  const p2Stats = useCalcSideStats(
+    gen,
+    allSpecies,
+    pokemon2,
+    field.weather,
+    field.terrain,
+    field.pokemon2Side,
   );
-  const natureOptions = useMemo(
-    () => [...gen.natures].map((n) => n.name).sort() as NatureName[],
-    [gen],
-  );
-
-  const pokemon1Formes = useMemo(
-    () => getFormeFamily(allSpecies, pokemon1.species),
-    [allSpecies, pokemon1.species],
-  );
-  const pokemon2Formes = useMemo(
-    () => getFormeFamily(allSpecies, pokemon2.species),
-    [allSpecies, pokemon2.species],
-  );
-
-  const pokemon1NatureEffect = useMemo(
-    () => getNatureStatEffect(gen, pokemon1.nature),
-    [gen, pokemon1.nature],
-  );
-  const pokemon2NatureEffect = useMemo(
-    () => getNatureStatEffect(gen, pokemon2.nature),
-    [gen, pokemon2.nature],
-  );
-
-  const pokemon1Speed = useMemo(
-    () => computeEffectiveSpeed(gen, pokemon1, field.weather, field.terrain, field.pokemon1Side),
-    [gen, pokemon1, field.weather, field.terrain, field.pokemon1Side],
-  );
-  const pokemon2Speed = useMemo(
-    () => computeEffectiveSpeed(gen, pokemon2, field.weather, field.terrain, field.pokemon2Side),
-    [gen, pokemon2, field.weather, field.terrain, field.pokemon2Side],
-  );
-
-  const pokemon1BoostedStats = useMemo(
-    () => computeBoostedStats(gen, pokemon1, field.weather, field.terrain, field.pokemon1Side),
-    [gen, pokemon1, field.weather, field.terrain, field.pokemon1Side],
-  );
-  const pokemon2BoostedStats = useMemo(
-    () => computeBoostedStats(gen, pokemon2, field.weather, field.terrain, field.pokemon2Side),
-    [gen, pokemon2, field.weather, field.terrain, field.pokemon2Side],
-  );
-
-  const pokemon1BaseStats = useMemo(
-    () =>
-      pokemon1.species
-        ? (gen.species.get(toID(resolveCalcSpecies(pokemon1.species)))?.baseStats ?? null)
-        : null,
-    [gen, pokemon1.species],
-  );
-  const pokemon2BaseStats = useMemo(
-    () =>
-      pokemon2.species
-        ? (gen.species.get(toID(resolveCalcSpecies(pokemon2.species)))?.baseStats ?? null)
-        : null,
-    [gen, pokemon2.species],
-  );
+  const pokemon1Speed = p1Stats.speed;
+  const pokemon2Speed = p2Stats.speed;
 
   const { getEnrichedSpeciesOptions } = gameDataState;
   const pokemon1Legal = useCalcLegalOptions(
@@ -371,25 +246,25 @@ export function useDamageCalc(
     setField,
     setPokemon1Side,
     setPokemon2Side,
-    speciesOptions,
-    itemOptions,
-    allItemOptions,
+    speciesOptions: options.speciesOptions,
+    itemOptions: options.itemOptions,
+    allItemOptions: options.allItemOptions,
     abilityOptions,
-    natureOptions,
-    getMoveType,
+    natureOptions: options.natureOptions,
+    getMoveType: options.getMoveType,
     moveOptions,
     pokemon1MoveOptions,
     pokemon2MoveOptions,
     pokemon1Legal,
     pokemon2Legal,
-    pokemon1Formes,
-    pokemon2Formes,
-    pokemon1BaseStats,
-    pokemon2BaseStats,
-    pokemon1BoostedStats,
-    pokemon2BoostedStats,
-    pokemon1NatureEffect,
-    pokemon2NatureEffect,
+    pokemon1Formes: p1Stats.formes,
+    pokemon2Formes: p2Stats.formes,
+    pokemon1BaseStats: p1Stats.baseStats,
+    pokemon2BaseStats: p2Stats.baseStats,
+    pokemon1BoostedStats: p1Stats.boostedStats,
+    pokemon2BoostedStats: p2Stats.boostedStats,
+    pokemon1NatureEffect: p1Stats.natureEffect,
+    pokemon2NatureEffect: p2Stats.natureEffect,
     pokemon1Speed,
     pokemon2Speed,
     p1Results,
