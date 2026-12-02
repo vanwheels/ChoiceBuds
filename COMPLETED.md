@@ -266,3 +266,11 @@ Split `config/championsMovepoolChanges.ts` (800 lines) into the logic file,
 `championsGloballyRemovedMoves.ts` and `championsSpeciesMovepoolChanges.ts`,
 and moved its dated header history to the Showdown mod audit doc; no
 behavior change. See commit 95f0f8b3a06f8acef535f1537db981c77c842a04.
+
+## [Reg M-D Species Movepools] — Leg 16 (2026-12-01)
+
+All 23 M-D species (25 slugs) lacked PokeAPI champions tags, so untagged
+M-D species now get SV ∪ Z-A at fetch time and skip the gated hand tables,
+which were stripping Magma Storm, Crush Grip and Mist Ball. Tests cover
+Heatran (both), Flygon (SV only) and Kecleon (Z-A only). See commit
+49f9f2d732db4afe96c9ed4f762c76a64a6e285d.
