@@ -1,8 +1,9 @@
 /**
- * Reg M-D's Megas (docs/investigations/reg-m-d.md section 3): Mega Heatran,
- * and Mega Tatsugiri in three forms off one stone. Tatsugiri's forms are
- * separate legality slugs, so each form must resolve to its own Mega, and
- * Showdown's bare "Tatsugiri" is the Curly form.
+ * Reg M-D's Megas (docs/investigations/reg-m-d.md sections 3 and 9): Mega
+ * Heatran, Mega Tatsugiri in three forms off one stone, and Mega Latias/
+ * Latios from datamine batch 1. Tatsugiri's forms are separate legality
+ * slugs, so each form must resolve to its own Mega, and Showdown's bare
+ * "Tatsugiri" is the Curly form.
  */
 import { describe, expect, it } from 'vitest';
 import {
@@ -14,6 +15,7 @@ import {
 import { getMegaAbility } from './megaAbilities';
 import { getSwitchInEffect } from './onSwitchInAbilities';
 import { VGC_MEGA_STONES } from './vgcData';
+import { validateSpeciesLegality } from '../utils/pokemonRules';
 
 describe('Reg M-D Mega Stones', () => {
   it('resolves Heatranite on Heatran to heatran-mega', () => {
@@ -34,9 +36,25 @@ describe('Reg M-D Mega Stones', () => {
     expect(getMegaApiSlug('Heatranite', 'Tatsugiri-Droopy')).toBeNull();
   });
 
-  it('lists all four Megas for the Calc tab and the sprite prefetch', () => {
+  it.each([
+    ['Latiasite', 'Latias', 'latias-mega'],
+    ['Latiosite', 'Latios', 'latios-mega'],
+  ])('resolves %s on %s (legal in M-D, not M-C) to %s', (stone, species, slug) => {
+    expect(validateSpeciesLegality(species.toLowerCase(), 'REG-MD')).toBe(true);
+    expect(validateSpeciesLegality(species.toLowerCase(), 'REG-MC')).toBe(false);
+    expect(getMegaApiSlug(stone, species)).toBe(slug);
+  });
+
+  it("doesn't cross Latiasite and Latiosite", () => {
+    expect(getMegaApiSlug('Latiasite', 'Latios')).toBeNull();
+    expect(getMegaApiSlug('Latiosite', 'Latias')).toBeNull();
+  });
+
+  it('lists every M-D Mega for the Calc tab and the sprite prefetch', () => {
     for (const slug of [
       'heatran-mega',
+      'latias-mega',
+      'latios-mega',
       'tatsugiri-curly-mega',
       'tatsugiri-droopy-mega',
       'tatsugiri-stretchy-mega',
@@ -45,10 +63,12 @@ describe('Reg M-D Mega Stones', () => {
     }
   });
 
-  it('offers both stones as VGC items', () => {
-    expect(VGC_MEGA_STONES).toContain('Heatranite');
-    expect(VGC_MEGA_STONES).toContain('Tatsugirinite');
-  });
+  it.each(['Heatranite', 'Tatsugirinite', 'Latiasite', 'Latiosite'])(
+    'offers %s as a VGC item',
+    (stone) => {
+      expect(VGC_MEGA_STONES).toContain(stone);
+    },
+  );
 
   it('gives each Tatsugiri form a single Mega in the Battle Logger', () => {
     expect(resolveOpponentMegaControl('Tatsugiri', undefined)).toEqual({
@@ -74,6 +94,10 @@ describe('Reg M-D Mega Stones', () => {
 describe('Reg M-D Mega abilities', () => {
   it('gives Mega Heatran Water Compaction', () => {
     expect(getMegaAbility('heatran-mega')).toBe('Water Compaction');
+  });
+
+  it.each(['latias-mega', 'latios-mega'])('gives %s Levitate (provisional)', (slug) => {
+    expect(getMegaAbility(slug)).toBe('Levitate');
   });
 
   it.each(['tatsugiri-curly-mega', 'tatsugiri-droopy-mega', 'tatsugiri-stretchy-mega'])(

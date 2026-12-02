@@ -118,6 +118,10 @@ export const MEGA_STONE_TO_SPECIES: Record<string, { species: string; suffix: st
   // Reg M-D, pre-launch. Stone spelling from Showdown/@smogon/calc until
   // Serebii's items page lists it (docs/investigations/reg-m-d.md).
   heatranite: { species: 'heatran', suffix: 'mega' },
+  // Datamine batch 1 (reg-m-d.md section 9). Spellings are mainline's until
+  // Serebii's items page confirms them.
+  latiasite: { species: 'latias', suffix: 'mega' },
+  latiosite: { species: 'latios', suffix: 'mega' },
 };
 
 /**

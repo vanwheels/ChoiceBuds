@@ -396,9 +396,11 @@ export const REG_MC_ADDED_SPECIES: string[] = [
 ];
 
 /**
- * Reg M-D (2026-12-02 onward) additions on top of REG-MC. Sourced in
- * docs/investigations/reg-m-d.md. Only the 3 species Serebii has named so far;
- * the rest of the announced 24 land once they're published.
+ * Reg M-D (2026-12-02 onward) additions on top of REG-MC, sourced in
+ * docs/investigations/reg-m-d.md: the 3 species Serebii named pre-launch
+ * (section 2) plus datamine batch 1's 20 (section 9), which Vanny confirmed
+ * final on 2026-12-01. Ash-Greninja is deliberately absent: base Greninja is
+ * already legal from M-A and DM1 doesn't add the form.
  */
 export const REG_MD_ADDED_SPECIES: string[] = [
   'heatran',
@@ -409,4 +411,26 @@ export const REG_MD_ADDED_SPECIES: string[] = [
   'tatsugiri-curly',
   'tatsugiri-droopy',
   'tatsugiri-stretchy',
+  // Datamine batch 1. Every slug checked against PokeAPI's live /pokemon
+  // resources on 2026-12-01; all are bare species, no form variants.
+  'grumpig',
+  'flygon',
+  'zangoose',
+  'seviper',
+  'kecleon',
+  'regirock',
+  'regice',
+  'registeel',
+  'latias',
+  'latios',
+  'porygon-z',
+  'regigigas',
+  'cryogonal',
+  'cobalion',
+  'terrakion',
+  'virizion',
+  'regieleki',
+  'regidrago',
+  'grafaiai',
+  'flamigo',
 ];

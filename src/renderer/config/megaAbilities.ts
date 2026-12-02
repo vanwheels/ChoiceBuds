@@ -90,6 +90,9 @@
  * Serebii filled in the ability. `@smogon/calc` still shows placeholder
  * abilities for both (Flash Fire, Commander), the same stale pattern as
  * Group 3. Re-check the spelling in TODO.md's Reg M-D Post-Launch Re-check.
+ * Mega Latias/Latios -> Levitate (datamine batch 1) is mainline's ability,
+ * provisional until Showdown's `champions` mod lists them (TODO.md Leg 17),
+ * since Champions has changed Mega abilities before.
  */
 export const MEGA_ABILITIES: Record<string, string> = {
   'abomasnow-mega': 'Snow Warning',
@@ -142,6 +145,8 @@ export const MEGA_ABILITIES: Record<string, string> = {
   'heracross-mega': 'Skill Link',
   'houndoom-mega': 'Solar Power',
   'kangaskhan-mega': 'Parental Bond',
+  'latias-mega': 'Levitate',
+  'latios-mega': 'Levitate',
   'lopunny-mega': 'Scrappy',
   'lucario-mega': 'Adaptability',
   'lucario-mega-z': 'Aura Guard',

@@ -231,9 +231,30 @@ describe('Reg M-D plumbing', () => {
     'tatsugiri-curly',
     'tatsugiri-droopy',
     'tatsugiri-stretchy',
+    // Datamine batch 1, final per Vanny (2026-12-01).
+    'grumpig',
+    'flygon',
+    'zangoose',
+    'seviper',
+    'kecleon',
+    'regirock',
+    'regice',
+    'registeel',
+    'latias',
+    'latios',
+    'porygon-z',
+    'regigigas',
+    'cryogonal',
+    'cobalion',
+    'terrakion',
+    'virizion',
+    'regieleki',
+    'regidrago',
+    'grafaiai',
+    'flamigo',
   ];
 
-  it("makes Serebii's confirmed M-D species legal in REG-MD but not REG-MC", () => {
+  it("makes every M-D species legal in REG-MD but not REG-MC", () => {
     for (const slug of MD_ADDITIONS) {
       expect(validateSpeciesLegality(slug, 'REG-MD'), slug).toBe(true);
       expect(validateSpeciesLegality(slug, 'REG-MC'), slug).toBe(false);
@@ -241,8 +262,8 @@ describe('Reg M-D plumbing', () => {
   });
 
   /**
-   * Fixture is PokeAPI's `/pokemon?limit=100000` listing (2026-11-24),
-   * filtered to these species. A slug PokeAPI doesn't serve would pass the
+   * Fixture is PokeAPI's `/pokemon` resources for these species (2026-11-24,
+   * DM1's checked live 2026-12-01). A slug PokeAPI doesn't serve would pass the
    * legality table but never match an imported Pokemon - the silent-drop
    * class the 2026-09-12 Legal Species List Sweep cleaned up.
    */

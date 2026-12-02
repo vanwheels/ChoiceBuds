@@ -137,6 +137,8 @@ export const VGC_MEGA_STONES = [
   'Heracronite',
   'Houndoominite',
   'Kangaskhanite',
+  'Latiasite',
+  'Latiosite',
   'Lopunnite',
   'Lucarionite',
   'Lucarionite Z',
