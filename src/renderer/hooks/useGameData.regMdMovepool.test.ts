@@ -13,6 +13,7 @@ import { fetchSpeciesLearnset } from '../services/pokeapiService';
 import { normalizeSpeciesForAPI } from '../services/pokeapi';
 import { CHAMPIONS_DATED_MOVEPOOL_ADDITIONS } from '../config/championsRegulationPatches';
 import { getRuleset } from '../utils/pokemonRules';
+import { REG_MD_MOVEPOOLS } from '../config/championsRegMdMovepools';
 
 vi.mock('../services/pokeapiService', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../services/pokeapiService')>()),
@@ -101,18 +102,23 @@ describe('Reg M-D movepool additions', () => {
   });
 });
 
-describe('Reg M-D interim movepools', () => {
-  it('passes an untagged M-D species past the fallback hand tables', async () => {
-    // magma-storm and leer are both in GLOBALLY_REMOVED_MOVES (built from the
-    // pre-M-D roster), so this fails if the gated hand table still runs.
-    // Tera Blast still goes: the always-on patch removal isn't an M-D gap.
+describe('Reg M-D exact movepools', () => {
+  it("replaces an M-D species' fetched moves with its exact list through the real pipeline", async () => {
+    // magma-storm is in GLOBALLY_REMOVED_MOVES (built from the pre-M-D
+    // roster), so it's missing if the gated hand table still runs; leer and
+    // hidden-power aren't in Heatran's exact list, so they're kept if the
+    // exact list doesn't replace the fetched one.
     vi.mocked(fetchSpeciesLearnset).mockResolvedValue({
-      ...tagged('heatran', ['magma-storm', 'leer', 'earth-power', 'tera-blast']),
+      ...tagged('heatran', ['leer', 'hidden-power', 'tera-blast']),
       hasChampionsMoveData: false,
     });
     const result = await renderLoaded();
 
     const md = await result.current.getSpeciesLearnset('Heatran', undefined, 'REG-MD');
-    expect(md?.moves).toEqual(['magma-storm', 'leer', 'earth-power']);
+    expect(md?.moves).toContain('magma-storm');
+    expect(md?.moves).toHaveLength(REG_MD_MOVEPOOLS.heatran.length);
+    expect(md?.moves).not.toContain('leer');
+    expect(md?.moves).not.toContain('hidden-power');
+    expect(md?.moves).not.toContain('tera-blast');
   });
 });

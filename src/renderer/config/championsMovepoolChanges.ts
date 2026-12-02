@@ -9,7 +9,8 @@
  *   yet (`hasChampionsMoveData === false`, gated in utils/gameDataReadBoundary.ts). Applying
  *   it to tagged species introduced errors PokeAPI already had right.
  *   Data: championsGloballyRemovedMoves.ts, championsSpeciesMovepoolChanges.ts.
- *   Species on an interim movepool (championsInterimMovepools.ts) skip it.
+ *   Reg M-D species with an exact movepool (championsRegMdMovepools.ts)
+ *   never reach it.
  * - applyChampionsPatchRemovals / applyDatedMovepoolAdditions: always on,
  *   since a post-launch balance patch postdates PokeAPI's snapshot and
  *   PokeAPI can never un-teach it.
@@ -20,7 +21,6 @@
 
 import { isRegulationAtOrAfter, type RegulationId } from '../utils/pokemonRules';
 import { GLOBALLY_REMOVED_MOVES } from './championsGloballyRemovedMoves';
-import { usesInterimMovepool } from './championsInterimMovepools';
 import { CHAMPIONS_DATED_MOVEPOOL_ADDITIONS } from './championsRegulationPatches';
 import {
   CHAMPIONS_MOVEPOOL_ADDITIONS,
@@ -29,11 +29,10 @@ import {
 
 /**
  * Untagged-species fallback: global removals, then per-species adds/removes.
- * An interim-movepool species gets its moves back untouched: the tables
- * were built from the pre-M-D roster (see championsInterimMovepools.ts).
+ * Built from the pre-M-D roster, so utils/gameDataReadBoundary.ts never runs
+ * it on a species in championsRegMdMovepools.ts.
  */
 export function applyChampionsMovepoolChanges(speciesSlug: string, moves: string[]): string[] {
-  if (usesInterimMovepool(speciesSlug)) return moves;
   const additions = CHAMPIONS_MOVEPOOL_ADDITIONS[speciesSlug];
   const removals = CHAMPIONS_MOVEPOOL_REMOVALS[speciesSlug];
 

@@ -5,6 +5,7 @@
 ### Changed
 - **Teams:** Mega Tatsugiri's ability is now Special Order, its name in the released game.
 - **Statistics:** Battles from December 2 onward are grouped under Season M-9 (Reg M-D).
+- **Teams:** Reg M-D's new Pokémon now offer exactly their Champions moves from the released game, replacing the interim Scarlet/Violet and Legends Z-A lists. For example, Seviper no longer offers Poison Tail and Kecleon no longer offers Astonish.
 
 ## [0.18.0] - 2026-12-01
 

@@ -24,6 +24,7 @@ import {
   applyChampionsPatchRemovals,
   applyDatedMovepoolAdditions,
 } from '../config/championsMovepoolChanges';
+import { REG_MD_MOVEPOOLS } from '../config/championsRegMdMovepools';
 
 /**
  * Apply every read-time correction to a cached or freshly fetched move.
@@ -59,15 +60,22 @@ export function applyMoveReadBoundary(move: MoveData, regulation: RegulationId):
  * never superseded by PokeAPI's champions-tag data, tagged or not.
  * applyDatedMovepoolAdditions runs last, after every removal, so a
  * regulation's patch can re-grant a move an older table removes.
+ *
+ * A Reg M-D species with an exact game-data movepool
+ * (config/championsRegMdMovepools.ts) takes that list in place of whatever
+ * PokeAPI returned, tagged or not, and skips the untagged-path hand tables.
+ * Later patch removals and dated additions still layer on top.
  */
 export function applyMovepoolChangesIfNeeded(
   learnset: SpeciesLearnsetEntry,
   regulation: RegulationId,
 ): SpeciesLearnsetEntry {
-  const patched = applyChampionsPatchRemovals(learnset.species, learnset.moves);
-  const gated = learnset.hasChampionsMoveData
-    ? patched
-    : applyChampionsMovepoolChanges(learnset.species, patched);
+  const exact = REG_MD_MOVEPOOLS[learnset.species];
+  const patched = applyChampionsPatchRemovals(learnset.species, [...(exact ?? learnset.moves)]);
+  const gated =
+    exact || learnset.hasChampionsMoveData
+      ? patched
+      : applyChampionsMovepoolChanges(learnset.species, patched);
   return {
     ...learnset,
     moves: applyDatedMovepoolAdditions(learnset.species, gated, regulation),

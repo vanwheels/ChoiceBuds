@@ -5,8 +5,8 @@ highest-to-lowest priority within each section.
 
 ## Current Milestone: Reg M-D Update
 
-Resumed 2026-12-01 from its 2026-11-24 deferral, with Legs 1-8, 10, 12-16,
-18 and 19 done. Datamine batch 1 (`docs/investigations/reg-m-d.md` §9) is
+Resumed 2026-12-01 from its 2026-11-24 deferral, with Legs 1-8, 10 and
+12-19 done. Datamine batch 1 (`docs/investigations/reg-m-d.md` §9) is
 final per Vanny, 2026-12-01, except where the launch-day game data diff
 (§10, "reliable" per Vanny 2026-12-02) supersedes it: Mega Tatsugiri's
 ability is Special Order, and Greninja (Battle Bond) is an M-D addition.
@@ -32,19 +32,6 @@ M-11).
 
 Order: Leg 17 runs before Leg 20, so Greninja-Bond's movepool lands on
 the exact-movepool path. Leg 9 is blocked on outside data.
-
-- **[Reg M-D Showdown Movepool Reconcile] — Leg 17** *(Last touched:
-  2026-12-02 · Re-checks: 0)*
-  Unblocked 2026-12-02: Showdown's mod now has every M-D learnset, and
-  they match the §10 game data diff exactly once `GLOBALLY_REMOVED_MOVES`
-  is filtered out. Replace Leg 16's SV ∪ Z-A interim movepools with the
-  exact lists through an always-on path, since M-D species skip the
-  gated hand tables (`championsInterimMovepools.ts`). Megas and
-  Tatsugiri's forms share their base's list.
-  Done check: tests show each of the 23 species' movepool equals its §10
-  list (e.g. Heatran has Magma Storm, Seviper lacks Poison Tail, Kecleon
-  lacks Astonish). Full suite passes.
-  Manual verification: no · Review: no
 
 - **[Greninja Battle Bond Legality] — Leg 20** *(Last touched:
   2026-12-02 · Re-checks: 0)*

@@ -159,8 +159,10 @@ S5 lists moves newly learnable as of December 2:
   rows per species. The same species skip the gated hand tables:
   `GLOBALLY_REMOVED_MOVES` lists Magma Storm, Crush Grip and Mist Ball,
   because no pre-M-D species learned them. Kinds on that date: SV-only
-  (Flygon, the six Regis), Z-A-only (Kecleon), both (the rest). Once
-  PokeAPI tags a species, its tag takes over with no code change.
+  (Flygon, the six Regis), Z-A-only (Kecleon), both (the rest).
+  Superseded 2026-12-02 by Leg 17: the exact §10 lists in
+  `config/championsRegMdMovepools.ts`, applied always-on at the read
+  boundary (tagged or not), and the interim path is gone.
 
 ## 6. Ability changes (`config/championsAbilityOverrides.ts`)
 
@@ -275,8 +277,9 @@ DM1 where they differ:
   GD's entries that are in `GLOBALLY_REMOVED_MOVES` (Poison Tail,
   Astonish, Camouflage, Metal Claw, Double Kick, Tera Blast, Splash:
   learnset-table leftovers no species can use in Champions), GD matches
-  D3's learnsets exactly for all 24 species. Not yet applied: TODO.md
-  Leg 17.
+  D3's learnsets exactly for all 24 species. Applied for the 23 Leg 16
+  species: `config/championsRegMdMovepools.ts` (Leg 17). Greninja
+  (Battle Bond) is Leg 20's.
 - **Changed entries.** D3's learnset diff over pre-M-D species is exactly
   GD's changed list, which matches §5's dated additions (already applied).
   D3's balance-change moves match §4, and its Flash Fire change matches §6.
