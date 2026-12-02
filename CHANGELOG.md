@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- **Teams:** Validate Team now flags two forms of the same Pokémon, such as Rotom-Wash and Rotom-Heat or Greninja and Greninja (Battle Bond), under the Species Clause.
+
 ## [0.19.0] - 2026-12-02
 
 Reg M-D launch-day updates: Greninja (Battle Bond), the new Pokémon's exact Champions moves, and Season M-9.

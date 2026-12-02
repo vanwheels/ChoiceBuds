@@ -17,10 +17,32 @@ function makeShowdownPokemon(overrides: Partial<ShowdownPokemon> = {}): Showdown
   };
 }
 
-function makePokemon(overrides: Partial<ShowdownPokemon> = {}): ImportedPokemonInfo {
+// Real PokeAPI numbers: pokedexNumber is the fetched resource's id (10001+
+// for a non-default form), nationalDexNumber the species' National Dex number.
+const DEX: Record<string, { pokedexNumber: number; nationalDexNumber: number }> = {
+  Gengar: { pokedexNumber: 94, nationalDexNumber: 94 },
+  Gholdengo: { pokedexNumber: 1000, nationalDexNumber: 1000 },
+  Garchomp: { pokedexNumber: 445, nationalDexNumber: 445 },
+  Incineroar: { pokedexNumber: 727, nationalDexNumber: 727 },
+  Primarina: { pokedexNumber: 730, nationalDexNumber: 730 },
+  Sylveon: { pokedexNumber: 700, nationalDexNumber: 700 },
+  Greninja: { pokedexNumber: 658, nationalDexNumber: 658 },
+  'Greninja-Bond': { pokedexNumber: 10116, nationalDexNumber: 658 },
+  Rotom: { pokedexNumber: 479, nationalDexNumber: 479 },
+  'Rotom-Wash': { pokedexNumber: 10009, nationalDexNumber: 479 },
+  'Rotom-Heat': { pokedexNumber: 10008, nationalDexNumber: 479 },
+  Tatsugiri: { pokedexNumber: 978, nationalDexNumber: 978 },
+  'Tatsugiri-Droopy': { pokedexNumber: 10258, nationalDexNumber: 978 },
+};
+
+function makePokemon(
+  overrides: Partial<ShowdownPokemon> = {},
+  info: Partial<ImportedPokemonInfo> = {},
+): ImportedPokemonInfo {
+  const showdownData = makeShowdownPokemon(overrides);
   return {
-    showdownData: makeShowdownPokemon(overrides),
-    pokedexNumber: 94,
+    showdownData,
+    ...(DEX[showdownData.species] ?? { pokedexNumber: 94 }),
     types: ['ghost', 'poison'],
     baseStats: {
       hp: 60,
@@ -33,6 +55,7 @@ function makePokemon(overrides: Partial<ShowdownPokemon> = {}): ImportedPokemonI
     spriteUrl: 'https://example.com/gengar.png',
     importedAt: Date.now(),
     id: crypto.randomUUID(),
+    ...info,
   };
 }
 
@@ -159,5 +182,57 @@ describe('validateTeam', () => {
     expect(result.issues).toContain(
       'Duplicate Pokémon: Ghosty (Gengar), Gengar are the same species',
     );
+  });
+
+  describe('Species Clause across forms (by National Dex number)', () => {
+    it.each([
+      ['Greninja', 'Greninja-Bond'],
+      ['Rotom-Wash', 'Rotom-Heat'],
+      ['Rotom', 'Rotom-Wash'],
+      ['Tatsugiri', 'Tatsugiri-Droopy'],
+    ])('flags %s plus %s as the same species', (a, b) => {
+      const team = makeFullLegalTeam();
+      team.pokemon[0] = makePokemon({ species: a, item: 'life-orb' });
+      team.pokemon[1] = makePokemon({ species: b, item: 'choice-scarf' });
+      const result = validateTeam(team, 'REG-MD');
+      expect(result.issues).toContain(`Duplicate Pokémon: ${a}, ${b} are the same species`);
+    });
+
+    it('does not flag six different species', () => {
+      const result = validateTeam(makeFullLegalTeam(), 'REG-MB');
+      expect(result.issues.some((i) => i.startsWith('Duplicate Pokémon'))).toBe(false);
+    });
+
+    it('falls back to species text for a form saved before nationalDexNumber existed', () => {
+      const team = makeFullLegalTeam();
+      team.pokemon[0] = makePokemon(
+        { species: 'Rotom-Wash', item: 'life-orb' },
+        { nationalDexNumber: undefined },
+      );
+      team.pokemon[1] = makePokemon(
+        { species: 'Rotom-Heat', item: 'choice-scarf' },
+        { nationalDexNumber: undefined },
+      );
+      const result = validateTeam(team, 'REG-MD');
+      // Their form resource ids (10009, 10008) differ and aren't dex numbers,
+      // so only the species text can be compared until the self-heal runs.
+      expect(result.issues.some((i) => i.startsWith('Duplicate Pokémon'))).toBe(false);
+    });
+
+    it('still flags a same-text duplicate saved before nationalDexNumber existed', () => {
+      const team = makeFullLegalTeam();
+      team.pokemon[0] = makePokemon(
+        { species: 'Rotom-Wash', item: 'life-orb' },
+        { nationalDexNumber: undefined },
+      );
+      team.pokemon[1] = makePokemon(
+        { species: 'Rotom-Wash', item: 'choice-scarf' },
+        { nationalDexNumber: undefined },
+      );
+      const result = validateTeam(team, 'REG-MD');
+      expect(result.issues).toContain(
+        'Duplicate Pokémon: Rotom-Wash, Rotom-Wash are the same species',
+      );
+    });
   });
 });

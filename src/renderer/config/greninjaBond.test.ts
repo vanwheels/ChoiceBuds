@@ -34,9 +34,10 @@ Timid Nature
 function teamWith(species: ShowdownPokemon, format: string): Team {
   const others = ['Gholdengo', 'Garchomp', 'Incineroar', 'Primarina', 'Sylveon'];
   const items = ['Choice Scarf', 'Focus Sash', 'Sitrus Berry', 'Leftovers', 'White Herb'];
-  const toInfo = (showdownData: ShowdownPokemon): ImportedPokemonInfo => ({
+  // Distinct per member: validateTeam's Species Clause keys on dex number.
+  const toInfo = (showdownData: ShowdownPokemon, pokedexNumber: number): ImportedPokemonInfo => ({
     showdownData,
-    pokedexNumber: 0,
+    pokedexNumber,
     types: [],
     baseStats: { hp: 0, attack: 0, defense: 0, specialAttack: 0, specialDefense: 0, speed: 0 },
     spriteUrl: '',
@@ -50,8 +51,10 @@ function teamWith(species: ShowdownPokemon, format: string): Team {
     createdAt: 0,
     updatedAt: 0,
     pokemon: [
-      toInfo(species),
-      ...others.map((s, i) => toInfo({ ...species, species: s, item: items[i], ability: '' })),
+      toInfo(species, 658),
+      ...others.map((s, i) =>
+        toInfo({ ...species, species: s, item: items[i], ability: '' }, i + 1),
+      ),
     ],
   } as Team;
 }
