@@ -27,20 +27,8 @@ line 2 → Leg 12 (legality, Megas), Leg 16 (movepools), Leg 17
 (Showdown); line 3 → Leg 13 (import), Leg 14 (picker, calc); line 4 →
 Leg 9.
 
-Order: Leg 12 needs Leg 11; Leg 14 needs Leg 13; Leg 16 needs Legs 12
-and 15; Leg 17 needs Leg 16. Legs 9 and 17 are blocked on outside data.
-
-- **[Reg M-D Datamined Roster & Megas] — Leg 12** *(Last touched:
-  2026-12-01 · Re-checks: 0)*
-  Add DM1's 20 species to `REG_MD_ADDED_SPECIES`, checking each slug
-  against PokeAPI's live resources. Add Mega Latias/Latios across
-  `megaEvolution.ts`, `megaAbilities.ts` (Levitate, provisional until
-  Leg 17) and `VGC_MEGA_STONES` (Latiasite, Latiosite). Ash-Greninja
-  stays out (DM1 is final). Run the Mega Stone slug-coverage sibling
-  check.
-  Done check: tests show all 20 species legal in M-D and not in M-C, and
-  both stones resolve to their Mega in M-D. Full suite passes.
-  Manual verification: no · Review: no
+Order: Leg 14 needs Leg 13; Leg 16 needs Leg 15; Leg 17 needs Leg 16.
+Legs 9 and 17 are blocked on outside data.
 
 - **[Reg M-D Item Legality Rules] — Leg 13** *(Last touched: 2026-12-01 ·
   Re-checks: 0)*

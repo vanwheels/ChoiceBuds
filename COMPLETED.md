@@ -234,3 +234,10 @@ Moved the `REG_M*_SPECIES` allowlists and their sourcing notes from
 (412 lines); legality logic stayed put. Full suite passes. No manual
 verification (not required). See commit
 a809da449ac97efcbfe67cdd768f9d7bd7e80904.
+
+## [Reg M-D Datamined Roster & Megas] — Leg 12 (2026-12-01)
+
+Added DM1's 20 species to `REG_MD_ADDED_SPECIES` (each slug checked live
+against PokeAPI) and Mega Latias/Latios with Latiasite/Latiosite and a
+provisional Levitate; the Mega Stone slug-coverage test covers both. See
+commit 50aef0c688c16d2560761109cc967fdb4d980044.
