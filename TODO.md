@@ -3,19 +3,14 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Unscheduled
+## Current Milestone: Reg M-D Follow-ups
 
-- **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 1)*
-  Blocked: Mega Stone spellings, Bulbapedia pages and the VGCPastes M-D
-  tab weren't published on 2026-12-02.
-  Close the remaining "Gaps to close after launch" in
-  `docs/investigations/reg-m-d.md`: the Heatranite/Tatsugirinite/
-  Latiasite/Latiosite spellings on Serebii's items page and a Bulbapedia
-  cross-check. Add `'Reg M-D': 'Champions M-D'` to
-  `services/vgcPastes.ts`'s tab map once the sheet has that tab.
-  Done check: every gap in that doc is closed or has its own TODO item.
-  Manual verification: no · Review: no
+Done when:
+- Validate Team flags a cross-form duplicate of the same Pokédex number, and
+  the calc's forme toggle offers only forms legal in the selected regulation.
+- `GLOBALLY_REMOVED_MOVES` matches the current Showdown `champions` mod, and
+  move tooltips show effect chances (Rock Slide shows 30% in M-C).
+- The full suite passes three consecutive runs with no timeout flake.
 
 - **[Flaky Regulation Patches Test] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
@@ -59,7 +54,7 @@ highest-to-lowest priority within each section.
   Showdown learnset fixture. Full suite passes.
   Manual verification: no · Review: no
 
-- **[Move Effect Chance Text] — Leg 1** *(Last touched: 2026-11-24 ·
+- **[Move Effect Chance Text] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   PokeAPI's `short_effect` for some moves omits the percentage (Rock
   Slide: "Has a chance to make the target flinch."), carrying it in a
@@ -69,7 +64,23 @@ highest-to-lowest priority within each section.
   moves are affected first.
   Done check: Rock Slide's M-C tooltip shows 30%, with a test over a saved
   PokeAPI fixture.
-  Manual verification: yes (Rock Slide tooltip) · Review: no
+  Storing it changes the persisted PokeAPI cache shape, so older cache
+  entries without the field must still render.
+  Manual verification: yes (Rock Slide tooltip) · Review: yes
+
+## Unscheduled
+
+- **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 1)*
+  Blocked: Mega Stone spellings, Bulbapedia pages and the VGCPastes M-D
+  tab weren't published on 2026-12-02.
+  Close the remaining "Gaps to close after launch" in
+  `docs/investigations/reg-m-d.md`: the Heatranite/Tatsugirinite/
+  Latiasite/Latiosite spellings on Serebii's items page and a Bulbapedia
+  cross-check. Add `'Reg M-D': 'Champions M-D'` to
+  `services/vgcPastes.ts`'s tab map once the sheet has that tab.
+  Done check: every gap in that doc is closed or has its own TODO item.
+  Manual verification: no · Review: no
 
 - **[In-App Auto-Update: macOS] — Leg 1** *(Last touched: not recorded ·
   Re-checks: 0)*
