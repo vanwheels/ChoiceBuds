@@ -56,6 +56,14 @@ const CHAMPIONS_ABILITY_OVERRIDES: Record<string, Partial<AbilityData>> = {
     description:
       'Contact moves can hit through Protect and similar moves, but deal only 25% damage when they do.',
   },
+  // PokeAPI's short effect is the Gen 7 Ash-Greninja transformation, which
+  // Champions doesn't have. Gen 9 effect per Serebii's Champions Greninja
+  // page (docs/investigations/reg-m-d.md §10). Global, not dated: only
+  // Greninja (Battle Bond) has it, and that form is legal from Reg M-D only.
+  'battle-bond': {
+    description:
+      'Raises Attack, Sp. Atk and Speed by 1 stage when this Pokémon knocks out a target. Once per battle.',
+  },
 };
 
 /**

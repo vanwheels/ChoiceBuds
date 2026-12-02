@@ -18,6 +18,7 @@ import {
   REG_MB_ADDED_SPECIES,
   REG_MC_ADDED_SPECIES,
   REG_MD_ADDED_SPECIES,
+  REG_MD_ADDED_FORMS,
 } from '../config/regulationRosters';
 import {
   REG_MB_ADDED_HOLD_ITEMS,
@@ -117,6 +118,15 @@ function canonicalizeGenderDivergentSlug(slug: string): string {
  * GENDER_DIVERGENT_BASE_SPECIES, a female Pyroar must not map to a
  * "-female" slug the roster lacks.
  */
+/**
+ * Showdown form names whose PokeAPI resource (the roster's legality slug) is
+ * spelled differently. Same mapping as services/pokeapi.ts's
+ * normalizeSpeciesForAPI; without it a "Greninja-Bond" import fails legality.
+ */
+const SHOWDOWN_FORM_TO_ROSTER_SLUG: Record<string, string> = {
+  'greninja-bond': 'greninja-battle-bond',
+};
+
 const SQUAWKABILLY_PLUMAGE_RE = /^squawkabilly-(green|blue|yellow|white)-plumage$/;
 const PYROAR_SPELLING_RE = /^pyroar(-(m|f|male|female))?$/;
 
@@ -133,7 +143,7 @@ const REG_MC_SPECIES_SET = new Set(
 );
 const REG_MD_SPECIES_SET = new Set([
   ...REG_MC_SPECIES_SET,
-  ...REG_MD_ADDED_SPECIES.map(normalizeSlug),
+  ...[...REG_MD_ADDED_SPECIES, ...REG_MD_ADDED_FORMS].map(normalizeSlug),
 ]);
 
 /**
@@ -254,8 +264,9 @@ const SPECIES_SET_BY_REGULATION: Record<RegulationId, Set<string>> = {
  * the previous one - REG-MB adds to REG-MA, REG-MC to REG-MB, REG-MD to REG-MC).
  */
 export function validateSpeciesLegality(speciesId: string, rulesetId: RegulationId): boolean {
+  const slug = normalizeSlug(speciesId);
   const normalized = canonicalizeCosmeticVariantSlug(
-    canonicalizeGenderDivergentSlug(normalizeSlug(speciesId)),
+    canonicalizeGenderDivergentSlug(SHOWDOWN_FORM_TO_ROSTER_SLUG[slug] ?? slug),
   );
   return SPECIES_SET_BY_REGULATION[rulesetId].has(normalized);
 }

@@ -1,7 +1,8 @@
 /**
  * Reg M-D's added species' exact Champions movepools, from the game's own
- * launch-day data diff (docs/investigations/reg-m-d.md §10, GD). Megas share
- * their base's list, and so do Tatsugiri's three forms.
+ * launch-day data diff (docs/investigations/reg-m-d.md §10, GD), plus its
+ * added form, Greninja (Battle Bond). Megas share their base's list, and so do
+ * Tatsugiri's three forms.
  *
  * Seven GD entries are left out because no species can use them in Champions:
  * Poison Tail (Seviper, Grafaiai), Astonish and Camouflage (Kecleon), Metal
@@ -1423,6 +1424,74 @@ const TATSUGIRI = [
 ];
 
 /** Exact movepool per learnset slug (services/pokeapi.ts normalizeSpeciesForAPI form). */
+/** Greninja (Battle Bond): GD's list, identical to base Greninja's. */
+const GRENINJA_BOND = [
+  'acrobatics',
+  'aerial-ace',
+  'blizzard',
+  'bounce',
+  'brick-break',
+  'brutal-swing',
+  'chilling-water',
+  'counter',
+  'dark-pulse',
+  'dig',
+  'dive',
+  'double-team',
+  'endure',
+  'extrasensory',
+  'facade',
+  'fling',
+  'flip-turn',
+  'giga-impact',
+  'grass-knot',
+  'gunk-shot',
+  'haze',
+  'helping-hand',
+  'hydro-cannon',
+  'hydro-pump',
+  'hyper-beam',
+  'ice-beam',
+  'ice-punch',
+  'icy-wind',
+  'liquidation',
+  'low-kick',
+  'low-sweep',
+  'mud-shot',
+  'mud-slap',
+  'night-slash',
+  'protect',
+  'quick-attack',
+  'rain-dance',
+  'rest',
+  'rock-slide',
+  'rock-tomb',
+  'role-play',
+  'round',
+  'shadow-sneak',
+  'skitter-smack',
+  'sleep-talk',
+  'sludge-wave',
+  'smack-down',
+  'snore',
+  'snowscape',
+  'spikes',
+  'substitute',
+  'surf',
+  'switcheroo',
+  'swords-dance',
+  'taunt',
+  'thief',
+  'toxic-spikes',
+  'trailblaze',
+  'u-turn',
+  'upper-hand',
+  'water-pulse',
+  'water-shuriken',
+  'waterfall',
+  'weather-ball',
+];
+
 export const REG_MD_MOVEPOOLS: Readonly<Record<string, readonly string[]>> = {
   grumpig: GRUMPIG,
   flygon: FLYGON,
@@ -1449,4 +1518,5 @@ export const REG_MD_MOVEPOOLS: Readonly<Record<string, readonly string[]>> = {
   'tatsugiri-curly': TATSUGIRI,
   'tatsugiri-droopy': TATSUGIRI,
   'tatsugiri-stretchy': TATSUGIRI,
+  'greninja-battle-bond': GRENINJA_BOND,
 };

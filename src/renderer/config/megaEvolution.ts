@@ -166,6 +166,10 @@ export const MEGA_FORMS: readonly MegaForm[] = [
  */
 const MEGA_BASE_SPECIES_ALIASES: Record<string, string> = {
   tatsugiri: 'tatsugiri-curly',
+  // Battle Bond Greninja (Reg M-D) holds Greninjite like base Greninja and
+  // becomes the same Mega Greninja; both spellings (Showdown, PokeAPI) reach it.
+  'greninja-bond': 'greninja',
+  'greninja-battle-bond': 'greninja',
 };
 
 function toMegaBaseSpecies(species: string): string {

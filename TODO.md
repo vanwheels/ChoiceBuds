@@ -35,6 +35,8 @@ the exact-movepool path. Leg 9 is blocked on outside data.
 
 - **[Greninja Battle Bond Legality] — Leg 20** *(Last touched:
   2026-12-02 · Re-checks: 0)*
+  Built in the repo, tests pass; waiting on Vanny's manual check and
+  `/leg-review`.
   §10's game data diff and Serebii's M-D page add Greninja (Battle Bond)
   in Reg M-D: a separate form with Battle Bond (Gen 9 effect, +1
   Atk/SpA/Spe once on a KO, no Ash form), base Greninja's movepool, and
@@ -62,6 +64,25 @@ the exact-movepool path. Leg 9 is blocked on outside data.
   Manual verification: no · Review: no
 
 ## Unscheduled
+
+- **[Species Clause Across Forms] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 0)*
+  `teamValidation.ts` flags duplicates by species text, so Greninja plus
+  Greninja-Bond (or Rotom-Wash plus Rotom-Heat, Tatsugiri plus
+  Tatsugiri-Droopy) passes Validate Team, though the Species Clause goes
+  by Pokédex number. Key the duplicate check on the dex number instead.
+  Done check: tests cover a cross-form duplicate per family. Full suite passes.
+  Manual verification: no · Review: no
+
+- **[Calc Forme Toggle Legality] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 0)*
+  `calcFormes.ts`'s `getFormeFamily` lists every @smogon/calc stat forme,
+  so the calc's forme toggle offers Greninja-Ash (illegal everywhere) and
+  Greninja-Bond under M-C. Filter `statFormes` by the selected
+  regulation's legality, keeping the current species selectable.
+  Done check: tests show Greninja's toggle is Base/Bond in M-D and absent
+  in M-C. Full suite passes.
+  Manual verification: yes (calc) · Review: no
 
 - **[Stale Globally Removed Moves] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*

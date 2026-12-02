@@ -79,6 +79,16 @@ const GENDER_SPLIT_RESOURCE_DISPLAY_NAMES: Record<string, string> = {
 };
 
 /**
+ * Forms PokeAPI names differently from Showdown. Same failure as the
+ * gender-split table above: "Greninja-Battle-Bond" would be stored as the
+ * species, which Showdown and @smogon/calc don't recognize. Also applied to
+ * an already-cached roster on read, since that cache never expires.
+ */
+const SHOWDOWN_FORM_DISPLAY_NAMES: Record<string, string> = {
+  'greninja-battle-bond': 'Greninja-Bond',
+};
+
+/**
  * "ninetales-alola" -> "Ninetales-Alola", matching this app's existing
  * species-naming convention for forms (e.g. "Rotom-Wash", "Basculegion-F").
  * Kept as a single round-trippable string - the same value is displayed,
@@ -86,8 +96,9 @@ const GENDER_SPLIT_RESOURCE_DISPLAY_NAMES: Record<string, string> = {
  * ruleset's legality slugs, with no separate "raw slug" field needed.
  */
 function toDisplayName(apiName: string): string {
-  const genderSplitOverride = GENDER_SPLIT_RESOURCE_DISPLAY_NAMES[apiName];
-  if (genderSplitOverride) return genderSplitOverride;
+  const override =
+    GENDER_SPLIT_RESOURCE_DISPLAY_NAMES[apiName] ?? SHOWDOWN_FORM_DISPLAY_NAMES[apiName];
+  if (override) return override;
 
   return apiName
     .split('-')
@@ -108,7 +119,10 @@ function readRosterCache(): SpeciesRosterEntry[] | null {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed: CachedRoster = JSON.parse(raw);
-    return parsed.entries;
+    return parsed.entries.map((entry) => {
+      const renamed = SHOWDOWN_FORM_DISPLAY_NAMES[entry.name.toLowerCase()];
+      return renamed ? { ...entry, name: renamed } : entry;
+    });
   } catch {
     return null;
   }

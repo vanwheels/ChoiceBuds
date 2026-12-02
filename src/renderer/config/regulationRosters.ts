@@ -399,8 +399,8 @@ export const REG_MC_ADDED_SPECIES: string[] = [
  * Reg M-D (2026-12-02 onward) additions on top of REG-MC, sourced in
  * docs/investigations/reg-m-d.md: the 3 species Serebii named pre-launch
  * (section 2) plus datamine batch 1's 20 (section 9), which Vanny confirmed
- * final on 2026-12-01. Ash-Greninja is deliberately absent: base Greninja is
- * already legal from M-A and DM1 doesn't add the form.
+ * final on 2026-12-01. Greninja (Battle Bond) is a form, not a species, so it
+ * sits in REG_MD_ADDED_FORMS below.
  */
 export const REG_MD_ADDED_SPECIES: string[] = [
   'heatran',
@@ -434,3 +434,11 @@ export const REG_MD_ADDED_SPECIES: string[] = [
   'grafaiai',
   'flamigo',
 ];
+
+/**
+ * Reg M-D's added forms of species already legal earlier: Greninja (Battle
+ * Bond), per the launch-day game data diff (docs/investigations/reg-m-d.md
+ * §10). PokeAPI's slug; utils/pokemonRules.ts maps Showdown's "Greninja-Bond"
+ * onto it. Ash-Greninja stays illegal: Champions has no Ash form.
+ */
+export const REG_MD_ADDED_FORMS: string[] = ['greninja-battle-bond'];

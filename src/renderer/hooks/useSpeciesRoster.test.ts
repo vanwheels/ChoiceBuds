@@ -87,6 +87,40 @@ describe('useSpeciesRoster', () => {
     ]);
   });
 
+  it("names Greninja's Battle Bond form with Showdown's Greninja-Bond", async () => {
+    mockedFetchJSON.mockResolvedValueOnce({
+      results: [
+        { name: 'greninja-battle-bond', url: 'https://pokeapi.co/api/v2/pokemon/10116/' },
+        { name: 'greninja-ash', url: 'https://pokeapi.co/api/v2/pokemon/10117/' },
+      ],
+    });
+
+    const { result } = renderHook(() => useSpeciesRoster());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    expect(result.current.roster.map((entry) => entry.name)).toEqual([
+      'Greninja-Bond',
+      'Greninja-Ash',
+    ]);
+  });
+
+  it('renames a Greninja-Battle-Bond row already in the cache', () => {
+    localStorage.setItem(
+      CACHE_KEY,
+      JSON.stringify({
+        cachedAt: 0,
+        entries: [
+          { name: 'Greninja-Battle-Bond', id: 10116, spriteUrl: 'a', shinySpriteUrl: 'b' },
+          { name: 'Pikachu', id: 25, spriteUrl: 'c', shinySpriteUrl: 'd' },
+        ],
+      }),
+    );
+
+    const { result } = renderHook(() => useSpeciesRoster());
+    expect(result.current.roster.map((entry) => entry.name)).toEqual(['Greninja-Bond', 'Pikachu']);
+    expect(mockedFetchJSON).not.toHaveBeenCalled();
+  });
+
   it('caches the fetched roster to localStorage so a later mount serves it without refetching', async () => {
     mockedFetchJSON.mockResolvedValueOnce({
       results: [{ name: 'pikachu', url: 'https://pokeapi.co/api/v2/pokemon/25/' }],

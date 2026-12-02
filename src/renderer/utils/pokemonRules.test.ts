@@ -261,6 +261,8 @@ describe('Reg M-D plumbing', () => {
     'regidrago',
     'grafaiai',
     'flamigo',
+    // Added form, per the launch-day game data diff (reg-m-d.md §10).
+    'greninja-battle-bond',
   ];
 
   it('makes every M-D species legal in REG-MD but not REG-MC', () => {

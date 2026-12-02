@@ -268,8 +268,11 @@ DM1 where they differ:
   Battle Bond form, not Ash-Greninja (no form change; Serebii: "+1 Atk,
   SpA and Spe once per battle on a KO", and it can Mega Evolve into Mega
   Greninja). Its movepool equals base Greninja's (D3 `greninjabond: {}`
-  inherits Greninja's). Showdown id `Greninja-Bond`. Not yet applied:
-  TODO.md's Greninja Battle Bond Legality leg.
+  inherits Greninja's). Showdown id `Greninja-Bond`, PokeAPI
+  `greninja-battle-bond`; male-only (GD gender ratio 1, as Latios). Applied
+  (Leg 20): `regulationRosters.ts`'s `REG_MD_ADDED_FORMS`,
+  `championsRegMdMovepools.ts`, `megaEvolution.ts`, Battle Bond's
+  description in `championsAbilityOverrides.ts`.
 - **Mega Latias/Latios are Levitate**, stats mainline. Every new entry's
   stats and abilities match mainline, so no stat/ability overrides apply.
 - **Movepools.** GD lists each new species' full Champions movepool, and
@@ -278,8 +281,8 @@ DM1 where they differ:
   Astonish, Camouflage, Metal Claw, Double Kick, Tera Blast, Splash:
   learnset-table leftovers no species can use in Champions), GD matches
   D3's learnsets exactly for all 24 species. Applied for the 23 Leg 16
-  species: `config/championsRegMdMovepools.ts` (Leg 17). Greninja
-  (Battle Bond) is Leg 20's.
+  species: `config/championsRegMdMovepools.ts` (Leg 17), and Greninja
+  (Battle Bond) (Leg 20).
 - **Changed entries.** D3's learnset diff over pre-M-D species is exactly
   GD's changed list, which matches §5's dated additions (already applied).
   D3's balance-change moves match §4, and its Flash Fire change matches §6.

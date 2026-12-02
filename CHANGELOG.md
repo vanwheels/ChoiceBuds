@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### New
+- **Teams:** Greninja (Battle Bond) is legal in Reg M-D. Import it from Showdown as Greninja-Bond. Battle Bond raises Attack, Sp. Atk and Speed once per battle after a KO, and it can still Mega Evolve with Greninjite.
+
 ### Changed
 - **Teams:** Mega Tatsugiri's ability is now Special Order, its name in the released game.
 - **Statistics:** Battles from December 2 onward are grouped under Season M-9 (Reg M-D).
