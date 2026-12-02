@@ -241,3 +241,12 @@ Added DM1's 20 species to `REG_MD_ADDED_SPECIES` (each slug checked live
 against PokeAPI) and Mega Latias/Latios with Latiasite/Latiosite and a
 provisional Levitate; the Mega Stone slug-coverage test covers both. See
 commit 50aef0c688c16d2560761109cc967fdb4d980044.
+
+## [Reg M-D Item Legality Rules] — Leg 13 (2026-12-01)
+
+Item legality is now a cumulative per-regulation allowlist
+(`config/regulationItems.ts`, including M-B's 15 hold items and 16 stones
+found on Serebii), checked by `validateItemLegality` in Validate Team. DM1's
+items stay out of `VGC_HOLD_ITEMS` until Leg 14; the Pyroar species gap it
+surfaced is tracked in TODO.md. See commit
+e89c6f716c8f89743b88ae2009da710e5fe1b648.

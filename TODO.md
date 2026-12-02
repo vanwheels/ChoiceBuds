@@ -30,21 +30,6 @@ Leg 9.
 Order: Leg 14 needs Leg 13; Leg 16 needs Leg 15; Leg 17 needs Leg 16.
 Legs 9 and 17 are blocked on outside data.
 
-- **[Reg M-D Item Legality Rules] — Leg 13** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  Item legality becomes regulation-scoped (Vanny, 2026-12-01): each
-  regulation's hold items and Mega Stones are what it and earlier ones
-  added, as with species. Add `config/regulationItems.ts` with each
-  regulation's added items (M-C's 12 and every regulation's stones
-  scoped retroactively, plus DM1's eight items) and a per-regulation
-  lookup, make `validateItemLegality` real so import validation uses it,
-  and fix `vgcData.ts`'s "no Choice items" header. Check its call sites
-  first.
-  Done check: tests show the DM1 items legal in M-D only, M-C's items
-  absent from M-A/M-B, and each regulation's Mega Stones gated with it.
-  Full suite passes.
-  Manual verification: no · Review: yes (`/leg-review`, import behavior)
-
 - **[Reg M-D Item Legality Wiring] — Leg 14** *(Last touched: 2026-12-01 ·
   Re-checks: 0)*
   Thread the regulation into the item lists `useGameData.ts` (team item
