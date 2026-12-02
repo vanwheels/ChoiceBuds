@@ -25,26 +25,11 @@ Done when:
 Clause map: line 1 → Legs 12, 13, 16 apply, Leg 9 closes the gaps;
 line 2 → Leg 12 (legality, Megas), Leg 16 (movepools), Leg 17
 (Showdown); line 3 → Leg 13 (import), Leg 14 (picker, calc); line 4 →
-Leg 9.
+Leg 9. Leg 18 is cap cleanup Leg 14 left behind.
 
-Order: Leg 14 needs Leg 13; Leg 16 needs Leg 15; Leg 17 needs Leg 16.
+Order: Leg 16 needs Leg 15; Leg 17 needs Leg 16. Leg 18 runs before
+any further leg that touches `useGameData.ts` or `useDamageCalc.ts`.
 Legs 9 and 17 are blocked on outside data.
-
-- **[Reg M-D Item Legality Wiring] — Leg 14** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  Thread the regulation into the item lists `useGameData.ts` (team item
-  picker) and `useDamageCalc.ts` (calc, via its `regulationId`) build from
-  `VGC_ITEMS`, using Leg 13's `getLegalItems`. Add DM1's eight hold items
-  to `VGC_HOLD_ITEMS` in the same change (Leg 13 left them only in
-  `config/regulationItems.ts`), with their sprites in `itemSprite.test.ts`,
-  and drop the "not in VGC_HOLD_ITEMS yet" notes from `vgcData.ts`'s and
-  `regulationItems.ts`'s headers. Surfaces with no regulation (Box)
-  get the latest regulation's pool, matching §7's balance-change rule.
-  Done check: hook tests show an M-C team's item list lacks the DM1 items
-  and an M-D team's has them, and the calc's list follows its selected
-  regulation. Full suite passes.
-  Manual verification: yes (item picker on an M-C and an M-D team, and
-  in the calc) · Review: yes (`/leg-review`, several surfaces)
 
 - **[Movepool Changes Split] — Leg 15** *(Last touched: 2026-12-01 ·
   Re-checks: 0)*
@@ -94,6 +79,16 @@ Legs 9 and 17 are blocked on outside data.
   Done check: every gap in `docs/investigations/reg-m-d.md` is closed or
   has its own TODO item.
   Manual verification: no · Review: no
+
+- **[Game Data & Calc Hook Split] — Leg 18** *(Last touched: 2026-12-01 ·
+  Re-checks: 0)*
+  `hooks/useGameData.ts` is 569 lines and `hooks/useDamageCalc.ts` 405,
+  both past the ~500 hard cap or the ~300 soft cap. Item Legality Wiring
+  (Leg 14) added to both without splitting first. Move cohesive pieces
+  (useGameData's item list and background item loader, the calc's option
+  lists) into their own hooks or modules. No behavior change.
+  Done check: both files under 300 lines and the full suite passes.
+  Manual verification: no · Review: yes (`/leg-review`, moves code others reference)
 
 ## Unscheduled
 

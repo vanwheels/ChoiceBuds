@@ -250,3 +250,12 @@ found on Serebii), checked by `validateItemLegality` in Validate Team. DM1's
 items stay out of `VGC_HOLD_ITEMS` until Leg 14; the Pyroar species gap it
 surfaced is tracked in TODO.md. See commit
 e89c6f716c8f89743b88ae2009da710e5fe1b648.
+
+## [Reg M-D Item Legality Wiring] — Leg 14 (2026-12-01)
+
+The team item picker (`useGameData`'s new `getItems(regulation)`) and the
+calc's `itemOptions` now list only the regulation's legal items, with the
+Box on the latest pool; DM1's eight hold items joined `VGC_HOLD_ITEMS`.
+Vanny manually checked the picker on M-C and M-D teams and in the calc;
+the hook split it deferred is Leg 18. See commit
+1d0d6ab3b88cd6ac11e0d0e3c4c2fe9a4fd30e1a.
