@@ -29,7 +29,30 @@ Leg 9. Leg 18 is cap cleanup Leg 14 left behind.
 
 Order: Leg 17 needs Leg 16 (done). Leg 18 runs before
 any further leg that touches `useGameData.ts` or `useDamageCalc.ts`.
-Legs 9 and 17 are blocked on outside data.
+Legs 9 and 17 are blocked on outside data. Pyroar Species Legality
+Alias and Audit Script Split were pulled in from Unscheduled on
+2026-12-01 to run during that wait; they sit outside the done-when
+clauses.
+
+- **[Pyroar Species Legality Alias] — Leg 1** *(Last touched: 2026-12-01 ·
+  Re-checks: 0)*
+  `validateSpeciesLegality('Pyroar', …)` and `'Pyroar-F'` are false in
+  every regulation, because the roster holds only `pyroar-male` and
+  nothing canonicalizes bare or female Pyroar to it, so Validate Team
+  flags a legal Showdown-imported Pyroar. Found by Leg 13's stone/species
+  test, which aliases around it. Canonicalize like Squawkabilly's plumages.
+  Done check: a test shows Pyroar and Pyroar-F legal from M-B, and the
+  alias leaves `regulationItems.test.ts`. Full suite passes.
+  Manual verification: no · Review: no
+
+- **[Audit Script Split] — Leg 1** *(Last touched: 2026-12-01 ·
+  Re-checks: 0)*
+  `scripts/auditConfigTables.ts` is 549 lines, past the ~500 hard cap.
+  Movepool Changes Split (Leg 15) touched it only to repoint two file
+  names. Split its per-file check blocks from the shared parse/report
+  helpers. Done check: each file under 300 lines and the audit's totals
+  unchanged.
+  Manual verification: no · Review: no
 
 - **[Reg M-D Showdown Movepool Reconcile] — Leg 17** *(Last touched:
   2026-12-01 · Re-checks: 0)*
@@ -59,26 +82,6 @@ Legs 9 and 17 are blocked on outside data.
   Manual verification: no · Review: no
 
 ## Unscheduled
-
-- **[Audit Script Split] — Leg 1** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  `scripts/auditConfigTables.ts` is 549 lines, past the ~500 hard cap.
-  Movepool Changes Split (Leg 15) touched it only to repoint two file
-  names. Split its per-file check blocks from the shared parse/report
-  helpers. Done check: each file under 300 lines and the audit's totals
-  unchanged.
-  Manual verification: no · Review: no
-
-- **[Pyroar Species Legality Alias] — Leg 1** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  `validateSpeciesLegality('Pyroar', …)` and `'Pyroar-F'` are false in
-  every regulation, because the roster holds only `pyroar-male` and
-  nothing canonicalizes bare or female Pyroar to it, so Validate Team
-  flags a legal Showdown-imported Pyroar. Found by Leg 13's stone/species
-  test, which aliases around it. Canonicalize like Squawkabilly's plumages.
-  Done check: a test shows Pyroar and Pyroar-F legal from M-B, and the
-  alias leaves `regulationItems.test.ts`. Full suite passes.
-  Manual verification: no · Review: no
 
 - **[Move Effect Chance Text] — Leg 1** *(Last touched: 2026-11-24 ·
   Re-checks: 0)*
