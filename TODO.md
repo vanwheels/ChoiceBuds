@@ -29,18 +29,7 @@ Leg 9. Leg 18 is cap cleanup Leg 14 left behind.
 
 Order: Leg 17 needs Leg 16 (done). Leg 18 runs before
 any further leg that touches `useGameData.ts` or `useDamageCalc.ts`.
-Legs 9 and 17 are blocked on outside data. Audit Script Split was
-pulled in from Unscheduled on 2026-12-01 to run during that wait; it
-sits outside the done-when clauses.
-
-- **[Audit Script Split] — Leg 1** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  `scripts/auditConfigTables.ts` is 549 lines, past the ~500 hard cap.
-  Movepool Changes Split (Leg 15) touched it only to repoint two file
-  names. Split its per-file check blocks from the shared parse/report
-  helpers. Done check: each file under 300 lines and the audit's totals
-  unchanged.
-  Manual verification: no · Review: no
+Legs 9 and 17 are blocked on outside data.
 
 - **[Reg M-D Showdown Movepool Reconcile] — Leg 17** *(Last touched:
   2026-12-01 · Re-checks: 0)*

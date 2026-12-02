@@ -290,3 +290,10 @@ repointed. See commit 31ef9df0a2cdfcfc40673ac7c25e6a925f0900f2.
 four legal from M-B (not M-A), and `regulationItems.test.ts` dropped its
 alias. No manual verification (not required). See commit
 a6a811806df1d49dd0920e875a41705b5fbcfe64.
+
+## [Audit Script Split] — Leg 1 (2026-12-01)
+
+`scripts/auditConfigTables.ts` (549 lines) now holds only the scope doc and
+report; AST helpers, dex/findings, and curated vs. extended checks live in
+`scripts/auditConfigTables/`, each under 130 lines, with byte-identical audit
+output. See commit f1926422fba93248efc736e93b6640a0a7bc9014.
