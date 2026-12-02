@@ -191,7 +191,9 @@ every regulation. Only new dated entries get scoped.
 ## 9. Datamine batch 1 (DM1, 2026-12-01)
 
 Relayed by Vanny the day before launch, described as "confirmed so far" by
-the datamine. Everything here is **datamined** until S4 or S7 lists it.
+the datamine. Vanny confirmed on 2026-12-01 that this list is final: these
+species, Megas and items are the whole M-D addition, and Ash-Greninja is out.
+Only stone spellings and the Megas' abilities stay provisional.
 
 **Species.** Twenty beyond the §2 three: Grumpig, Flygon, Zangoose,
 Seviper, Kecleon, Regirock, Regice, Registeel, Latias, Latios, Porygon-Z,
@@ -231,8 +233,8 @@ Latiosite. This contradicts S3/S5 (no items) and `vgcData.ts`'s header
 
 ## Gaps to close after launch (~2026-12-02)
 
-1. ~~The other 21 Reg M-D species~~: 20 named by DM1 (§9). Confirm them
-   and the 24th slot (Ash-Greninja?) against S4 once it's live.
+1. ~~The other 21 Reg M-D species~~: 20 named by DM1 (§9), final per
+   Vanny (2026-12-01). No 24th species; Ash-Greninja is out.
 2. The M-D season rows (M-9 onward, three seasons per S4).
 3. ~~Mega Tatsugiri's ability name~~: Premium Grade (Vanny, 2026-11-24).
    Still confirm the spelling against Serebii once it's listed.
@@ -241,6 +243,6 @@ Latiosite. This contradicts S3/S5 (no items) and `vgcData.ts`'s header
    reachable.
 6. Showdown's `champions` mod, once M-D lands there, to cross-check the S5
    balance changes.
-7. DM1's Mega Latias/Latios against S4's Mega table, and their stones'
-   spelling against S7.
-8. DM1's eight hold items against S7.
+7. Latiasite/Latiosite spelling against S7, and Mega Latias/Latios's
+   abilities against Showdown's `champions` mod (TODO.md Leg 17).
+8. ~~DM1's eight hold items against S7~~: final per Vanny (2026-12-01).
