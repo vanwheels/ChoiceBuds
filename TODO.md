@@ -35,8 +35,9 @@ the exact-movepool path. Leg 9 is blocked on outside data.
 
 - **[Greninja Battle Bond Legality] — Leg 20** *(Last touched:
   2026-12-02 · Re-checks: 0)*
-  Built in the repo, tests pass; waiting on Vanny's manual check and
-  `/leg-review`.
+  Built in `b9b744e`, tests pass. Manual check passed 2026-12-02 (web:
+  import, card ability/Mega/moves, M-C validation, picker name, calc);
+  waiting on `/leg-review`.
   §10's game data diff and Serebii's M-D page add Greninja (Battle Bond)
   in Reg M-D: a separate form with Battle Bond (Gen 9 effect, +1
   Atk/SpA/Spe once on a KO, no Ash form), base Greninja's movepool, and
