@@ -220,8 +220,10 @@ Latiosite. This contradicts S3/S5 (no items) and `vgcData.ts`'s header
 - **Scoping gap:** `VGC_HOLD_ITEMS` is one global pool, and every
   `CHAMPIONS_RULESETS` entry's `allowedItems` is empty. Adding these items
   shows them in M-A to M-C teams too, unless item legality becomes
-  regulation-scoped the way §7 scoped balance changes. Vanny decides
-  which before the item leg is built.
+  regulation-scoped the way §7 scoped balance changes. Decided by Vanny,
+  2026-12-01: scope it. Each regulation's legal items are what it and
+  earlier regulations added, the same cumulative model as species, and
+  Mega Stones included.
 - `@smogon/calc` already models all eight, so damage needs no new logic.
   Choice Band/Specs, Assault Vest and Weakness Policy only need to be
   reachable from the calc's item picker. The orbs and Mirror Herb have

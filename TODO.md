@@ -59,7 +59,7 @@ Findings for all legs below: `docs/investigations/reg-m-d.md`. Legs 3-5
 each need only Leg 2; Legs 6-8 also need Leg 5. Leg 9 waits for launch.
 
 Legs 11-13 come from datamine batch 1 (the doc's §9). Leg 12 needs Leg
-11. Leg 13 needs Vanny's item-scoping decision.
+11. Leg 13 is independent of both.
 
 - **[Regulation Roster Split] — Leg 11** *(Last touched: 2026-12-01 ·
   Re-checks: 0)*
@@ -84,17 +84,18 @@ Legs 11-13 come from datamine batch 1 (the doc's §9). Leg 12 needs Leg
 
 - **[Reg M-D Item Pool] — Leg 13** *(Last touched: 2026-12-01 ·
   Re-checks: 0)*
-  Blocked: Vanny decides whether item legality becomes regulation-scoped
-  (the doc's §9 scoping gap) or the eight items join the global pool.
-  Then add Choice Band, Choice Specs, Assault Vest, Weakness Policy, Toxic
-  Orb, Flame Orb, Adrenaline Orb and Mirror Herb to `config/vgcData.ts`,
-  and fix its header's "no Choice items" line. If scoped, this crosses
-  item pickers, import validation and the calc, so plan it before
-  building and give it a `/leg-review`.
-  Done check: the items are pickable and importable where the decision
-  says, and absent where it says. Full suite passes.
-  Manual verification: yes (item picker on a team and in the calc) ·
-  Review: yes if scoped
+  Item legality becomes regulation-scoped (Vanny, 2026-12-01): each
+  regulation's hold items and Mega Stones are what it and earlier ones
+  added, as with species. That scopes M-C's 12 items and each
+  regulation's stones retroactively, then adds the eight DM1 items and
+  fixes `vgcData.ts`'s "no Choice items" header. This crosses item
+  pickers, import validation and the calc, so plan first and split if it
+  won't fit one session.
+  Done check: tests show the DM1 items legal in M-D only, M-C's items
+  absent from M-A/M-B, and each regulation's Mega Stones gated with it.
+  Full suite passes.
+  Manual verification: yes (item picker on an M-C and an M-D team, and
+  in the calc) · Review: yes (`/leg-review`)
 
 - **[Reg M-D Post-Launch Re-check] — Leg 9** *(Last touched: 2026-11-24 ·
   Re-checks: 0)*
