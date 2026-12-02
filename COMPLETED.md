@@ -309,3 +309,14 @@ The 23 M-D species now take their exact §10 movepools from
 and the interim SV ∪ Z-A path is gone. A test parses the game data diff
 directly and checks every species, tagged and untagged. No manual
 verification (not required). See commit f382cc119b3247f31834ca6bfc3f43955d7212d0.
+
+## [Greninja Battle Bond Legality] — Leg 20 (2026-12-02)
+
+Greninja (Battle Bond) is legal from Reg M-D only. Showdown's `Greninja-Bond`
+maps to PokeAPI's `greninja-battle-bond` through one shared table, and the
+form gets the game data diff's 64-move list, Mega Evolution via Greninjite,
+Battle Bond's Gen 9 description and Greninja's animated GIF. Vanny checked
+it manually on web: import, card ability/Mega/moves, M-C validation, the
+picker name and the calc. `/leg-review` found misplaced doc comments and the
+duplicated slug mapping, both fixed in the second commit. See commits
+b9b744ed263d96381509ca175237fe776377c61c and 8214cb99b5bfe47b4950c21f498455c2b56e3bf4.

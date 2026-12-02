@@ -6,7 +6,7 @@ highest-to-lowest priority within each section.
 ## Current Milestone: Reg M-D Update
 
 Resumed 2026-12-01 from its 2026-11-24 deferral, with Legs 1-8, 10 and
-12-19 done. Datamine batch 1 (`docs/investigations/reg-m-d.md` §9) is
+12-20 done. Datamine batch 1 (`docs/investigations/reg-m-d.md` §9) is
 final per Vanny, 2026-12-01, except where the launch-day game data diff
 (§10, "reliable" per Vanny 2026-12-02) supersedes it: Mega Tatsugiri's
 ability is Special Order, and Greninja (Battle Bond) is an M-D addition.
@@ -32,24 +32,6 @@ M-11).
 
 Order: Leg 17 runs before Leg 20, so Greninja-Bond's movepool lands on
 the exact-movepool path. Leg 9 is blocked on outside data.
-
-- **[Greninja Battle Bond Legality] — Leg 20** *(Last touched:
-  2026-12-02 · Re-checks: 0)*
-  Built in `b9b744e`, tests pass. Manual check passed 2026-12-02 (web:
-  import, card ability/Mega/moves, M-C validation, picker name, calc);
-  waiting on `/leg-review`.
-  §10's game data diff and Serebii's M-D page add Greninja (Battle Bond)
-  in Reg M-D: a separate form with Battle Bond (Gen 9 effect, +1
-  Atk/SpA/Spe once on a KO, no Ash form), base Greninja's movepool, and
-  Mega Evolution into Mega Greninja. Make it legal from M-D only, import
-  Showdown's `Greninja-Bond`, and resolve its PokeAPI slug, sprite, calc
-  species and Greninjite mapping. Check the gender/form rule
-  (`.claude/rules/gender-form-handling.md`) and list every property the
-  form changes before building (`.claude/rules/form-toggle-features.md`).
-  Done check: a `Greninja-Bond` import validates in M-D, fails in M-C,
-  shows Battle Bond and can Mega Evolve; tests cover the legality and
-  parse. Full suite passes.
-  Manual verification: yes (import, card, calc) · Review: yes
 
 - **[Reg M-D Post-Launch Re-check] — Leg 9** *(Last touched: 2026-12-02 ·
   Re-checks: 1)*
