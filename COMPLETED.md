@@ -226,3 +226,11 @@ Mapped bare "Tatsugiri" to `tatsugiri-curly` in `normalizeSpeciesForAPI`; tests
 show all three forms resolve to REG-MD-legal slugs. Heatran and Dondozo needed
 no mapping. No manual verification (not required). See commit
 879823b3c343a664d162f771cc6cbfe297286803.
+
+## [Regulation Roster Split] — Leg 11 (2026-12-01)
+
+Moved the `REG_M*_SPECIES` allowlists and their sourcing notes from
+`utils/pokemonRules.ts` (637 → 235 lines) into `config/regulationRosters.ts`
+(412 lines); legality logic stayed put. Full suite passes. No manual
+verification (not required). See commit
+a809da449ac97efcbfe67cdd768f9d7bd7e80904.

@@ -30,16 +30,6 @@ Leg 9.
 Order: Leg 12 needs Leg 11; Leg 14 needs Leg 13; Leg 16 needs Legs 12
 and 15; Leg 17 needs Leg 16. Legs 9 and 17 are blocked on outside data.
 
-- **[Regulation Roster Split] — Leg 11** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  `utils/pokemonRules.ts` is 637 lines, past the 500 hard cap, and Leg 12
-  adds about 20 more. Move the `REG_M*_SPECIES` allowlists and their
-  source comments into `config/regulationRosters.ts`, which also follows
-  the static-tables-in-`config/` rule. Leave the ruleset/legality logic
-  in `pokemonRules.ts`. No behavior change.
-  Done check: both files are under 500 lines and the full suite passes.
-  Manual verification: no · Review: no
-
 - **[Reg M-D Datamined Roster & Megas] — Leg 12** *(Last touched:
   2026-12-01 · Re-checks: 0)*
   Add DM1's 20 species to `REG_MD_ADDED_SPECIES`, checking each slug
