@@ -233,10 +233,7 @@ export async function fetchSpeciesLearnset(
   const data = await fetchJSON<PokeAPISpeciesResponse>(`/pokemon/${normalizedSpecies}`);
   if (!data) return null;
 
-  const { moves, hasChampionsMoveData } = selectLearnsetMoves(
-    normalizedSpecies,
-    data.moves || [],
-  );
+  const { moves, hasChampionsMoveData } = selectLearnsetMoves(normalizedSpecies, data.moves || []);
 
   const now = Date.now();
   return {
