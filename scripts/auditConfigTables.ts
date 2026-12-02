@@ -309,14 +309,14 @@ function checkMoveListAgainst(file: string, table: string, entries: [string, str
   );
 }
 
-// --- championsMovepoolChanges.ts ---
+// --- championsSpeciesMovepoolChanges.ts / championsGloballyRemovedMoves.ts ---
 interface MovepoolContradictionHit {
   species: string;
   move: string;
 }
 const movepoolContradictions: MovepoolContradictionHit[] = [];
 {
-  const file = 'championsMovepoolChanges.ts';
+  const file = 'championsSpeciesMovepoolChanges.ts';
   const source = parseFile(file);
   const additionsExpr = findConst(source, 'CHAMPIONS_MOVEPOOL_ADDITIONS');
   const removalsExpr = findConst(source, 'CHAMPIONS_MOVEPOOL_REMOVALS');
@@ -324,10 +324,11 @@ const movepoolContradictions: MovepoolContradictionHit[] = [];
   const removals = objectEntriesOfStringArrays(removalsExpr);
   checkMoveListAgainst(file, 'CHAMPIONS_MOVEPOOL_ADDITIONS', additions);
   checkMoveListAgainst(file, 'CHAMPIONS_MOVEPOOL_REMOVALS', removals);
+  const globalFile = 'championsGloballyRemovedMoves.ts';
   checkKeysAgainst(
-    file,
+    globalFile,
     'GLOBALLY_REMOVED_MOVES',
-    stringArrayLiteral(findConst(source, 'GLOBALLY_REMOVED_MOVES')),
+    stringArrayLiteral(findConst(parseFile(globalFile), 'GLOBALLY_REMOVED_MOVES')),
     KNOWN_MOVES,
     'move',
   );
@@ -539,7 +540,7 @@ for (const hit of refHits) {
 console.log(`\nMovepool add/remove contradictions: ${movepoolContradictions.length}`);
 for (const hit of movepoolContradictions) {
   console.log(
-    `  - championsMovepoolChanges.ts — "${hit.species}" both adds and removes "${hit.move}"`,
+    `  - championsSpeciesMovepoolChanges.ts — "${hit.species}" both adds and removes "${hit.move}"`,
   );
 }
 

@@ -8,7 +8,7 @@
  * docs/investigations/champions-showdown-mod-audit.md's Leg 4b section),
  * and both `CHAMPIONS_MOVEPOOL_ADDITIONS`/`CHAMPIONS_MOVEPOOL_REMOVALS` now
  * hold real entries for all 25 Reg M-C-added species (Reg M-C
- * Z-A-Exclusive Movepool Audit Leg 1, 2026-09-30 - see file header), not
+ * Z-A-Exclusive Movepool Audit Leg 1, 2026-09-30 - see the audit doc), not
  * just the 5 single-move entries added piecemeal during Reg M-C Prep,
  * alongside the generic per-species mechanism test exercised against a
  * throwaway 'test-species' key.
@@ -18,9 +18,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   applyChampionsMovepoolChanges,
   applyChampionsPatchRemovals,
+} from './championsMovepoolChanges';
+import {
   CHAMPIONS_MOVEPOOL_ADDITIONS,
   CHAMPIONS_MOVEPOOL_REMOVALS,
-} from './championsMovepoolChanges';
+} from './championsSpeciesMovepoolChanges';
 
 describe('applyChampionsMovepoolChanges', () => {
   it('strips a globally-removed move regardless of species', () => {
