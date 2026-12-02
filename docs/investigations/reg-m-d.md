@@ -12,7 +12,9 @@ re-check leg covers that.
 Status of each change: **confirmed** means a primary source states it.
 **Provisional** means it comes from Showdown's mainline `data/`, which
 models Legends Z-A rather than Champions, and needs re-checking once
-Serebii publishes it. **Open** means no source has it yet.
+Serebii publishes it. **Datamined** means it's from the pre-launch
+datamine Vanny relayed (§9), and needs a Serebii re-check after launch.
+**Open** means no source has it yet.
 
 ## Sources read
 
@@ -27,6 +29,7 @@ Serebii publishes it. **Open** means no source has it yet.
 | S7 | serebii.net/pokemonchampions/items.shtml | 2026-11-24 |
 | D1 | smogon/pokemon-showdown `data/pokedex.ts`, `data/items.ts` (master) | 2026-11-24 |
 | D2 | `@smogon/calc` in node_modules, `dist/data/items.js`/`species.js` | 2026-11-24 |
+| DM1 | Pre-launch datamine, relayed by Vanny (§9) | 2026-12-01 |
 
 Showdown's `data/mods/champions/` has no M-D changes yet. Its last commit
 was 2026-11-15, Last Resort. No source returned a 404 except
@@ -58,7 +61,8 @@ S4's "Newly Useable Pokémon" table, read in full, has only 7 rows:
 | 0485 | Heatran | confirmed (S4) |
 | 0977 | Dondozo | confirmed (S4) |
 | 0978 | Tatsugiri (Curly/Droopy/Stretchy) | confirmed (S4; three Mega rows with icons `978-m`/`-md`/`-ms` imply all three forms) |
-| — | 21 further species | **open**: S3's count, but no source names them |
+| — | 20 further species | **datamined** (DM1, §9) |
+| — | 1 remaining slot of S3's count | **open**: possibly Ash-Greninja (§9) |
 
 - Heatran is the first Legendary legal in Champions. S4 calls it "the
   first Sub Legendary Pokémon".
@@ -180,12 +184,53 @@ every regulation. Only new dated entries get scoped.
 
 ## 8. Not applicable
 
-- No items added or removed (S3, S5).
+- ~~No items added or removed (S3, S5).~~ Superseded by DM1: eight hold
+  items plus two Mega Stones (§9).
 - No move power or type changes, and no new moves (S5).
+
+## 9. Datamine batch 1 (DM1, 2026-12-01)
+
+Relayed by Vanny the day before launch, described as "confirmed so far" by
+the datamine. Everything here is **datamined** until S4 or S7 lists it.
+
+**Species.** Twenty beyond the §2 three: Grumpig, Flygon, Zangoose,
+Seviper, Kecleon, Regirock, Regice, Registeel, Latias, Latios, Porygon-Z,
+Regigigas, Cryogonal, Cobalion, Terrakion, Virizion, Regieleki,
+Regidrago, Grafaiai, Flamigo. With Heatran, Dondozo and Tatsugiri that's
+23 species against S3's 24. The datamine flags Ash-Greninja (Battle Bond)
+as possible. Base Greninja is already legal from M-A, so Ash-Greninja
+would be a form and an open question, not a roster add, until confirmed.
+The build leg checks each slug against PokeAPI's live resources. Regional
+or alternate forms of these species aren't implied.
+
+**Megas.** Mega Latias (Latiasite) and Mega Latios (Latiosite), alongside
+§3's Heatran and Tatsugiri. That makes four Mega *species*, which fits
+S3's "4 Mega Evolutions" if it counted species. It conflicts with S4's
+Mega table, which listed only Heatran's and Tatsugiri's four rows, so S4
+was either incomplete or DM1 is wrong. The Serebii re-check settles it.
+Abilities and stats are the mainline ones (Levitate, D1/D2) and stay
+provisional until Serebii lists them, since Champions has changed Mega
+abilities before.
+
+**Items.** Choice Band, Choice Specs, Assault Vest, Weakness Policy, Toxic
+Orb, Flame Orb, Adrenaline Orb and Mirror Herb, plus Latiasite and
+Latiosite. This contradicts S3/S5 (no items) and `vgcData.ts`'s header
+("no Choice items, Assault Vest... exist in this game").
+
+- **Scoping gap:** `VGC_HOLD_ITEMS` is one global pool, and every
+  `CHAMPIONS_RULESETS` entry's `allowedItems` is empty. Adding these items
+  shows them in M-A to M-C teams too, unless item legality becomes
+  regulation-scoped the way §7 scoped balance changes. Vanny decides
+  which before the item leg is built.
+- `@smogon/calc` already models all eight, so damage needs no new logic.
+  Choice Band/Specs, Assault Vest and Weakness Policy only need to be
+  reachable from the calc's item picker. The orbs and Mirror Herb have
+  no damage effect at selection time.
 
 ## Gaps to close after launch (~2026-12-02)
 
-1. The other 21 Reg M-D species. Re-read S4 once the regulation is live.
+1. ~~The other 21 Reg M-D species~~: 20 named by DM1 (§9). Confirm them
+   and the 24th slot (Ash-Greninja?) against S4 once it's live.
 2. The M-D season rows (M-9 onward, three seasons per S4).
 3. ~~Mega Tatsugiri's ability name~~: Premium Grade (Vanny, 2026-11-24).
    Still confirm the spelling against Serebii once it's listed.
@@ -194,3 +239,6 @@ every regulation. Only new dated entries get scoped.
    reachable.
 6. Showdown's `champions` mod, once M-D lands there, to cross-check the S5
    balance changes.
+7. DM1's Mega Latias/Latios against S4's Mega table, and their stones'
+   spelling against S7.
+8. DM1's eight hold items against S7.

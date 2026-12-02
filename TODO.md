@@ -58,11 +58,49 @@ Done when:
 Findings for all legs below: `docs/investigations/reg-m-d.md`. Legs 3-5
 each need only Leg 2; Legs 6-8 also need Leg 5. Leg 9 waits for launch.
 
+Legs 11-13 come from datamine batch 1 (the doc's §9). Leg 12 needs Leg
+11. Leg 13 needs Vanny's item-scoping decision.
+
+- **[Regulation Roster Split] — Leg 11** *(Last touched: 2026-12-01 ·
+  Re-checks: 0)*
+  `utils/pokemonRules.ts` is 637 lines, past the 500 hard cap, and Leg 12
+  adds about 20 more. Move the `REG_M*_SPECIES` allowlists and their
+  source comments into `config/regulationRosters.ts`, which also follows
+  the static-tables-in-`config/` rule. Leave the ruleset/legality logic
+  in `pokemonRules.ts`. No behavior change.
+  Done check: both files are under 500 lines and the full suite passes.
+  Manual verification: no · Review: no
+
+- **[Reg M-D Datamined Roster & Megas] — Leg 12** *(Last touched:
+  2026-12-01 · Re-checks: 0)*
+  Add DM1's 20 species to `REG_MD_ADDED_SPECIES`, checking each slug
+  against PokeAPI's live resources. Add Mega Latias/Latios across
+  `megaEvolution.ts`, `megaAbilities.ts` (Levitate, provisional) and
+  `VGC_MEGA_STONES` (Latiasite, Latiosite). Ash-Greninja stays out until
+  confirmed. Run the Mega Stone slug-coverage sibling check.
+  Done check: tests show all 20 species legal in M-D and not in M-C, and
+  both stones resolve to their Mega in M-D. Full suite passes.
+  Manual verification: no · Review: no
+
+- **[Reg M-D Item Pool] — Leg 13** *(Last touched: 2026-12-01 ·
+  Re-checks: 0)*
+  Blocked: Vanny decides whether item legality becomes regulation-scoped
+  (the doc's §9 scoping gap) or the eight items join the global pool.
+  Then add Choice Band, Choice Specs, Assault Vest, Weakness Policy, Toxic
+  Orb, Flame Orb, Adrenaline Orb and Mirror Herb to `config/vgcData.ts`,
+  and fix its header's "no Choice items" line. If scoped, this crosses
+  item pickers, import validation and the calc, so plan it before
+  building and give it a `/leg-review`.
+  Done check: the items are pickable and importable where the decision
+  says, and absent where it says. Full suite passes.
+  Manual verification: yes (item picker on a team and in the calc) ·
+  Review: yes if scoped
+
 - **[Reg M-D Post-Launch Re-check] — Leg 9** *(Last touched: 2026-11-24 ·
   Re-checks: 0)*
   Blocked: Reg M-D launches 2026-12-02; the data isn't published before then.
-  Close the doc's "Gaps to close after launch" list: the other 21 M-D
-  species, the M-D season rows (three seasons), the Premium Grade/
+  Close the doc's "Gaps to close after launch" list: confirming DM1's
+  species, Megas and items plus the 24th species slot, the M-D season rows (three seasons), the Premium Grade/
   Heatranite/Tatsugirinite spellings on Serebii, and a Bulbapedia and
   Showdown `champions`-mod cross-check of everything else. Also add
   `'Reg M-D': 'Champions M-D'` to `services/vgcPastes.ts`'s tab map once
