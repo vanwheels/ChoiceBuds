@@ -12,6 +12,7 @@ import type {
   ImportedPokemonInfo,
 } from '../types/pokemon';
 import { NEVER_EXPIRES } from '../utils/cacheExpiry';
+import { SHOWDOWN_FORM_TO_POKEAPI_SLUG } from '../config/regulationRosters';
 
 /**
  * Base URL for PokeAPI v2
@@ -206,12 +207,9 @@ export function normalizeSpeciesForAPI(name: string, gender?: 'M' | 'F' | 'N' | 
     'tauros-paldea-combat': 'tauros-paldea-combat-breed',
     'tauros-paldea-blaze': 'tauros-paldea-blaze-breed',
     'tauros-paldea-aqua': 'tauros-paldea-aqua-breed',
-    // Reg M-D: Showdown's "Greninja-Bond" is PokeAPI's `greninja-battle-bond`
-    // (bare `greninja-bond` 404s). utils/pokemonRules.ts maps it the same way.
-    'greninja-bond': 'greninja-battle-bond',
   };
 
-  return formMappings[normalized] || normalized;
+  return SHOWDOWN_FORM_TO_POKEAPI_SLUG[normalized] ?? (formMappings[normalized] || normalized);
 }
 
 /**

@@ -1423,7 +1423,6 @@ const TATSUGIRI = [
   'whirlpool',
 ];
 
-/** Exact movepool per learnset slug (services/pokeapi.ts normalizeSpeciesForAPI form). */
 /** Greninja (Battle Bond): GD's list, identical to base Greninja's. */
 const GRENINJA_BOND = [
   'acrobatics',
@@ -1492,6 +1491,7 @@ const GRENINJA_BOND = [
   'weather-ball',
 ];
 
+/** Exact movepool per learnset slug (services/pokeapi.ts normalizeSpeciesForAPI form). */
 export const REG_MD_MOVEPOOLS: Readonly<Record<string, readonly string[]>> = {
   grumpig: GRUMPIG,
   flygon: FLYGON,

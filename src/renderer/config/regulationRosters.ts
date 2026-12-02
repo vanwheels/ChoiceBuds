@@ -438,7 +438,17 @@ export const REG_MD_ADDED_SPECIES: string[] = [
 /**
  * Reg M-D's added forms of species already legal earlier: Greninja (Battle
  * Bond), per the launch-day game data diff (docs/investigations/reg-m-d.md
- * §10). PokeAPI's slug; utils/pokemonRules.ts maps Showdown's "Greninja-Bond"
- * onto it. Ash-Greninja stays illegal: Champions has no Ash form.
+ * §10). PokeAPI's slug; SHOWDOWN_FORM_TO_POKEAPI_SLUG maps Showdown's
+ * "Greninja-Bond" onto it. Ash-Greninja stays illegal: Champions has no Ash form.
  */
 export const REG_MD_ADDED_FORMS: string[] = ['greninja-battle-bond'];
+
+/**
+ * Showdown form names (normalized slugs) whose PokeAPI resource is spelled
+ * differently. One table for both lookups: services/pokeapi.ts fetches under
+ * the mapped slug, and utils/pokemonRules.ts checks legality under it, so a
+ * form added to only one of them would validate and fetch different slugs.
+ */
+export const SHOWDOWN_FORM_TO_POKEAPI_SLUG: Readonly<Record<string, string>> = {
+  'greninja-bond': 'greninja-battle-bond',
+};

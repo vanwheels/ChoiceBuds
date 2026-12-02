@@ -71,12 +71,6 @@ const HYPHENATED_BASE_SPECIES: readonly string[] = [
 ];
 
 /**
- * Showdown's animated filenames keep exactly one hyphen, between base species
- * and forme ("castform-snowy", "landorus-therian"), while hyphens inside the
- * forme are dropped ("charizard-mega-x" -> "charizard-megax"). Verified
- * against the live CDN; the stripped-everything id 404s for every forme.
- */
-/**
  * Forms that look identical to their base and have no Showdown GIF of their
  * own (`greninja-bond.gif` 404s, checked 2026-12-02), so they borrow the
  * base's instead of degrading to the static sprite.
@@ -86,6 +80,12 @@ const ANIMATED_SPRITE_ALIASES: Record<string, string> = {
   'greninja-battle-bond': 'greninja',
 };
 
+/**
+ * Showdown's animated filenames keep exactly one hyphen, between base species
+ * and forme ("castform-snowy", "landorus-therian"), while hyphens inside the
+ * forme are dropped ("charizard-mega-x" -> "charizard-megax"). Verified
+ * against the live CDN; the stripped-everything id 404s for every forme.
+ */
 function toShowdownAnimatedId(name: string): string {
   const lower = name.toLowerCase().trim();
   const alias = ANIMATED_SPRITE_ALIASES[lower];
