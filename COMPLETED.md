@@ -297,3 +297,7 @@ a6a811806df1d49dd0920e875a41705b5fbcfe64.
 report; AST helpers, dex/findings, and curated vs. extended checks live in
 `scripts/auditConfigTables/`, each under 130 lines, with byte-identical audit
 output. See commit f1926422fba93248efc736e93b6640a0a7bc9014.
+
+## [Reg M-D Launch Data Corrections] — Leg 19 (2026-12-02)
+
+Applied the launch-day game data diff (now `docs/investigations/reg-m-d-game-data-diff.txt`): Mega Tatsugiri is Special Order, Season M-9 is in, and its movepools were verified against Showdown's `champions` mod, unblocking Leg 17 and filing Greninja Battle Bond as Leg 20. No manual verification (not required). See commit 8bf8284a6d81db9eeaeba4503c295c72dc01d4e6.
