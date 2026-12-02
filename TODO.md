@@ -58,16 +58,6 @@ Legs 9 and 17 are blocked on outside data.
   has its own TODO item.
   Manual verification: no · Review: no
 
-- **[Game Data & Calc Hook Split] — Leg 18** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  `hooks/useGameData.ts` is 569 lines and `hooks/useDamageCalc.ts` 405,
-  both past the ~500 hard cap or the ~300 soft cap. Item Legality Wiring
-  (Leg 14) added to both without splitting first. Move cohesive pieces
-  (useGameData's item list and background item loader, the calc's option
-  lists) into their own hooks or modules. No behavior change.
-  Done check: both files under 300 lines and the full suite passes.
-  Manual verification: no · Review: yes (`/leg-review`, moves code others reference)
-
 ## Unscheduled
 
 - **[Audit Script Split] — Leg 1** *(Last touched: 2026-12-01 ·

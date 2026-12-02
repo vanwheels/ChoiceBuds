@@ -274,3 +274,11 @@ M-D species now get SV ∪ Z-A at fetch time and skip the gated hand tables,
 which were stripping Magma Storm, Crush Grip and Mist Ball. Tests cover
 Heatran (both), Flygon (SV only) and Kecleon (Z-A only). See commit
 49f9f2d732db4afe96c9ed4f762c76a64a6e285d.
+
+## [Game Data & Calc Hook Split] — Leg 18 (2026-12-01)
+
+Split `useGameData.ts` (569 → 290 lines) into `useGameDataPersistence`,
+`useGameDataItems` and the pure `utils/gameDataReadBoundary.ts`, and
+`useDamageCalc.ts` (405 → 280) into `useCalcOptions` and `useCalcSideStats`;
+no behavior change, `/leg-review` clean after five stale comments were
+repointed. See commit 31ef9df0a2cdfcfc40673ac7c25e6a925f0900f2.
