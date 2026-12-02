@@ -258,4 +258,4 @@ calc's `itemOptions` now list only the regulation's legal items, with the
 Box on the latest pool; DM1's eight hold items joined `VGC_HOLD_ITEMS`.
 Vanny manually checked the picker on M-C and M-D teams and in the calc;
 the hook split it deferred is Leg 18. See commit
-1d0d6ab3b88cd6ac11e0d0e3c4c2fe9a4fd30e1a.
+caf53d0cf8fc8255835b18d6e8f7a48383b4e80b.
