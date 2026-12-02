@@ -31,17 +31,6 @@ Order: Leg 16 needs Leg 15; Leg 17 needs Leg 16. Leg 18 runs before
 any further leg that touches `useGameData.ts` or `useDamageCalc.ts`.
 Legs 9 and 17 are blocked on outside data.
 
-- **[Movepool Changes Split] — Leg 15** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  `config/championsMovepoolChanges.ts` is 800 lines, past the hard cap,
-  and Leg 16 adds rows for 23 species. Move its dated history header to
-  `docs/investigations/champions-showdown-mod-audit.md`, leaving a short
-  why-comment, and move the per-species M-C tables into their own config
-  file. No behavior change.
-  Done check: every file it touches is under 300 lines and the full suite
-  passes.
-  Manual verification: no · Review: no
-
 - **[Reg M-D Species Movepools] — Leg 16** *(Last touched: 2026-12-01 ·
   Re-checks: 0)*
   Showdown's `champions` mod has no M-D learnsets yet (checked
@@ -91,6 +80,15 @@ Legs 9 and 17 are blocked on outside data.
   Manual verification: no · Review: yes (`/leg-review`, moves code others reference)
 
 ## Unscheduled
+
+- **[Audit Script Split] — Leg 1** *(Last touched: 2026-12-01 ·
+  Re-checks: 0)*
+  `scripts/auditConfigTables.ts` is 549 lines, past the ~500 hard cap.
+  Movepool Changes Split (Leg 15) touched it only to repoint two file
+  names. Split its per-file check blocks from the shared parse/report
+  helpers. Done check: each file under 300 lines and the audit's totals
+  unchanged.
+  Manual verification: no · Review: no
 
 - **[Pyroar Species Legality Alias] — Leg 1** *(Last touched: 2026-12-01 ·
   Re-checks: 0)*

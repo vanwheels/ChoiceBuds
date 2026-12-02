@@ -259,3 +259,10 @@ Box on the latest pool; DM1's eight hold items joined `VGC_HOLD_ITEMS`.
 Vanny manually checked the picker on M-C and M-D teams and in the calc;
 the hook split it deferred is Leg 18. See commit
 caf53d0cf8fc8255835b18d6e8f7a48383b4e80b.
+
+## [Movepool Changes Split] — Leg 15 (2026-12-01)
+
+Split `config/championsMovepoolChanges.ts` (800 lines) into the logic file,
+`championsGloballyRemovedMoves.ts` and `championsSpeciesMovepoolChanges.ts`,
+and moved its dated header history to the Showdown mod audit doc; no
+behavior change. See commit 95f0f8b3a06f8acef535f1537db981c77c842a04.
