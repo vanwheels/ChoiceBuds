@@ -17,6 +17,17 @@ highest-to-lowest priority within each section.
   Done check: every gap in that doc is closed or has its own TODO item.
   Manual verification: no · Review: no
 
+- **[Flaky Regulation Patches Test] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 0)*
+  `useGameData.regulationPatches.test.ts`'s "getEnrichedSpeciesOptions
+  resolves the learnset and its moves for the given regulation" hit the 5s
+  timeout during the v0.19.0 gate's full run, then passed alone in ~1.5s
+  and on a full rerun. Release and deploy CI run the suite, so it can fail
+  a build at random. Find what makes it slow under load and fix that,
+  rather than only raising the timeout.
+  Done check: three consecutive full-suite runs pass. Full suite passes.
+  Manual verification: no · Review: no
+
 - **[Species Clause Across Forms] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   `teamValidation.ts` flags duplicates by species text, so Greninja plus
