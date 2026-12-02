@@ -29,21 +29,9 @@ Leg 9. Leg 18 is cap cleanup Leg 14 left behind.
 
 Order: Leg 17 needs Leg 16 (done). Leg 18 runs before
 any further leg that touches `useGameData.ts` or `useDamageCalc.ts`.
-Legs 9 and 17 are blocked on outside data. Pyroar Species Legality
-Alias and Audit Script Split were pulled in from Unscheduled on
-2026-12-01 to run during that wait; they sit outside the done-when
-clauses.
-
-- **[Pyroar Species Legality Alias] — Leg 1** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  `validateSpeciesLegality('Pyroar', …)` and `'Pyroar-F'` are false in
-  every regulation, because the roster holds only `pyroar-male` and
-  nothing canonicalizes bare or female Pyroar to it, so Validate Team
-  flags a legal Showdown-imported Pyroar. Found by Leg 13's stone/species
-  test, which aliases around it. Canonicalize like Squawkabilly's plumages.
-  Done check: a test shows Pyroar and Pyroar-F legal from M-B, and the
-  alias leaves `regulationItems.test.ts`. Full suite passes.
-  Manual verification: no · Review: no
+Legs 9 and 17 are blocked on outside data. Audit Script Split was
+pulled in from Unscheduled on 2026-12-01 to run during that wait; it
+sits outside the done-when clauses.
 
 - **[Audit Script Split] — Leg 1** *(Last touched: 2026-12-01 ·
   Re-checks: 0)*

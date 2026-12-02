@@ -282,3 +282,11 @@ Split `useGameData.ts` (569 → 290 lines) into `useGameDataPersistence`,
 `useDamageCalc.ts` (405 → 280) into `useCalcOptions` and `useCalcSideStats`;
 no behavior change, `/leg-review` clean after five stale comments were
 repointed. See commit 31ef9df0a2cdfcfc40673ac7c25e6a925f0900f2.
+
+## [Pyroar Species Legality Alias] — Leg 1 (2026-12-01)
+
+`canonicalizeCosmeticVariantSlug` now collapses bare, `-m`/`-f` and
+`-male`/`-female` Pyroar onto the roster's `pyroar-male`; a test shows all
+four legal from M-B (not M-A), and `regulationItems.test.ts` dropped its
+alias. No manual verification (not required). See commit
+a6a811806df1d49dd0920e875a41705b5fbcfe64.
