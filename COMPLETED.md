@@ -1,4 +1,4 @@
-﻿# ChoiceBuds - Completed Work Log
+# ChoiceBuds - Completed Work Log
 
 Archive of finished work, split out of `TODO.md` (2026-07-08) to keep the
 active task list quick to scan. Newest entries first. Cross-references to
