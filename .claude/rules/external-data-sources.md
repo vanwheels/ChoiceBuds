@@ -180,6 +180,13 @@ Added from the Sprite, Filter & Search Fixes post mortem
   the GIF as the only sprite. Show the static sprite and swap to the GIF on
   load.
 
+## Provisional values
+
+Mark every guessed or pre-launch value in `config/` with a `PROVISIONAL:`
+comment naming its source. A post-launch re-check leg greps for
+`PROVISIONAL:` and confirms or corrects each hit; a release cut while any
+remain lists them in its notes.
+
 ## Keeping this current
 
 Any new external data or asset source (a new site to hotlink from, a new

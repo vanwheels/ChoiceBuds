@@ -122,3 +122,8 @@ milestone.
   one page with 14 deep-dives, TODO.md layout aligned, whole-tree git
   staging guard —
   [post-mortem](docs/postmortems/conventions-catch-up-and-choicemods-practice-port.md)
+- **Reg M-D Update** — 2026-11-24 to 2026-12-02 — Shipped — Reg M-D's 23
+  species plus Greninja (Battle Bond) with their Megas and exact Champions
+  movepools, regulation-dated balance patches, per-regulation item
+  legality, Season M-9 —
+  [post-mortem](docs/postmortems/reg-m-d-update.md)

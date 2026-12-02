@@ -104,6 +104,9 @@ export const REG_MD_ADDED_HOLD_ITEMS: readonly string[] = [
 
 /** Mega Stones Reg M-D added. */
 export const REG_MD_ADDED_MEGA_STONES: readonly string[] = [
+  // PROVISIONAL: spellings from DM1 (docs/investigations/reg-m-d.md §9),
+  // not yet confirmed on Serebii's items page; tracked by
+  // [Reg M-D Data Cross-check].
   'Heatranite',
   'Tatsugirinite',
   'Latiasite',

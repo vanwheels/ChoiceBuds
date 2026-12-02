@@ -3,50 +3,19 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Current Milestone: Reg M-D Update
-
-Resumed 2026-12-01 from its 2026-11-24 deferral, with Legs 1-8, 10 and
-12-20 done. Datamine batch 1 (`docs/investigations/reg-m-d.md` §9) is
-final per Vanny, 2026-12-01, except where the launch-day game data diff
-(§10, "reliable" per Vanny 2026-12-02) supersedes it: Mega Tatsugiri's
-ability is Special Order, and Greninja (Battle Bond) is an M-D addition.
-
-Done when:
-- Every Reg M-D change in `docs/investigations/reg-m-d.md` has a source
-  (DM1 and the §10 game data diff count as final) and is either applied
-  in `config/` or deferred with a TODO.md item, with the post-launch
-  gaps closed.
-- All 23 Reg M-D species plus Greninja (Battle Bond) are legal in M-D and
-  not M-C, with their Megas, and each has its Champions movepool from
-  §10 (which matches Showdown's `champions` mod).
-- Item legality is regulation-scoped: DM1's items and each regulation's
-  Mega Stones are legal only from their regulation onward, in import
-  validation, the team item picker and the calc.
-- `config/seasons.ts` covers M-D's seasons.
-
-Clause map: line 1 → Legs 12, 13, 16, 19 apply, Leg 9 closes the gaps;
-line 2 → Leg 12 (legality, Megas), Leg 16 (interim movepools), Leg 17
-(exact movepools), Leg 20 (Greninja Battle Bond); line 3 → Leg 13
-(import), Leg 14 (picker, calc); line 4 → Leg 19 (M-9), Leg 9 (M-10,
-M-11).
-
-Order: Leg 17 runs before Leg 20, so Greninja-Bond's movepool lands on
-the exact-movepool path. Leg 9 is blocked on outside data.
-
-- **[Reg M-D Post-Launch Re-check] — Leg 9** *(Last touched: 2026-12-02 ·
-  Re-checks: 1)*
-  Blocked: M-10/M-11 dates, Mega Stone spellings and the VGCPastes M-D
-  tab weren't published on 2026-12-02.
-  Close the doc's remaining "Gaps to close after launch": the M-10/M-11
-  season rows, the Heatranite/Tatsugirinite/Latiasite/Latiosite spellings
-  on Serebii's items page, and a Bulbapedia cross-check. Also add
-  `'Reg M-D': 'Champions M-D'` to `services/vgcPastes.ts`'s tab map once
-  the VGCPastes sheet has that tab.
-  Done check: every gap in `docs/investigations/reg-m-d.md` is closed or
-  has its own TODO item.
-  Manual verification: no · Review: no
-
 ## Unscheduled
+
+- **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 1)*
+  Blocked: Mega Stone spellings, Bulbapedia pages and the VGCPastes M-D
+  tab weren't published on 2026-12-02.
+  Close the remaining "Gaps to close after launch" in
+  `docs/investigations/reg-m-d.md`: the Heatranite/Tatsugirinite/
+  Latiasite/Latiosite spellings on Serebii's items page and a Bulbapedia
+  cross-check. Add `'Reg M-D': 'Champions M-D'` to
+  `services/vgcPastes.ts`'s tab map once the sheet has that tab.
+  Done check: every gap in that doc is closed or has its own TODO item.
+  Manual verification: no · Review: no
 
 - **[Species Clause Across Forms] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*

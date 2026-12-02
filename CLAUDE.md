@@ -145,8 +145,15 @@ cross-device sync, web build, and gender/form handling.
   change, view at least three species of different native sizes (a base
   form, a Mega, a regional form), not just the reported one (see
   `docs/postmortems/calc-follow-ups.md`).
+- **A new form gets a consumer check:** when a new form of an
+  already-legal species becomes legal, grep the code keyed on species name
+  or forme lists (`teamValidation.ts`, `calcFormes.ts`, sprite and
+  import-slug maps) and test the form there before closing (see
+  `docs/postmortems/reg-m-d-update.md`).
 
 ## Active checks
+
+- Run `npm run format:check` before each leg's commit, not only at release.
 
 - Make the user's manual check as small as possible: build the state it
   needs yourself (test account, teams, battles, storage) before handover,

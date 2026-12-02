@@ -56,7 +56,11 @@ Deep-dive split out of `ARCHITECTURE.md`; the summary there links here.
   same read boundary, same pattern, different reason). Those tables apply
   to every regulation; `championsRegulationPatches.ts` holds the dated
   layer, whose entries apply from a tagged regulation onward (so a new
-  regulation's balance patch never shows in older teams or calcs). Every
+  regulation's balance patch never shows in older teams or calcs).
+  `championsRegMdMovepools.ts` gives Reg M-D's added species their exact
+  Champions movepools from the launch game data, replacing PokeAPI's
+  learnset outright at the same boundary, always-on (those species are
+  illegal before M-D, so there's no older regulation to protect). Every
   `useGameData` move/ability/learnset getter and
   `getChampionsCalcMoveOverride` take a required `RegulationId`: the calc
   passes its `regulationId`, team surfaces their `team.format`, and
