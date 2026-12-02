@@ -66,6 +66,12 @@ export interface MoveData {
   // type. Added after `target` - see useGameData.ts's getCachedMove for how
   // a pre-existing cache entry missing this field is treated as a miss.
   meta?: { ailment: string; ailmentChance: number; flinchChance: number; critRate: number };
+  // PokeAPI's top-level `effect_chance` (null when the move has no chance
+  // roll). Its English short_effect text dropped the percentage ("Has a
+  // chance to ..."), so utils/moveEffectChance.ts fills it back in at read
+  // time. Undefined on entries cached before the field existed - those still
+  // render, just without the number; see useGameData.ts's getMoveData.
+  effectChance?: number | null;
   cachedAt: number; // Unix timestamp
   expiresAt: number; // Unix timestamp
 }

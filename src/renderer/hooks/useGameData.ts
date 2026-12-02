@@ -27,6 +27,7 @@ import {
   applyMovepoolChangesIfNeeded,
   sortOptionsByUsage,
 } from '../utils/gameDataReadBoundary';
+import { isMissingEffectChance } from '../utils/moveEffectChance';
 import { useGameDataPersistence } from './useGameDataPersistence';
 import { useGameDataItems } from './useGameDataItems';
 import type { Gender, UseGameDataReturn } from './useGameData.types';
@@ -131,8 +132,12 @@ export function useGameData(): UseGameDataReturn {
 
   const getMoveData = useCallback(
     async (moveName: string, regulation: RegulationId): Promise<MoveData | null> => {
+      // An entry cached before effectChance was stored still renders (the
+      // calc's cache-only getCachedMove path relies on that), but this async
+      // path re-fetches it once so its chance text gains the number, keeping
+      // the old entry if that fetch fails.
       const cached = getCachedMove(moveName, regulation);
-      if (cached) return cached;
+      if (cached && !isMissingEffectChance(cached)) return cached;
       const normalizedName = normalizeNameForAPI(moveName);
       const fresh = await runCachedFetch(
         setCache,
@@ -143,7 +148,7 @@ export function useGameData(): UseGameDataReturn {
         () => fetchMoveData(normalizedName),
         `Failed to fetch move "${moveName}"`,
       );
-      return fresh ? applyMoveReadBoundary(fresh, regulation) : null;
+      return fresh ? applyMoveReadBoundary(fresh, regulation) : cached;
     },
     [getCachedMove, setCache],
   );

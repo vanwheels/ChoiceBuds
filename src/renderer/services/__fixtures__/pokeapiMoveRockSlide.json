@@ -1,0 +1,33 @@
+{
+  "name": "rock-slide",
+  "accuracy": 90,
+  "effect_chance": 30,
+  "power": 75,
+  "pp": 10,
+  "type": {
+    "name": "rock"
+  },
+  "damage_class": {
+    "name": "physical"
+  },
+  "target": {
+    "name": "all-opponents"
+  },
+  "meta": {
+    "ailment": {
+      "name": "none"
+    },
+    "ailment_chance": 0,
+    "flinch_chance": 30,
+    "crit_rate": 0
+  },
+  "effect_entries": [
+    {
+      "effect": "Inflicts regular damage.  Has a chance to make the target flinch.",
+      "short_effect": "Has a chance to make the target flinch.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ]
+}

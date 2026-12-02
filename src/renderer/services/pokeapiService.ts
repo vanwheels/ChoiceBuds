@@ -47,6 +47,7 @@ interface PokeAPIMoveResponse {
   power: number | null;
   pp?: number;
   accuracy: number | null;
+  effect_chance?: number | null;
   effect_entries?: PokeAPIEffectEntry[];
   target?: { name?: string };
   meta?: PokeAPIMoveMeta;
@@ -120,6 +121,7 @@ export async function fetchMoveData(normalizedName: string): Promise<MoveData | 
       flinchChance: data.meta?.flinch_chance ?? 0,
       critRate: data.meta?.crit_rate ?? 0,
     },
+    effectChance: data.effect_chance ?? null,
     cachedAt: now,
     expiresAt: NEVER_EXPIRES,
   };

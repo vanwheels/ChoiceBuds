@@ -19,6 +19,7 @@ import { normalizeSlug, type RegulationId } from './pokemonRules';
 import { applyChampionsMoveOverride } from '../config/championsMoveOverrides';
 import { applyMissingMoveDescriptionFallback } from '../config/missingMoveDescriptions';
 import { applyMoveFlags } from '../config/moveFlags';
+import { applyEffectChance } from './moveEffectChance';
 import {
   applyChampionsMovepoolChanges,
   applyChampionsPatchRemovals,
@@ -34,10 +35,16 @@ import { REG_MD_MOVEPOOLS } from '../config/championsRegMdMovepools';
  * Champions balance difference, so it applies unconditionally and runs after
  * the Champions override so a future Champions-specific description would
  * still win.
+ *
+ * applyEffectChance (utils/moveEffectChance.ts) runs first, so a Champions
+ * description override carrying its own percentage (Rock Slide's 20% under
+ * Reg M-D) replaces the mainline number rather than being rewritten by it.
  */
 export function applyMoveReadBoundary(move: MoveData, regulation: RegulationId): MoveData {
   return applyMoveFlags(
-    applyMissingMoveDescriptionFallback(applyChampionsMoveOverride(move, regulation)),
+    applyMissingMoveDescriptionFallback(
+      applyChampionsMoveOverride(applyEffectChance(move), regulation),
+    ),
   );
 }
 
