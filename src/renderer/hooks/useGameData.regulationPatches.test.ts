@@ -9,7 +9,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { useGameData } from './useGameData';
-import type { GameDataCache } from '../types/pokemon';
+import type { GameDataCache, MoveData } from '../types/pokemon';
 import type { RegulationId } from '../utils/pokemonRules';
 
 vi.mock('../config/championsRegulationPatches', () => ({
@@ -26,27 +26,40 @@ vi.mock('../config/championsRegulationPatches', () => ({
   },
 }));
 
+// The REG-MD learnset adds moves the seeded cache lacks, so
+// getEnrichedSpeciesOptions takes the live-fetch path for them. Without this
+// mock that path made real PokeAPI requests, which timed the test out under
+// full-suite load.
+vi.mock('../services/pokeapiService', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../services/pokeapiService')>()),
+  fetchMoveData: vi.fn(async (name: string) => makeMove(name, 100, 'Fetched.')),
+}));
+
 const NOW = Date.now();
 const LATER = NOW + 100_000;
+
+function makeMove(name: string, accuracy: number, description: string): MoveData {
+  return {
+    name,
+    type: 'ghost',
+    category: 'special',
+    power: 80,
+    pp: 15,
+    accuracy,
+    description,
+    flags: [],
+    target: 'selected-pokemon',
+    meta: { ailment: 'none', ailmentChance: 0, flinchChance: 0, critRate: 0 },
+    cachedAt: NOW,
+    expiresAt: LATER,
+  };
+}
 
 function makeCache(): GameDataCache {
   return {
     schemaVersion: 1,
     moves: {
-      'shadow-ball': {
-        name: 'shadow-ball',
-        type: 'ghost',
-        category: 'special',
-        power: 80,
-        pp: 15,
-        accuracy: 100,
-        description: 'Original.',
-        flags: [],
-        target: 'selected-pokemon',
-        meta: { ailment: 'none', ailmentChance: 0, flinchChance: 0, critRate: 0 },
-        cachedAt: NOW,
-        expiresAt: LATER,
-      },
+      'shadow-ball': makeMove('shadow-ball', 100, 'Original.'),
     },
     items: {},
     abilities: {
@@ -124,6 +137,7 @@ describe('useGameData regulation-scoped patches', () => {
   it('getEnrichedSpeciesOptions resolves the learnset and its moves for the given regulation', async () => {
     const result = await renderLoaded();
     const md = await result.current.getEnrichedSpeciesOptions('gengar', undefined, 'REG-MD');
+    expect(md.moves.map((m) => m.name)).toEqual(['shadow-ball', 'psych-up', 'tera-blast']);
     expect(md.moves.find((m) => m.name === 'shadow-ball')?.accuracy).toBe(50);
     expect(md.abilities[0]?.description).toBe('Patched ability.');
 
