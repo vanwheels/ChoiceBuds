@@ -146,6 +146,13 @@ Entries prior to this file's oldest are in:
   boundary - named with the milestone slug since it overlaps the
   2026-11-24 archive above)
 
+## [Calc Forme Toggle Legality] — Leg 1 (2026-12-02)
+
+The calc's forme toggle now drops stat formes the selected regulation bans,
+keeping the current pick; manually checked Greninja as Base/Bond in M-D, no
+toggle in M-C, a Bond pick surviving the switch to M-C, and Aegislash's
+stances. See commit 54c88e3.
+
 ## [Species Clause Across Forms] — Leg 1 (2026-12-02)
 
 Validate Team's duplicate check now keys on National Dex number, so two forms

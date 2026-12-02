@@ -12,16 +12,6 @@ Done when:
   move tooltips show effect chances (Rock Slide shows 30% in M-C).
 - The full suite passes three consecutive runs with no timeout flake.
 
-- **[Calc Forme Toggle Legality] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 0)*
-  `calcFormes.ts`'s `getFormeFamily` lists every @smogon/calc stat forme,
-  so the calc's forme toggle offers Greninja-Ash (illegal everywhere) and
-  Greninja-Bond under M-C. Filter `statFormes` by the selected
-  regulation's legality, keeping the current species selectable.
-  Done check: tests show Greninja's toggle is Base/Bond in M-D and absent
-  in M-C. Full suite passes.
-  Manual verification: yes (calc) · Review: no
-
 - **[Stale Globally Removed Moves] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   `GLOBALLY_REMOVED_MOVES` lists ten moves Showdown's `champions` mod
