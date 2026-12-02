@@ -100,3 +100,19 @@ describe('Reg M-D movepool additions', () => {
     expect(mc?.moves).toEqual(['psychic']);
   });
 });
+
+describe('Reg M-D interim movepools', () => {
+  it('passes an untagged M-D species past the fallback hand tables', async () => {
+    // magma-storm and leer are both in GLOBALLY_REMOVED_MOVES (built from the
+    // pre-M-D roster), so this fails if the gated hand table still runs.
+    // Tera Blast still goes: the always-on patch removal isn't an M-D gap.
+    vi.mocked(fetchSpeciesLearnset).mockResolvedValue({
+      ...tagged('heatran', ['magma-storm', 'leer', 'earth-power', 'tera-blast']),
+      hasChampionsMoveData: false,
+    });
+    const result = await renderLoaded();
+
+    const md = await result.current.getSpeciesLearnset('Heatran', undefined, 'REG-MD');
+    expect(md?.moves).toEqual(['magma-storm', 'leer', 'earth-power']);
+  });
+});

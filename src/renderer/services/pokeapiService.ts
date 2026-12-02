@@ -6,6 +6,7 @@
 
 import type { AbilityData, ItemData, MoveData, SpeciesLearnsetEntry } from '../types/pokemon';
 import { normalizeSpeciesForAPI } from './pokeapi';
+import { selectLearnsetMoves, type PokeAPIMoveEntry } from './learnsetMoveSelection';
 import { NEVER_EXPIRES } from '../utils/cacheExpiry';
 
 export const POKEAPI_BASE_URL = 'https://pokeapi.co/api/v2';
@@ -64,10 +65,7 @@ interface PokeAPIAbilityResponse {
 
 interface PokeAPISpeciesResponse {
   abilities?: Array<{ ability: { name: string } }>;
-  moves?: Array<{
-    move: { name: string };
-    version_group_details: Array<{ version_group: { name: string } }>;
-  }>;
+  moves?: PokeAPIMoveEntry[];
 }
 
 function extractEffectDescription(
@@ -235,41 +233,16 @@ export async function fetchSpeciesLearnset(
   const data = await fetchJSON<PokeAPISpeciesResponse>(`/pokemon/${normalizedSpecies}`);
   if (!data) return null;
 
-  const allMoves = data.moves || [];
-  // PokeAPI added a real "champions" version group (confirmed 2026-07-19 -
-  // not documented anywhere when this file was first written) whose
-  // per-species move tagging is more accurate than using the untagged
-  // all-time movepool below: it's how Hidden Power/Secret Power (old TM-era
-  // moves absent from Champions) were leaking into every move picker in the
-  // app despite neither being a real Champions move. Its species coverage
-  // is still being back-filled by PokeAPI itself, though - a full live audit
-  // (2026-07-19, see TODO.md) originally found it was specifically the 22
-  // species Regulation M-B added (plus Floette) that PokeAPI hadn't tagged
-  // yet, 90% coverage otherwise; a later re-audit (2026-09-01, Champions Data
-  // Legs 4a/6) found PokeAPI has since back-filled all 23 of those (Floette's
-  // real legal form turned out to be `floette-eternal`, not bare `floette` -
-  // see utils/pokemonRules.ts), so this narrowing is now effectively always
-  // hit for the current legal roster, but the all-time-list fallback stays in
-  // place for whatever the next uncovered species turns out to be - this only
-  // narrows the list when there's at least one tagged move, falling back to
-  // the untouched all-time list
-  // otherwise rather than returning an artificially empty moveset for a
-  // species PokeAPI hasn't caught up on yet. `hasChampionsMoveData` records
-  // which case this was so useGameData.ts knows whether it's safe to trust
-  // this data as-is or still needs config/championsMovepoolChanges.ts's hand
-  // corrections layered on top. Doesn't touch species *legality*
-  // (utils/pokemonRules.ts) - see TODO.md.
-  const championsMoves = allMoves.filter((m) =>
-    m.version_group_details.some((vgd) => vgd.version_group.name === 'champions'),
+  const { moves, hasChampionsMoveData } = selectLearnsetMoves(
+    normalizedSpecies,
+    data.moves || [],
   );
-  const hasChampionsMoveData = championsMoves.length > 0;
-  const relevantMoves = hasChampionsMoveData ? championsMoves : allMoves;
 
   const now = Date.now();
   return {
     species: normalizedSpecies,
     abilities: (data.abilities || []).map((a) => a.ability.name.toLowerCase()),
-    moves: relevantMoves.map((m) => m.move.name.toLowerCase()),
+    moves,
     hasChampionsMoveData,
     cachedAt: now,
     expiresAt: NEVER_EXPIRES,

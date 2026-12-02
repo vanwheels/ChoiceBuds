@@ -27,22 +27,9 @@ line 2 → Leg 12 (legality, Megas), Leg 16 (movepools), Leg 17
 (Showdown); line 3 → Leg 13 (import), Leg 14 (picker, calc); line 4 →
 Leg 9. Leg 18 is cap cleanup Leg 14 left behind.
 
-Order: Leg 16 needs Leg 15; Leg 17 needs Leg 16. Leg 18 runs before
+Order: Leg 17 needs Leg 16 (done). Leg 18 runs before
 any further leg that touches `useGameData.ts` or `useDamageCalc.ts`.
 Legs 9 and 17 are blocked on outside data.
-
-- **[Reg M-D Species Movepools] — Leg 16** *(Last touched: 2026-12-01 ·
-  Re-checks: 0)*
-  Showdown's `champions` mod has no M-D learnsets yet (checked
-  2026-12-01), so per Vanny, each of the 23 M-D species gets its Gen 9
-  (Scarlet/Violet) moveset plus its Legends Z-A learnset as an interim
-  movepool. First run the `hasChampionsMoveData` check to see which
-  species need it, and decide whether the fallback's all-time baseline
-  can express this through additions/removals or needs a per-species
-  replacement.
-  Done check: tests show sample species (one of each kind: SV-only, Z-A
-  only, both) get exactly SV ∪ Z-A under M-D. Full suite passes.
-  Manual verification: no · Review: no
 
 - **[Reg M-D Showdown Movepool Reconcile] — Leg 17** *(Last touched:
   2026-12-01 · Re-checks: 0)*
@@ -50,6 +37,8 @@ Legs 9 and 17 are blocked on outside data.
   (expected within a few days of launch).
   Diff Leg 16's interim movepools against each species' Showdown
   `learnsets.ts` entry, the usual method, and apply the differences.
+  M-D species skip the gated hand tables (`championsInterimMovepools.ts`),
+  so corrections need an always-on path or the interim list retired.
   Also confirm Mega Latias/Latios's abilities from the mod's data.
   Done check: tests show each of the 23 species' movepool matches its
   Showdown entry. Full suite passes.

@@ -10,6 +10,7 @@
 ### Changed
 - **Teams:** The item picker only lists items the team's regulation allows. The Box lists the latest regulation's items.
 - **Calc:** The item picker follows the selected regulation.
+- **Teams:** Reg M-D's new Pokémon now offer their Scarlet/Violet and Legends Z-A moves until Champions data for them is out, signature moves like Magma Storm included.
 - **Teams:** Validate Team now flags items the team's regulation doesn't allow yet, such as Rocky Helmet on a Reg M-B team, or items that aren't in Champions at all.
 
 ## [0.17.0] - 2026-11-25

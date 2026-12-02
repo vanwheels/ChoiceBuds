@@ -147,6 +147,17 @@ S5 lists moves newly learnable as of December 2:
   Mr. Mime.
 - Rotom's forms are separate PokeAPI slugs (`rotom-heat` and so on), so
   each one needs its own row.
+- **Added species' own movepools (Leg 16):** on 2026-12-01 none of the 23
+  M-D species (25 slugs) had PokeAPI `champions`-tagged moves, and
+  Showdown's mod had no M-D learnsets. Per Vanny, each gets SV ∪ Z-A
+  (`config/championsInterimMovepools.ts`) in the interim, chosen at fetch
+  time (`services/learnsetMoveSelection.ts`). Expressing that as
+  additions/removals against the all-time list would have needed ~30 hand
+  rows per species. The same species skip the gated hand tables:
+  `GLOBALLY_REMOVED_MOVES` lists Magma Storm, Crush Grip and Mist Ball,
+  because no pre-M-D species learned them. Kinds on that date: SV-only
+  (Flygon, the six Regis), Z-A-only (Kecleon), both (the rest). Once
+  PokeAPI tags a species, its tag takes over with no code change.
 
 ## 6. Ability changes (`config/championsAbilityOverrides.ts`)
 
