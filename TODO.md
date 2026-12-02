@@ -12,15 +12,6 @@ Done when:
   move tooltips show effect chances (Rock Slide shows 30% in M-C).
 - The full suite passes three consecutive runs with no timeout flake.
 
-- **[Species Clause Across Forms] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 0)*
-  `teamValidation.ts` flags duplicates by species text, so Greninja plus
-  Greninja-Bond (or Rotom-Wash plus Rotom-Heat, Tatsugiri plus
-  Tatsugiri-Droopy) passes Validate Team, though the Species Clause goes
-  by Pokédex number. Key the duplicate check on the dex number instead.
-  Done check: tests cover a cross-form duplicate per family. Full suite passes.
-  Manual verification: no · Review: no
-
 - **[Calc Forme Toggle Legality] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   `calcFormes.ts`'s `getFormeFamily` lists every @smogon/calc stat forme,

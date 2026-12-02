@@ -1,4 +1,4 @@
-# ChoiceBuds - Completed Work Log
+﻿# ChoiceBuds - Completed Work Log
 
 Archive of finished work, split out of `TODO.md` (2026-07-08) to keep the
 active task list quick to scan. Newest entries first. Cross-references to
@@ -145,6 +145,13 @@ Entries prior to this file's oldest are in:
   (the Reg M-D Update milestone's 21 legs, split out at the 2026-12-02
   boundary - named with the milestone slug since it overlaps the
   2026-11-24 archive above)
+
+## [Species Clause Across Forms] — Leg 1 (2026-12-02)
+
+Validate Team's duplicate check now keys on National Dex number, so two forms
+of one species (Greninja/Greninja-Bond, Rotom-Wash/Rotom-Heat,
+Tatsugiri/Tatsugiri-Droopy) are flagged; tests cover each family. See commit
+8988d0c.
 
 ## [Flaky Regulation Patches Test] — Leg 1 (2026-12-02)
 
