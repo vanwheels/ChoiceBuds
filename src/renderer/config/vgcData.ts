@@ -7,9 +7,15 @@
 /**
  * The complete real Pokémon Champions item pool (hold items, Mega Stones,
  * berries) - sourced live from Serebii's dedicated items page, since this is
- * a smaller/different pool than mainline VGC (no Choice items, Assault Vest,
- * or Safety Goggles exist in this game):
+ * a smaller/different pool than mainline VGC (Safety Goggles doesn't exist
+ * in this game, and Choice Scarf was the only Choice item until Reg M-D):
  * https://www.serebii.net/pokemonchampions/items.shtml
+ *
+ * This is every item any regulation allows, not one regulation's pool:
+ * which regulation added each item lives in config/regulationItems.ts, and
+ * utils/pokemonRules.ts's getLegalItems/validateItemLegality scope it.
+ * Reg M-D's eight datamined hold items (Choice Band/Specs, Assault Vest,
+ * etc.) are listed there but not here yet; see that file's header.
  *
  * Reg M-C (shipped 2026-09-08 6pm PST) added 12 new hold items, re-verified
  * live against the Serebii page above 2026-09-09 (all 12 confirmed present,

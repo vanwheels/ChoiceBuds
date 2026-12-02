@@ -3,9 +3,10 @@
  * engine. The per-regulation species allowlists, and the sourcing notes for
  * them, live in config/regulationRosters.ts.
  *
- * Both regulation pages explicitly list no banned/restricted items or moves -
- * legality in this format is species-based only, which is why
- * validateMoveLegality/validateItemLegality below are pass-throughs.
+ * No regulation page lists banned/restricted moves, so validateMoveLegality
+ * below is a pass-through. Items are a positive allowlist like species: each
+ * regulation's pool is what it and earlier regulations added (tables and
+ * sources in config/regulationItems.ts).
  *
  * Distinct from config/pokemonRules.ts, which is the existing static
  * gender-rule table used by the Showdown parser - unrelated concern, kept
@@ -18,6 +19,15 @@ import {
   REG_MC_ADDED_SPECIES,
   REG_MD_ADDED_SPECIES,
 } from '../config/regulationRosters';
+import {
+  REG_MB_ADDED_HOLD_ITEMS,
+  REG_MB_ADDED_MEGA_STONES,
+  REG_MC_ADDED_HOLD_ITEMS,
+  REG_MC_ADDED_MEGA_STONES,
+  REG_MD_ADDED_HOLD_ITEMS,
+  REG_MD_ADDED_MEGA_STONES,
+} from '../config/regulationItems';
+import { VGC_ITEMS } from '../config/vgcData';
 
 export type RegulationId = 'REG-MA' | 'REG-MB' | 'REG-MC' | 'REG-MD';
 
@@ -60,7 +70,7 @@ export interface ChampionsRuleset {
   id: RegulationId;
   allowedSpecies: string[]; // lowercase-hyphenated base species slugs
   allowedMoves: string[]; // unused by validateMoveLegality - see file header
-  allowedItems: string[]; // unused by validateItemLegality - see file header
+  allowedItems: string[]; // display names, cumulative - see getLegalItems
 }
 
 export function normalizeSlug(value: string): string {
@@ -117,30 +127,72 @@ const REG_MD_SPECIES_SET = new Set([
   ...REG_MD_ADDED_SPECIES.map(normalizeSlug),
 ]);
 
+/**
+ * Items each regulation added. M-A's entry is the remainder of vgcData.ts's
+ * pool, per config/regulationItems.ts's header.
+ */
+const LATER_ADDED_ITEMS: readonly string[][] = [
+  [...REG_MB_ADDED_HOLD_ITEMS, ...REG_MB_ADDED_MEGA_STONES],
+  [...REG_MC_ADDED_HOLD_ITEMS, ...REG_MC_ADDED_MEGA_STONES],
+  [...REG_MD_ADDED_HOLD_ITEMS, ...REG_MD_ADDED_MEGA_STONES],
+];
+const LATER_ADDED_ITEM_SLUGS = new Set(LATER_ADDED_ITEMS.flat().map(normalizeSlug));
+const ITEMS_ADDED_BY_REGULATION: readonly (readonly string[])[] = [
+  VGC_ITEMS.filter((name) => !LATER_ADDED_ITEM_SLUGS.has(normalizeSlug(name))),
+  ...LATER_ADDED_ITEMS,
+];
+
+/** Cumulative legal item display names, indexed like ALL_REGULATION_IDS. */
+const LEGAL_ITEMS_BY_INDEX: string[][] = ITEMS_ADDED_BY_REGULATION.map((_, index) =>
+  ITEMS_ADDED_BY_REGULATION.slice(0, index + 1).flat(),
+);
+const LEGAL_ITEMS: Record<RegulationId, string[]> = {
+  'REG-MA': LEGAL_ITEMS_BY_INDEX[0],
+  'REG-MB': LEGAL_ITEMS_BY_INDEX[1],
+  'REG-MC': LEGAL_ITEMS_BY_INDEX[2],
+  'REG-MD': LEGAL_ITEMS_BY_INDEX[3],
+};
+const LEGAL_ITEM_SLUGS: Record<RegulationId, Set<string>> = {
+  'REG-MA': new Set(LEGAL_ITEMS['REG-MA'].map(normalizeSlug)),
+  'REG-MB': new Set(LEGAL_ITEMS['REG-MB'].map(normalizeSlug)),
+  'REG-MC': new Set(LEGAL_ITEMS['REG-MC'].map(normalizeSlug)),
+  'REG-MD': new Set(LEGAL_ITEMS['REG-MD'].map(normalizeSlug)),
+};
+
+/**
+ * Every item legal in `rulesetId` (hold items, Mega Stones, berries), as
+ * display names. Includes items vgcData.ts's VGC_ITEMS doesn't list yet
+ * (Reg M-D's datamined hold items), so callers needing item metadata must
+ * handle a name with no cache entry.
+ */
+export function getLegalItems(rulesetId: RegulationId): readonly string[] {
+  return LEGAL_ITEMS[rulesetId];
+}
+
 export const CHAMPIONS_RULESETS: Record<RegulationId, ChampionsRuleset> = {
   'REG-MA': {
     id: 'REG-MA',
     allowedSpecies: [...REG_MA_SPECIES_SET],
     allowedMoves: [],
-    allowedItems: [],
+    allowedItems: [...LEGAL_ITEMS['REG-MA']],
   },
   'REG-MB': {
     id: 'REG-MB',
     allowedSpecies: [...REG_MB_SPECIES_SET],
     allowedMoves: [],
-    allowedItems: [],
+    allowedItems: [...LEGAL_ITEMS['REG-MB']],
   },
   'REG-MC': {
     id: 'REG-MC',
     allowedSpecies: [...REG_MC_SPECIES_SET],
     allowedMoves: [],
-    allowedItems: [],
+    allowedItems: [...LEGAL_ITEMS['REG-MC']],
   },
   'REG-MD': {
     id: 'REG-MD',
     allowedSpecies: [...REG_MD_SPECIES_SET],
     allowedMoves: [],
-    allowedItems: [],
+    allowedItems: [...LEGAL_ITEMS['REG-MD']],
   },
 };
 
@@ -219,17 +271,11 @@ export function validateMoveLegality(moveName: string, rulesetId: RegulationId):
 }
 
 /**
- * Same rationale as validateMoveLegality: both regulation pages list no
- * banned/restricted items, so this only validates the item is a real,
- * well-formed slug rather than checking it against a ban list.
+ * Whether `itemName` (display name or slug, any casing) is in the
+ * regulation's cumulative item pool from config/regulationItems.ts. An item
+ * outside every regulation's pool (e.g. Safety Goggles, which isn't in
+ * Champions at all) is illegal everywhere.
  */
 export function validateItemLegality(itemName: string, rulesetId: RegulationId): boolean {
-  const normalized = normalizeSlug(itemName);
-  if (!normalized || !/^[a-z0-9-]+$/.test(normalized)) {
-    console.warn(
-      `[pokemonRules] Non-standard item "${itemName}" could not be validated against ${rulesetId}`,
-    );
-    return false;
-  }
-  return true;
+  return LEGAL_ITEM_SLUGS[rulesetId].has(normalizeSlug(itemName));
 }

@@ -226,6 +226,11 @@ Latiosite. This contradicts S3/S5 (no items) and `vgcData.ts`'s header
   2026-12-01: scope it. Each regulation's legal items are what it and
   earlier regulations added, the same cumulative model as species, and
   Mega Stones included.
+- Built in Leg 13 (`config/regulationItems.ts`). Re-reading Serebii's M-B
+  page for it (2026-12-01) showed M-B also added 15 hold items (Life Orb,
+  Expert Belt, the weather rocks and others) and 16 Megas, including
+  Raichu X/Y for an M-A species. Those are scoped to M-B too. M-A's page
+  lists no item additions.
 - `@smogon/calc` already models all eight, so damage needs no new logic.
   Choice Band/Specs, Assault Vest and Weakness Policy only need to be
   reachable from the calc's item picker. The orbs and Mirror Herb have

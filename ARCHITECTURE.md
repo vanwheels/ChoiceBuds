@@ -30,7 +30,10 @@ Nested settings singletons need explicit field backfills
 - `services/` — the pure Showdown parser, PokeAPI fetches, storage adapter,
   sync API.
 - `config/` — static tables only, including Champions balance overrides
-  applied at `useGameData`'s read boundary, keyed by regulation.
+  applied at `useGameData`'s read boundary, keyed by regulation. Species
+  and item legality are cumulative per-regulation allowlists
+  (`regulationRosters.ts`, `regulationItems.ts`) that
+  `utils/pokemonRules.ts` looks up; each regulation adds to the one before.
 - `components/` — presentational only.
 
 → [renderer-layers.md](docs/architecture/renderer-layers.md)

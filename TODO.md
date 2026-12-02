@@ -49,7 +49,11 @@ Legs 9 and 17 are blocked on outside data.
   Re-checks: 0)*
   Thread the regulation into the item lists `useGameData.ts` (team item
   picker) and `useDamageCalc.ts` (calc, via its `regulationId`) build from
-  `VGC_ITEMS`, using Leg 13's lookup. Surfaces with no regulation (Box)
+  `VGC_ITEMS`, using Leg 13's `getLegalItems`. Add DM1's eight hold items
+  to `VGC_HOLD_ITEMS` in the same change (Leg 13 left them only in
+  `config/regulationItems.ts`), with their sprites in `itemSprite.test.ts`,
+  and drop the "not in VGC_HOLD_ITEMS yet" notes from `vgcData.ts`'s and
+  `regulationItems.ts`'s headers. Surfaces with no regulation (Box)
   get the latest regulation's pool, matching §7's balance-change rule.
   Done check: hook tests show an M-C team's item list lacks the DM1 items
   and an M-D team's has them, and the calc's list follows its selected
@@ -107,6 +111,17 @@ Legs 9 and 17 are blocked on outside data.
   Manual verification: no · Review: no
 
 ## Unscheduled
+
+- **[Pyroar Species Legality Alias] — Leg 1** *(Last touched: 2026-12-01 ·
+  Re-checks: 0)*
+  `validateSpeciesLegality('Pyroar', …)` and `'Pyroar-F'` are false in
+  every regulation, because the roster holds only `pyroar-male` and
+  nothing canonicalizes bare or female Pyroar to it, so Validate Team
+  flags a legal Showdown-imported Pyroar. Found by Leg 13's stone/species
+  test, which aliases around it. Canonicalize like Squawkabilly's plumages.
+  Done check: a test shows Pyroar and Pyroar-F legal from M-B, and the
+  alias leaves `regulationItems.test.ts`. Full suite passes.
+  Manual verification: no · Review: no
 
 - **[Move Effect Chance Text] — Leg 1** *(Last touched: 2026-11-24 ·
   Re-checks: 0)*

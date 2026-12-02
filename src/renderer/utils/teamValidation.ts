@@ -7,7 +7,12 @@
  */
 
 import type { Team } from '../types/pokemon';
-import { validateSpeciesLegality, getRegulationLabel, type RegulationId } from './pokemonRules';
+import {
+  validateSpeciesLegality,
+  validateItemLegality,
+  getRegulationLabel,
+  type RegulationId,
+} from './pokemonRules';
 import { normalizeSlug } from './pokemonRules';
 
 const MAX_NICKNAME_LENGTH = 12;
@@ -45,6 +50,10 @@ export function validateTeam(team: Team, rulesetId: RegulationId): TeamValidatio
 
     if (!validateSpeciesLegality(showdownData.species, rulesetId)) {
       issues.push(`${who}: not legal in ${regLabel}`);
+    }
+
+    if (showdownData.item && !validateItemLegality(showdownData.item, rulesetId)) {
+      issues.push(`${who}: ${showdownData.item} is not legal in ${regLabel}`);
     }
   });
 

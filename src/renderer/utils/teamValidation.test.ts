@@ -44,10 +44,10 @@ function makeFullLegalTeam(): Team {
   const items = [
     'life-orb',
     'choice-scarf',
-    'rocky-helmet',
+    'focus-sash',
     'sitrus-berry',
     'leftovers',
-    'safety-goggles',
+    'white-herb',
   ];
   return {
     id: 'team-1',
@@ -113,6 +113,20 @@ describe('validateTeam', () => {
     team.pokemon[0] = makePokemon({ species: 'Gholdengo', item: 'life-orb' });
     const result = validateTeam(team, 'REG-MA'); // Gholdengo is Reg M-B only
     expect(result.issues).toContain('Gholdengo: not legal in Reg M-A');
+  });
+
+  it('flags an item not legal in the given regulation', () => {
+    const team = makeFullLegalTeam();
+    team.pokemon[0] = makePokemon({ species: 'Gengar', item: 'Choice Band' });
+    const result = validateTeam(team, 'REG-MC'); // Choice Band is Reg M-D only
+    expect(result.issues).toContain('Gengar: Choice Band is not legal in Reg M-C');
+  });
+
+  it('accepts the same item from the regulation that added it', () => {
+    const team = makeFullLegalTeam();
+    team.pokemon[0] = makePokemon({ species: 'Gengar', item: 'Choice Band' });
+    const result = validateTeam(team, 'REG-MD');
+    expect(result.issues.some((i) => i.includes('Choice Band'))).toBe(false);
   });
 
   it('flags two Pokemon of the same species (Species Clause)', () => {
