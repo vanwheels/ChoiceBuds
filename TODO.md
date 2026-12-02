@@ -12,18 +12,6 @@ Done when:
   move tooltips show effect chances (Rock Slide shows 30% in M-C).
 - The full suite passes three consecutive runs with no timeout flake.
 
-- **[Stale Globally Removed Moves] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 0)*
-  `GLOBALLY_REMOVED_MOVES` lists ten moves Showdown's `champions` mod
-  already let species learn before M-D (Slash with 36 learners, Milk
-  Drink, Pyro Ball, Glaive Rush and six other signatures), plus nine M-D
-  signature moves. It only feeds the untagged PokeAPI fallback path, so
-  re-derive it from the current mod. List in
-  `docs/investigations/reg-m-d.md` §10.
-  Done check: a test asserts no listed move has a learner in a saved
-  Showdown learnset fixture. Full suite passes.
-  Manual verification: no · Review: no
-
 - **[Move Effect Chance Text] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   PokeAPI's `short_effect` for some moves omits the percentage (Rock

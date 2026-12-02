@@ -104,10 +104,9 @@ describe('Reg M-D movepool additions', () => {
 
 describe('Reg M-D exact movepools', () => {
   it("replaces an M-D species' fetched moves with its exact list through the real pipeline", async () => {
-    // magma-storm is in GLOBALLY_REMOVED_MOVES (built from the pre-M-D
-    // roster), so it's missing if the gated hand table still runs; leer and
-    // hidden-power aren't in Heatran's exact list, so they're kept if the
-    // exact list doesn't replace the fetched one.
+    // The fetched list lacks magma-storm, so it's only present if the exact
+    // list is used; leer and hidden-power aren't in Heatran's exact list,
+    // so they're kept if the exact list doesn't replace the fetched one.
     vi.mocked(fetchSpeciesLearnset).mockResolvedValue({
       ...tagged('heatran', ['leer', 'hidden-power', 'tera-blast']),
       hasChampionsMoveData: false,

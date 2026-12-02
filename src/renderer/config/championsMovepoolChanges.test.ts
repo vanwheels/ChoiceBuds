@@ -47,7 +47,7 @@ describe('applyChampionsMovepoolChanges', () => {
     expect(result).toEqual(['moonblast']);
   });
 
-  it("adds back Baxcalibur's own signature move despite it being globally removed", () => {
+  it("keeps Baxcalibur's own signature move", () => {
     const result = applyChampionsMovepoolChanges('baxcalibur', [
       'glaive-rush',
       'icicle-spear',
@@ -56,7 +56,7 @@ describe('applyChampionsMovepoolChanges', () => {
     expect(result).toEqual(expect.arrayContaining(['glaive-rush', 'icicle-spear', 'dragon-dance']));
   });
 
-  it("adds back Rillaboom's, Cinderace's, and Pincurchin's own signature moves despite being globally removed", () => {
+  it("keeps Rillaboom's, Cinderace's, and Pincurchin's own signature moves", () => {
     expect(applyChampionsMovepoolChanges('rillaboom', ['drum-beating', 'wood-hammer'])).toContain(
       'drum-beating',
     );

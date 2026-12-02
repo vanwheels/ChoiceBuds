@@ -102,7 +102,7 @@ describe('Reg M-D exact movepools', () => {
     }
   });
 
-  it('keeps signature moves the pre-M-D removal table lists, drops unusable ones', () => {
+  it('keeps signature moves, drops unusable ones', () => {
     expect(resolveMoves('heatran', false)).toContain('magma-storm');
     expect(resolveMoves('regigigas', false)).toContain('crush-grip');
     expect(resolveMoves('dondozo', false)).toContain('order-up');

@@ -295,8 +295,13 @@ DM1 where they differ:
   with 36, plus Milk Drink, Drum Beating, Court Change, Pyro Ball,
   Overdrive, Shift Gear, Zing Zap, Jaw Lock, Glaive Rush). Nine more
   gained M-D learners (Magma Storm, Crush Grip, Mist Ball, Luster Purge,
-  Conversion, Thunder Cage, Dragon Energy, Doodle, Order Up). Tracked in
-  TODO.md.
+  Conversion, Thunder Cage, Dragon Energy, Doodle, Order Up), plus
+  Conversion 2. All 20 removed (Stale Globally Removed Moves, Leg 1),
+  checked against a learnset snapshot at Showdown commit 362d3972f. Seven
+  `isNonstandard: "Past"` moves with no learners (Blood Moon, Astral
+  Barrage, Dragon Hammer, Hyper Drill, Revelation Dance, Spin Out, Triple
+  Dive) were left off: `championsMoveOverrides.ts` balance-patches them, so
+  the game still has them.
 
 ## Gaps to close after launch (~2026-12-02)
 
