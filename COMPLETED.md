@@ -161,3 +161,9 @@ Entries prior to this file's oldest are in:
   (the Reg M-D Live & Calc QoL milestone's twelve legs, split out at its
   2026-12-03 boundary - named with the milestone slug since it shares a
   date with the README Media & Refresh archive above)
+
+## [Aegislash Roster Duplicate] — Leg 1 (2026-12-03)
+
+Dropped the bare `'aegislash'` row from `REG_MA_SPECIES`; the bare name still resolves to
+`aegislash-shield` through `SHOWDOWN_FORM_TO_POKEAPI_SLUG`, and `aegislashLegality.test.ts` keeps it
+and both formes legal in every regulation. See commit 256bfaf0cb3eb1272d1a47dd8d19d853e16bcf15.
