@@ -15,16 +15,6 @@ Done when:
   in-battle state changes while team-building forms (Rotom, Tauros-Paldea,
   Indeedee, Basculegion and those four) are separately searchable.
 
-- **[Cached Move Backfill Retry Cap] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 0)*
-  `getCachedMove` in `hooks/useGameDataMoves.ts` treats an entry missing
-  `target`/`meta` as a miss, with no per-session attempted set, so offline
-  each read likely retries a failing fetch (the shape `2474873` fixed for
-  `effectChance`). Confirm, then cap it the same way; the test goes in a new
-  sibling file, not the 603-line `useGameData.test.ts`.
-  Done check: a test with the fetch rejecting shows one attempt per session.
-  Manual verification: no · Review: no
-
 - **[Default Form Legality Slugs] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   `validateSpeciesLegality` rejects Showdown's bare default-form names

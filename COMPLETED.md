@@ -150,6 +150,12 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D Update archive above)
 
+## [Cached Move Backfill Retry Cap] — Leg 1 (2026-12-02)
+
+`getMoveData` now backfills a cached move missing `target`/`meta` at most
+once per session, sharing the effectChance attempted set; tested with the
+fetch rejecting in `useGameData.moveBackfill.test.ts`. See commit 34bb5b7.
+
 ## [useGameData Split] — Leg 1 (2026-12-02)
 
 Moved `getCachedMove`, `getMoveData` and the effectChance attempted set
