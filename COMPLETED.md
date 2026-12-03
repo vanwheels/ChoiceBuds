@@ -158,6 +158,12 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
 
+## [Calc Type Override] — Leg 1 (2026-12-03)
+
+Scoping only: a per-Pokémon `typeOverride` on the calc state, padded with `'???'` for single types
+so `@smogon/calc`'s deep merge doesn't keep the old second type, with Legs 2 (state/engine) and 3
+(UI) filed in TODO.md. See commit 67de55630446050998c9ff1173a5c7611fbe0368.
+
 ## [Calc Load From Team Sort] — Leg 1 (2026-12-03)
 
 The calc's Load from Team list is now grouped by regulation (current first, the rest newest-first)
