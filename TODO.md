@@ -15,17 +15,6 @@ Done when:
   in-battle state changes while team-building forms (Rotom, Tauros-Paldea,
   Indeedee, Basculegion and those four) are separately searchable.
 
-- **[useGameData Split] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 0)*
-  `hooks/useGameData.ts` is 304 lines, past the soft cap, and the Retry Cap
-  leg adds to it. Extract a cohesive piece (e.g. the move read/backfill
-  callbacks) into a sibling module, keeping the hook's public interface
-  (`useGameData.types.ts`) unchanged, and fix every comment that names the
-  moved code (`championsMoveOverrides.ts`, `missingMoveDescriptions.ts`).
-  Done check: `useGameData.ts` under ~250 lines; suite, lint and type-check
-  pass; grep shows no stale references.
-  Manual verification: no · Review: yes
-
 - **[Cached Move Backfill Retry Cap] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   `getCachedMove` in `hooks/useGameDataMoves.ts` treats an entry missing

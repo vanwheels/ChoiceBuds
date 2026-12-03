@@ -150,6 +150,13 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D Update archive above)
 
+## [useGameData Split] — Leg 1 (2026-12-02)
+
+Moved `getCachedMove`, `getMoveData` and the effectChance attempted set
+into `hooks/useGameDataMoves.ts`, cutting `useGameData.ts` from 304 to 250
+lines with its public contract unchanged; `/leg-review` found no blocking
+issues. See commit 5e2b144.
+
 ## [Test Array.at Lib Mismatch] — Leg 1 (2026-12-02)
 
 Closed with no code change: the item's premises didn't hold.
