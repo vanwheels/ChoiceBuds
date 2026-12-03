@@ -61,6 +61,42 @@ describe('useSettings', () => {
     );
   });
 
+  it('moves a legacy file stuck on the old default "Reg M-C" to Reg M-D, and persists it', async () => {
+    vi.mocked(window.electron.readSettings).mockResolvedValueOnce({
+      schemaVersion: 1,
+      defaultRegulation: 'Reg M-C',
+      lastModified: 12345,
+    } as unknown as AppSettings);
+
+    const { result } = renderHook(() => useSettings());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    expect(result.current.settings.defaultRegulation).toBe('Reg M-D');
+    await waitFor(() =>
+      expect(window.electron.writeSettings).toHaveBeenCalledWith(
+        expect.objectContaining({
+          defaultRegulation: 'Reg M-D',
+          defaultRegulationLatestSeen: 'Reg M-D',
+        }),
+      ),
+    );
+  });
+
+  it('keeps a deliberate Reg M-A pick across a reload once the latest-seen field is saved', async () => {
+    vi.mocked(window.electron.readSettings).mockResolvedValueOnce({
+      schemaVersion: 1,
+      defaultRegulation: 'Reg M-A',
+      defaultRegulationLatestSeen: getLatestSeason().regulation,
+      lastModified: 12345,
+    } as unknown as AppSettings);
+
+    const { result } = renderHook(() => useSettings());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    expect(result.current.settings.defaultRegulation).toBe('Reg M-A');
+    expect(window.electron.writeSettings).not.toHaveBeenCalled();
+  });
+
   it('backfills a missing playerProfile.updatedAt for a file persisted before that field existed, and persists the correction', async () => {
     vi.mocked(window.electron.readSettings).mockResolvedValueOnce({
       schemaVersion: 1,

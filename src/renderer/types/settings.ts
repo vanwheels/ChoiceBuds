@@ -82,6 +82,11 @@ export interface AppSettings {
   // field existed are treated as schemaVersion 1.
   schemaVersion: number;
   defaultRegulation: RegulationLabel;
+  // The newest regulation the app knew about when defaultRegulation was
+  // last resolved. Lets a default that was "the latest" follow a new
+  // regulation while keeping a deliberate older pick - see
+  // utils/settingsMigrations.ts::resolveDefaultRegulation.
+  defaultRegulationLatestSeen: RegulationLabel;
   teamsFilter: TeamsFilter;
   syncUsername: string | null; // account username, once signed up/logged in
   syncToken: string | null; // this device's opaque bearer token for the sync Worker - never the password itself

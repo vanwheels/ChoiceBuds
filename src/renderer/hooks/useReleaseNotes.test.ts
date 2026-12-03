@@ -15,6 +15,7 @@ function makeSettings(overrides: Partial<AppSettings> = {}): AppSettings {
   return {
     schemaVersion: 1,
     defaultRegulation: 'Reg M-B',
+    defaultRegulationLatestSeen: 'Reg M-D',
     teamsFilter: 'All',
     syncUsername: null,
     syncToken: null,

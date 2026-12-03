@@ -12,6 +12,7 @@ import type {
 } from '../types/pokemon';
 import { getStorageAdapter } from '../services/storage';
 import { getLatestSeason } from '../config/seasons';
+import { resolveDefaultRegulation } from '../utils/settingsMigrations';
 
 const DEFAULT_PLAYER_PROFILE: PlayerProfile = {
   playerName: '',
@@ -36,6 +37,7 @@ const DEFAULT_FAVORITE_POKEMON: FavoritePokemon = {
 const DEFAULT_SETTINGS: AppSettings = {
   schemaVersion: 1,
   defaultRegulation: getLatestSeason().regulation,
+  defaultRegulationLatestSeen: getLatestSeason().regulation,
   teamsFilter: 'All',
   syncUsername: null,
   syncToken: null,
@@ -143,15 +145,19 @@ export function useSettings(): UseSettingsReturn {
         // the same way the defaultRegulation fix below already does.
         let merged = database ? { ...DEFAULT_SETTINGS, ...database } : DEFAULT_SETTINGS;
 
-        // One-time migration: every settings record written before this fix
-        // has 'Reg M-A' persisted literally (it was the hardcoded fallback,
-        // not just a transient default), so the fallback fix above never
-        // reaches existing installs - only fresh ones with no record at all.
-        // Correct it the same way here and write it back so it's fixed at
-        // rest, not just for this session.
-        if (database && database.defaultRegulation === 'Reg M-A') {
-          merged = { ...merged, defaultRegulation: getLatestSeason().regulation };
-          void persistSettingsToDisk(merged);
+        // Every settings write persists the whole object, so the default
+        // regulation of the day sits at rest in every existing file. Move a
+        // default that was "the latest" forward to a newly shipped
+        // regulation, and write it back so it's fixed at rest.
+        if (database) {
+          const resolved = resolveDefaultRegulation(database, getLatestSeason().regulation);
+          if (
+            resolved.defaultRegulation !== database.defaultRegulation ||
+            resolved.defaultRegulationLatestSeen !== database.defaultRegulationLatestSeen
+          ) {
+            merged = { ...merged, ...resolved };
+            void persistSettingsToDisk(merged);
+          }
         }
 
         // One-time migration: playerProfile/favoritePokemon are themselves

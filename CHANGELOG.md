@@ -2,7 +2,11 @@
 
 ## Unreleased
 
+### Changed
+- **Settings:** The default regulation now moves to Reg M-D if it was set to the previous latest regulation. A deliberately chosen older regulation is kept.
+
 ### Fixed
+- **Settings:** A default regulation of Reg M-A no longer resets on the next launch.
 - **Calc:** Sirfetch'd now appears in the species picker in regulations that allow it.
 
 ## [0.19.2] - 2026-12-03
