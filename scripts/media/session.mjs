@@ -102,3 +102,40 @@ export async function openTab(page, tab, teamName) {
   // catches both the old and new tab lit.
   await page.waitForTimeout(500);
 }
+
+/**
+ * Imports `text` as a team named `name` through the real Import Team modal,
+ * starting from an empty Teams page; resolves once the team's card is saved.
+ * `typeDelay` (ms per key) types the name visibly for recordings; 0 is instant.
+ */
+export async function importTeam(page, name, text, typeDelay) {
+  await page.getByRole('button', { name: 'Add New Team' }).filter({ visible: true }).click();
+  await page.locator('#teamName').pressSequentially(name, { delay: typeDelay });
+  await page.locator('#pasteArea').fill(text);
+  if (typeDelay) await page.waitForTimeout(600);
+  await page.getByRole('button', { name: 'Import Team' }).click();
+  await page.locator('#pasteArea').waitFor({ state: 'detached', timeout: 30000 });
+  // The team name renders in an <input>, which getByText can't see; the
+  // header's count is plain text.
+  await page.getByText('1 team', { exact: true }).filter({ visible: true }).waitFor();
+  await page.waitForLoadState('networkidle');
+}
+
+/** Reads the 'teams-database' value back out of the page's IndexedDB. */
+export function readTeamsDatabase(page) {
+  return page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const req = indexedDB.open('choicebuds', 1);
+        req.onsuccess = () => {
+          const get = req.result.transaction('kv').objectStore('kv').get('teams-database');
+          get.onsuccess = () => {
+            req.result.close();
+            resolve(get.result);
+          };
+          get.onerror = () => reject(get.error);
+        };
+        req.onerror = () => reject(req.error);
+      }),
+  );
+}

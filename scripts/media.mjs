@@ -53,6 +53,11 @@ async function capture(browser, shot) {
 }
 
 async function main() {
+  if (!DEMO_TEAMS_DATABASE) {
+    throw new Error(
+      'scripts/media/demoTeam.json is missing: run node scripts/media/freezeDemoTeam.mjs',
+    );
+  }
   mkdirSync(OUT_DIR, { recursive: true });
   const server = await ensureServer();
   try {

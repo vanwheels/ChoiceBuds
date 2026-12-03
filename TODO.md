@@ -21,8 +21,8 @@ Done when:
   AI-generated: "Rain Goodstuffs" has no rain setter, and the six species
   were never checked for Champions legality. Replace its roster and name with
   a real-looking team, then rerun `npm run media`. Must land before
-  `[README Refresh] — Leg 2` puts the media on the README.
-  Blocked: Vanny's choice of team source.
+  `[README Refresh] — Leg 2` puts the media on the README. Built with Vanny's
+  "Pod Sand" team and committed; awaiting Vanny's check of `docs/media/`.
   Done check: Vanny approves the regenerated `docs/media/`.
   Manual verification: yes · Review: no
 

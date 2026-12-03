@@ -1,172 +1,110 @@
-// Fixed demo dataset for `npm run media` - invented teams only, never real
-// user data. Timestamps are constants so repeated runs seed identical state.
-// Stat Points are on Champions' 0-32 scale (66 total), not Gen9 EVs.
-// Built by hand to the Team shape in types/pokemon.ts instead of imported
-// through the app, so media generation needs no PokeAPI round-trip.
+// Fixed demo dataset for `npm run media`: one of Vanny's own teams, used with
+// permission, never data read from a user's storage. Timestamps and ids are
+// constants so repeated runs seed identical state.
+//
+// DEMO_IMPORT_TEXT is the team's Showdown export, verbatim. demoTeam.json is
+// what the app's own import produced from that text (PokeAPI enrichment
+// included), frozen by `node scripts/media/freezeDemoTeam.mjs`; rerun that
+// after editing the text so the screenshots and the import GIF stay the same
+// team.
 
-const FIXED_TIME = Date.UTC(2026, 0, 1);
+import { readFileSync } from 'node:fs';
 
-const sprite = (id) =>
-  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+export const DEMO_TEAM_NAME = 'Pod Sand';
 
-const stats = (hp, attack, defense, specialAttack, specialDefense, speed) => ({
-  hp,
-  attack,
-  defense,
-  specialAttack,
-  specialDefense,
-  speed,
-});
+export const DEMO_IMPORT_TEXT = `Tough Cookie (Golisopod) @ Golisopite
+Ability: Emergency Exit
+Level: 50
+Shiny: Yes
+EVs: 13 HP / 32 Atk / 21 Spe
+Adamant Nature
+- Leech Life
+- Iron Head
+- Close Combat
+- First Impression
 
-const ROSTER = [
-  {
-    species: 'Garchomp',
-    dex: 445,
-    types: ['dragon', 'ground'],
-    base: stats(108, 130, 95, 80, 85, 102),
-    item: 'Sitrus Berry',
-    ability: 'Rough Skin',
-    nature: 'Jolly',
-    sp: stats(2, 32, 0, 0, 0, 32),
-    moves: ['Earthquake', 'Dragon Claw', 'Rock Slide', 'Protect'],
-  },
-  {
-    species: 'Incineroar',
-    gender: 'M',
-    dex: 727,
-    types: ['fire', 'dark'],
-    base: stats(95, 115, 90, 80, 90, 60),
-    item: 'Sitrus Berry',
-    ability: 'Intimidate',
-    nature: 'Careful',
-    sp: stats(32, 8, 12, 0, 14, 0),
-    moves: ['Fake Out', 'Flare Blitz', 'Parting Shot', 'Protect'],
-  },
-  {
-    species: 'Lucario',
-    gender: 'M',
-    dex: 448,
-    types: ['fighting', 'steel'],
-    base: stats(70, 110, 70, 115, 70, 90),
-    item: 'Lucarionite',
-    ability: 'Inner Focus',
-    nature: 'Modest',
-    sp: stats(2, 0, 0, 32, 0, 32),
-    moves: ['Aura Sphere', 'Flash Cannon', 'Vacuum Wave', 'Protect'],
-  },
-  {
-    species: 'Sylveon',
-    gender: 'F',
-    dex: 700,
-    types: ['fairy'],
-    base: stats(95, 65, 65, 110, 130, 60),
-    item: 'Leftovers',
-    ability: 'Pixilate',
-    nature: 'Modest',
-    sp: stats(32, 0, 2, 32, 0, 0),
-    moves: ['Hyper Voice', 'Moonblast', 'Helping Hand', 'Protect'],
-  },
-  {
-    species: 'Kingambit',
-    gender: 'M',
-    dex: 983,
-    types: ['dark', 'steel'],
-    base: stats(100, 135, 120, 60, 85, 50),
-    item: 'Focus Sash',
-    ability: 'Defiant',
-    nature: 'Adamant',
-    sp: stats(32, 32, 2, 0, 0, 0),
-    moves: ['Sucker Punch', 'Kowtow Cleave', 'Iron Head', 'Protect'],
-  },
-  {
-    species: 'Whimsicott',
-    gender: 'M',
-    dex: 547,
-    types: ['grass', 'fairy'],
-    base: stats(60, 67, 85, 77, 75, 116),
-    item: 'Lum Berry',
-    ability: 'Prankster',
-    nature: 'Timid',
-    sp: stats(32, 0, 2, 0, 0, 32),
-    moves: ['Tailwind', 'Moonblast', 'Encore', 'Protect'],
-  },
-];
+Zutter (Tyranitar) @ Sitrus Berry
+Ability: Sand Stream
+Level: 50
+Shiny: Yes
+EVs: 32 HP / 11 Def / 20 SpD / 3 Spe
+Careful Nature
+- Rock Slide
+- Crunch
+- Low Kick
+- Protect
 
-function buildPokemon(teamId, slot, p) {
-  return {
-    showdownData: {
-      species: p.species,
-      gender: p.gender ?? '',
-      item: p.item,
-      ability: p.ability,
-      level: 50,
-      shiny: false,
-      gigantamax: false,
-      happiness: 255,
-      nature: p.nature,
-      evs: p.sp,
-      moves: p.moves,
-    },
-    pokedexNumber: p.dex,
-    nationalDexNumber: p.dex,
-    types: p.types,
-    baseStats: p.base,
-    spriteUrl: sprite(p.dex),
-    importedAt: FIXED_TIME,
-    id: `${teamId}-mon-${slot}`,
-  };
+Activated (Salamence) @ Salamencite
+Ability: Intimidate
+Level: 50
+Shiny: Yes
+EVs: 16 Atk / 18 SpA / 32 Spe
+Hasty Nature
+- Double Edge
+- Hyper Voice
+- Tailwind
+- Protect
+
+Coastal Wave (Basculegion) @ Choice Scarf
+Ability: Adaptability
+Level: 50
+Shiny: Yes
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Wave Crash
+- Last Respects
+- Flip Turn
+- Aqua Jet
+
+BoomBoomPow (Rillaboom) @ Miracle Seed
+Ability: Grassy Surge
+Level: 50
+Shiny: Yes
+EVs: 32 HP / 15 Atk / 1 Def / 10 SpD / 8 Spe
+Adamant Nature
+- Fake Out
+- Wood Hammer
+- Grassy Glide
+- U Turn
+
+BodyToFlame (Volcarona) @ Grassy Seed
+Ability: Flame Body
+Level: 50
+Shiny: Yes
+EVs: 15 HP / 19 SpA / 32 Spe
+Modest Nature
+- Heat Wave
+- Bug Buzz
+- Quiver Dance
+- Protect`;
+
+export const FIXED_TIME = Date.UTC(2026, 0, 1);
+export const DEMO_TEAM_ID = 'demo-team-1';
+
+const DEMO_TEAM_JSON = new URL('./demoTeam.json', import.meta.url);
+
+/** The frozen Team, or null before freezeDemoTeam.mjs has written it. */
+function loadDemoTeam() {
+  try {
+    return JSON.parse(readFileSync(DEMO_TEAM_JSON, 'utf8'));
+  } catch (err) {
+    if (err.code === 'ENOENT') return null;
+    throw err;
+  }
 }
 
-export const DEMO_TEAM_NAME = 'Rain Goodstuffs';
-
-/** Value for the 'teams-database' key; mirrors TeamsDatabase (schemaVersion 2). */
-export const DEMO_TEAMS_DATABASE = {
+/** Mirrors TeamsDatabase (schemaVersion 2). */
+const database = (teams) => ({
   schemaVersion: 2,
-  teams: [
-    {
-      id: 'demo-team-1',
-      name: DEMO_TEAM_NAME,
-      format: 'Reg M-A',
-      pokemon: ROSTER.map((p, i) => buildPokemon('demo-team-1', i, p)),
-      createdAt: FIXED_TIME,
-      updatedAt: FIXED_TIME,
-      author: 'Demo',
-    },
-  ],
+  teams,
   tombstones: [],
   lastModified: FIXED_TIME,
-};
+});
 
-const SP_LABELS = {
-  hp: 'HP',
-  attack: 'Atk',
-  defense: 'Def',
-  specialAttack: 'SpA',
-  specialDefense: 'SpD',
-  speed: 'Spe',
-};
+const demoTeam = loadDemoTeam();
 
-function toShowdownBlock(p) {
-  const evs = Object.entries(p.sp)
-    .filter(([, v]) => v > 0)
-    .map(([stat, v]) => `${v} ${SP_LABELS[stat]}`)
-    .join(' / ');
-  return [
-    `${p.species}${p.gender ? ` (${p.gender})` : ''} @ ${p.item}`,
-    `Ability: ${p.ability}`,
-    'Level: 50',
-    `EVs: ${evs}`,
-    `${p.nature} Nature`,
-    ...p.moves.map((m) => `- ${m}`),
-  ].join('\n');
-}
-
-/**
- * The same roster as Showdown export text, for the team-import GIF. Derived
- * from ROSTER so the imported team can't drift from the seeded one. `EVs:`
- * carries Champions SP values, which is how this app's parser reads it.
- */
-export const DEMO_IMPORT_TEXT = ROSTER.map(toShowdownBlock).join('\n\n');
+/** Value for the 'teams-database' key: just the demo team. */
+export const DEMO_TEAMS_DATABASE = demoTeam ? database([demoTeam]) : null;
 
 /** A database with no teams, so the import GIF starts from an empty Teams page. */
-export const EMPTY_TEAMS_DATABASE = { ...DEMO_TEAMS_DATABASE, teams: [] };
+export const EMPTY_TEAMS_DATABASE = database([]);

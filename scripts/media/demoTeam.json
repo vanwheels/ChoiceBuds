@@ -1,0 +1,231 @@
+{
+  "id": "demo-team-1",
+  "name": "Pod Sand",
+  "format": "Reg M-D",
+  "pokemon": [
+    {
+      "showdownData": {
+        "species": "Golisopod",
+        "level": 50,
+        "shiny": true,
+        "gigantamax": false,
+        "happiness": 255,
+        "evs": {
+          "hp": 13,
+          "attack": 32,
+          "defense": 0,
+          "specialAttack": 0,
+          "specialDefense": 0,
+          "speed": 21
+        },
+        "moves": ["Leech Life", "Iron Head", "Close Combat", "First Impression"],
+        "item": "Golisopite",
+        "nickname": "Tough Cookie",
+        "gender": "M",
+        "ability": "Emergency Exit",
+        "nature": "Adamant"
+      },
+      "pokedexNumber": 768,
+      "nationalDexNumber": 768,
+      "types": ["bug", "water"],
+      "baseStats": {
+        "hp": 75,
+        "attack": 125,
+        "defense": 140,
+        "specialAttack": 60,
+        "specialDefense": 90,
+        "speed": 40
+      },
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/768.png",
+      "importedAt": 1767225600000,
+      "id": "demo-team-1-mon-0"
+    },
+    {
+      "showdownData": {
+        "species": "Tyranitar",
+        "level": 50,
+        "shiny": true,
+        "gigantamax": false,
+        "happiness": 255,
+        "evs": {
+          "hp": 32,
+          "attack": 0,
+          "defense": 11,
+          "specialAttack": 0,
+          "specialDefense": 20,
+          "speed": 3
+        },
+        "moves": ["Rock Slide", "Crunch", "Low Kick", "Protect"],
+        "item": "Sitrus Berry",
+        "nickname": "Zutter",
+        "gender": "M",
+        "ability": "Sand Stream",
+        "nature": "Careful"
+      },
+      "pokedexNumber": 248,
+      "nationalDexNumber": 248,
+      "types": ["rock", "dark"],
+      "baseStats": {
+        "hp": 100,
+        "attack": 134,
+        "defense": 110,
+        "specialAttack": 95,
+        "specialDefense": 100,
+        "speed": 61
+      },
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/248.png",
+      "importedAt": 1767225600000,
+      "id": "demo-team-1-mon-1"
+    },
+    {
+      "showdownData": {
+        "species": "Salamence",
+        "level": 50,
+        "shiny": true,
+        "gigantamax": false,
+        "happiness": 255,
+        "evs": {
+          "hp": 0,
+          "attack": 16,
+          "defense": 0,
+          "specialAttack": 18,
+          "specialDefense": 0,
+          "speed": 32
+        },
+        "moves": ["Double Edge", "Hyper Voice", "Tailwind", "Protect"],
+        "item": "Salamencite",
+        "nickname": "Activated",
+        "gender": "M",
+        "ability": "Intimidate",
+        "nature": "Hasty"
+      },
+      "pokedexNumber": 373,
+      "nationalDexNumber": 373,
+      "types": ["dragon", "flying"],
+      "baseStats": {
+        "hp": 95,
+        "attack": 135,
+        "defense": 80,
+        "specialAttack": 110,
+        "specialDefense": 80,
+        "speed": 100
+      },
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/373.png",
+      "importedAt": 1767225600000,
+      "id": "demo-team-1-mon-2"
+    },
+    {
+      "showdownData": {
+        "species": "Basculegion",
+        "level": 50,
+        "shiny": true,
+        "gigantamax": false,
+        "happiness": 255,
+        "evs": {
+          "hp": 2,
+          "attack": 32,
+          "defense": 0,
+          "specialAttack": 0,
+          "specialDefense": 0,
+          "speed": 32
+        },
+        "moves": ["Wave Crash", "Last Respects", "Flip Turn", "Aqua Jet"],
+        "item": "Choice Scarf",
+        "nickname": "Coastal Wave",
+        "gender": "M",
+        "ability": "Adaptability",
+        "nature": "Adamant"
+      },
+      "pokedexNumber": 902,
+      "nationalDexNumber": 902,
+      "types": ["water", "ghost"],
+      "baseStats": {
+        "hp": 120,
+        "attack": 112,
+        "defense": 65,
+        "specialAttack": 80,
+        "specialDefense": 75,
+        "speed": 78
+      },
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/902.png",
+      "importedAt": 1767225600000,
+      "id": "demo-team-1-mon-3"
+    },
+    {
+      "showdownData": {
+        "species": "Rillaboom",
+        "level": 50,
+        "shiny": true,
+        "gigantamax": false,
+        "happiness": 255,
+        "evs": {
+          "hp": 32,
+          "attack": 15,
+          "defense": 1,
+          "specialAttack": 0,
+          "specialDefense": 10,
+          "speed": 8
+        },
+        "moves": ["Fake Out", "Wood Hammer", "Grassy Glide", "U Turn"],
+        "item": "Miracle Seed",
+        "nickname": "BoomBoomPow",
+        "gender": "M",
+        "ability": "Grassy Surge",
+        "nature": "Adamant"
+      },
+      "pokedexNumber": 812,
+      "nationalDexNumber": 812,
+      "types": ["grass"],
+      "baseStats": {
+        "hp": 100,
+        "attack": 125,
+        "defense": 90,
+        "specialAttack": 60,
+        "specialDefense": 70,
+        "speed": 85
+      },
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/812.png",
+      "importedAt": 1767225600000,
+      "id": "demo-team-1-mon-4"
+    },
+    {
+      "showdownData": {
+        "species": "Volcarona",
+        "level": 50,
+        "shiny": true,
+        "gigantamax": false,
+        "happiness": 255,
+        "evs": {
+          "hp": 15,
+          "attack": 0,
+          "defense": 0,
+          "specialAttack": 19,
+          "specialDefense": 0,
+          "speed": 32
+        },
+        "moves": ["Heat Wave", "Bug Buzz", "Quiver Dance", "Protect"],
+        "item": "Grassy Seed",
+        "nickname": "BodyToFlame",
+        "gender": "M",
+        "ability": "Flame Body",
+        "nature": "Modest"
+      },
+      "pokedexNumber": 637,
+      "nationalDexNumber": 637,
+      "types": ["bug", "fire"],
+      "baseStats": {
+        "hp": 85,
+        "attack": 60,
+        "defense": 65,
+        "specialAttack": 135,
+        "specialDefense": 105,
+        "speed": 100
+      },
+      "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/637.png",
+      "importedAt": 1767225600000,
+      "id": "demo-team-1-mon-5"
+    }
+  ],
+  "createdAt": 1767225600000,
+  "updatedAt": 1767225600000
+}

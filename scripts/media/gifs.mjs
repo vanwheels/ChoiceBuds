@@ -13,7 +13,7 @@ import {
   DEMO_TEAMS_DATABASE,
   EMPTY_TEAMS_DATABASE,
 } from './demoData.mjs';
-import { OUT_DIR, WEB_URL, openTab, seed, waitForTeamsPage } from './session.mjs';
+import { OUT_DIR, WEB_URL, importTeam, openTab, seed, waitForTeamsPage } from './session.mjs';
 
 // Recorded larger than the GIF and scaled down, so text stays crisp after
 // lanczos scaling instead of rendering at a cramped 800px layout.
@@ -23,23 +23,12 @@ const GIF_FPS = 12;
 /** README budget: past this a GIF slows the GitHub page noticeably. */
 const MAX_BYTES = 5 * 1024 * 1024;
 /** Still frames kept after the interaction so the result is readable before the loop restarts. */
-const HOLD_MS = 1500;
+const HOLD_MS = 2000;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Opens the import modal, fills it from demo data, and waits for the saved team's card. */
-async function importDemoTeam(page, typeDelay) {
-  await page.getByRole('button', { name: 'Add New Team' }).filter({ visible: true }).click();
-  await page.locator('#teamName').pressSequentially(DEMO_TEAM_NAME, { delay: typeDelay });
-  await page.locator('#pasteArea').fill(DEMO_IMPORT_TEXT);
-  await sleep(typeDelay ? 600 : 0);
-  await page.getByRole('button', { name: 'Import Team' }).click();
-  await page.locator('#pasteArea').waitFor({ state: 'detached', timeout: 30000 });
-  // The team name renders in an <input>, which getByText can't see; the
-  // header's count is plain text.
-  await page.getByText('1 team', { exact: true }).filter({ visible: true }).waitFor();
-  await page.waitForLoadState('networkidle');
-}
+const importDemoTeam = (page, typeDelay) =>
+  importTeam(page, DEMO_TEAM_NAME, DEMO_IMPORT_TEXT, typeDelay);
 
 /**
  * Each GIF: `db` is seeded before load, `prepare` gets the page to the
