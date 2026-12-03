@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { Generations } from '@smogon/calc';
 import { getFormeFamily, formeDisplayLabel, type CalcSpeciesRef } from './calcFormes';
 import { validateSpeciesLegality, type RegulationId } from './pokemonRules';
+import { IN_BATTLE_FORME_SOURCES } from '../config/inBattleFormes';
 
 const CHARIZARD_FAMILY: CalcSpeciesRef[] = [
   { name: 'Charizard' },
@@ -122,33 +123,78 @@ describe('getFormeFamily with a regulation legality filter', () => {
   }));
   const legalIn = (reg: RegulationId) => (name: string) => validateSpeciesLegality(name, reg);
 
-  it("offers Greninja's toggle as Base/Bond in Reg M-D, never Ash", () => {
-    const family = getFormeFamily(realSpecies, 'Greninja', legalIn('REG-MD'));
-    expect([...family.statFormes].sort()).toEqual(['Greninja', 'Greninja-Bond']);
-    expect(family.statFormes.map((n) => formeDisplayLabel(family.statFormes, n)).sort()).toEqual([
-      'Base',
-      'Bond',
-    ]);
+  // Team-building formes are each their own species search, never toggle
+  // siblings - picking any member of these families offers no forme toggle.
+  it.each([
+    'Rotom',
+    'Rotom-Wash',
+    'Rotom-Heat',
+    'Tauros',
+    'Tauros-Paldea-Combat',
+    'Tauros-Paldea-Aqua',
+    'Lycanroc',
+    'Lycanroc-Dusk',
+    'Gourgeist',
+    'Gourgeist-Super',
+    'Toxtricity',
+    'Toxtricity-Low-Key',
+    'Tatsugiri',
+    'Tatsugiri-Stretchy',
+    'Indeedee',
+    'Indeedee-F',
+    'Basculegion',
+    'Basculegion-F',
+    'Greninja',
+    'Greninja-Bond',
+  ])('offers no toggle for team-building forme %s in Reg M-D', (name) => {
+    expect(validateSpeciesLegality(name, 'REG-MD')).toBe(true);
+    expect(getFormeFamily(realSpecies, name, legalIn('REG-MD')).statFormes).toEqual([name]);
   });
 
-  it("leaves Greninja with no toggle in Reg M-C (Bond isn't legal yet)", () => {
-    const family = getFormeFamily(realSpecies, 'Greninja', legalIn('REG-MC'));
-    expect(family.statFormes).toEqual(['Greninja']);
+  // Their battle formes (Busted/Hangry/Hero) aren't roster names, and
+  // Maushold-Four is a team-building pick, so none of these get a toggle.
+  it('names only real @smogon/calc species in the in-battle forme table', () => {
+    const known = new Set(realSpecies.map((s) => s.name));
+    const names = Object.entries(IN_BATTLE_FORME_SOURCES).flatMap(([k, v]) => [k, ...v]);
+    expect(names.filter((n) => !known.has(n))).toEqual([]);
+  });
+
+  it.each(['Mimikyu', 'Morpeko', 'Maushold', 'Palafin'])(
+    'offers no toggle for bare %s in Reg M-D',
+    (name) => {
+      expect(validateSpeciesLegality(name, 'REG-MD')).toBe(true);
+      expect(getFormeFamily(realSpecies, name, legalIn('REG-MD')).statFormes).toEqual([name]);
+    },
+  );
+
+  it('keeps both legal Aegislash stances, from either stance', () => {
+    for (const name of ['Aegislash-Shield', 'Aegislash-Blade']) {
+      const family = getFormeFamily(realSpecies, name, legalIn('REG-MD'));
+      expect([...family.statFormes].sort()).toEqual(['Aegislash-Blade', 'Aegislash-Shield']);
+    }
+  });
+
+  it("keeps Charizard's curated Mega toggles", () => {
+    const family = getFormeFamily(realSpecies, 'Charizard', legalIn('REG-MD'));
+    expect([...family.megaFormes].sort()).toEqual(['Charizard-Mega-X', 'Charizard-Mega-Y']);
+    expect(family.statFormes).toEqual(['Charizard']);
   });
 
   it('keeps the current species even when the regulation bans it', () => {
-    const family = getFormeFamily(realSpecies, 'Greninja-Bond', legalIn('REG-MC'));
-    expect([...family.statFormes].sort()).toEqual(['Greninja', 'Greninja-Bond']);
+    const family = getFormeFamily(realSpecies, 'Mimikyu-Busted', legalIn('REG-MD'));
+    expect(family.statFormes).toEqual(['Mimikyu', 'Mimikyu-Busted']);
   });
 
-  it('keeps both legal Aegislash stances', () => {
-    const family = getFormeFamily(realSpecies, 'Aegislash-Shield', legalIn('REG-MA'));
-    expect([...family.statFormes].sort()).toEqual(['Aegislash-Blade', 'Aegislash-Shield']);
-  });
-
-  it('is unfiltered without a legality predicate', () => {
-    const family = getFormeFamily(realSpecies, 'Greninja');
-    expect(family.statFormes).toContain('Greninja-Ash');
+  it('is unfiltered without a legality predicate, but still battle formes only', () => {
+    expect(getFormeFamily(realSpecies, 'Greninja-Bond').statFormes).toEqual([
+      'Greninja-Bond',
+      'Greninja-Ash',
+    ]);
+    expect(getFormeFamily(realSpecies, 'Mimikyu').statFormes).toEqual([
+      'Mimikyu',
+      'Mimikyu-Busted',
+    ]);
+    expect(getFormeFamily(realSpecies, 'Rotom-Wash').statFormes).toEqual(['Rotom-Wash']);
   });
 });
 

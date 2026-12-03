@@ -17,6 +17,9 @@ Done when:
 
 - **[Calc Forme Toggle Classification] — Leg 1** *(Last touched:
   2026-12-02 · Re-checks: 0)*
+  Built 2026-12-02, awaiting the user's manual calc check: `statFormes`
+  now comes from the curated `config/inBattleFormes.ts`, and Greninja-Bond
+  lost its Base/Bond toggle (user-approved test change).
   Decided 2026-12-02: the calc forme toggle offers only in-battle state
   changes (Mega, Aegislash stance); every form picked at team building is
   its own search. `classify` in `calcFormes.ts` currently puts Rotom's

@@ -5,6 +5,7 @@
 ### Fixed
 - **Calc:** Lycanroc, Gourgeist, Toxtricity, Tatsugiri, Mimikyu, Morpeko, Maushold and Palafin now appear in the species picker in regulations that allow them.
 - **Teams:** Validate Team no longer flags those Pokémon as illegal when imported under their plain names.
+- **Calc:** Rotom, Paldean Tauros, Lycanroc, Greninja and similar Pokémon no longer show a forme toggle for forms chosen at team building.
 
 ## [0.19.1] - 2026-12-02
 

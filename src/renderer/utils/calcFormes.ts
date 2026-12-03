@@ -1,53 +1,35 @@
 /**
- * calcFormes.ts - "Same Pokémon, Alternate Stat Block" Forme Detection
- * For the Calc tab's in-panel forme toggle. Deliberately excludes regional
- * forms (Alola/Galar/Hisui/Paldea) and gendered forms (-F) - those are
- * already independently searchable/selectable species (like Rotom-Wash vs
- * Rotom-Heat), not a togglable "same slot" choice. Stat-block-only formes
- * (e.g. Aegislash Blade/Shield) and Mega Evolution are toggles because the
- * user picks one Pokémon and flips between its alternate battle states.
+ * calcFormes.ts - In-Battle Forme Toggle Detection
+ * For the Calc tab's in-panel forme toggle. The toggle offers only states a
+ * Pokémon changes into mid-battle: battle-only formes from
+ * config/inBattleFormes.ts (Aegislash's stances) and Mega Evolution. Every
+ * forme picked at team building (regional, gendered, Rotom appliances,
+ * Tauros-Paldea breeds, Lycanroc, Greninja-Bond...) is its own species
+ * search, so it never shows up as a toggle sibling.
  *
- * General detector (walks @smogon/calc's own baseSpecies links) rather than
- * a hardcoded species list, so it keeps working if future regulations add
- * more stat-forme species - verified against the current Reg M-A/M-B legal
- * dex to have exactly one real stat-forme case (Aegislash).
- *
- * Mega Evolution is the one exception to "general detector": @smogon/calc's
- * bundled species dex models a broader mainline/Legends Z-A roster than
- * Champions actually supports (confirmed live 2026-08-31 - see TODO.md's
- * "Mega Eligibility Team Builder vs Calc Mismatch" entry), so a name-shape
- * match alone would show Mega toggles for species/forms Champions doesn't
- * have a stone for. megaFormes is therefore additionally gated on
- * config/megaEvolution.ts's CURATED_MEGA_FORM_SLUGS - the same
- * Champions-verified roster the team builder's sprite swap already trusts -
- * so both surfaces agree on what's actually Mega-eligible.
+ * Mega Evolution is gated on config/megaEvolution.ts's
+ * CURATED_MEGA_FORM_SLUGS rather than the name shape alone: @smogon/calc's
+ * bundled dex models a broader mainline/Legends Z-A roster than Champions
+ * supports (confirmed live 2026-08-31), so a name match would show Mega
+ * toggles for species Champions has no stone for. The same roster drives the
+ * team builder's sprite swap, so both surfaces agree.
  */
 
 import { CURATED_MEGA_FORM_SLUGS } from '../config/megaEvolution';
+import { IN_BATTLE_FORME_SOURCES } from '../config/inBattleFormes';
 
-const REGIONAL_SUFFIXES = ['-alola', '-galar', '-hisui', '-paldea'];
-const GENDER_SUFFIX = '-f';
 /** Matches -Mega, -Mega-X/-Y (Charizard/Mewtwo/Raichu) and -Mega-Z (Reg
  * M-C's third Mega form for Absol/Garchomp/Lucario, see
  * config/megaEvolution.ts) - any single-letter suffix, so it keeps matching
  * if more show up. */
 const MEGA_SUFFIX_RE = /-mega(-[a-z])?$/i;
 const GMAX_SUFFIX_RE = /-gmax$/i;
-/** "Aegislash-Both" etc. - a synthetic combined-stats entry the engine uses
- * internally for stance-change auto-detection, not a real forme a player
- * picks - exclude it from the user-facing toggle. */
-const SYNTHETIC_SUFFIX_RE = /-both$/i;
 
-type Kind = 'region' | 'gender' | 'mega' | 'gmax' | 'synthetic' | 'other';
-
-function classify(name: string): Kind {
-  const lower = name.toLowerCase();
-  if (REGIONAL_SUFFIXES.some((suf) => lower.endsWith(suf))) return 'region';
-  if (lower.endsWith(GENDER_SUFFIX)) return 'gender';
-  if (MEGA_SUFFIX_RE.test(lower)) return 'mega';
-  if (GMAX_SUFFIX_RE.test(lower)) return 'gmax';
-  if (SYNTHETIC_SUFFIX_RE.test(lower)) return 'synthetic';
-  return 'other';
+/** The team-building forme `name` is played as: a battle forme maps back to
+ * its (first) source, a Mega/Gmax to the family root. */
+function teamBuildForme(name: string, root: string): string {
+  if (MEGA_SUFFIX_RE.test(name) || GMAX_SUFFIX_RE.test(name)) return root;
+  return IN_BATTLE_FORME_SOURCES[name]?.[0] ?? name;
 }
 
 export interface CalcSpeciesRef {
@@ -69,7 +51,7 @@ function findRoot(name: string, byName: Map<string, CalcSpeciesRef>): string {
 export interface FormeFamily {
   /** The plain, non-region/gender/mega/gmax species this family reverts to */
   root: string;
-  /** All "other" (stat-block-only) siblings, including root - length 1 means no toggle needed */
+  /** The team-building forme plus the battle formes it changes into - length 1 means no toggle needed */
   statFormes: string[];
   /** Mega Evolution siblings, if any (not necessarily Reg-legal, toggle is opt-in) */
   megaFormes: string[];
@@ -93,15 +75,19 @@ export function getFormeFamily(
   const root = findRoot(speciesName, byName);
   const family = allSpecies.filter((s) => s.name === root || findRoot(s.name, byName) === root);
 
+  const base = teamBuildForme(speciesName, root);
+  const battleFormes = family
+    .map((s) => s.name)
+    .filter((name) => IN_BATTLE_FORME_SOURCES[name]?.includes(base));
+
   return {
     root,
-    statFormes: family
-      .filter((s) => classify(s.name) === 'other')
-      .filter((s) => !isLegal || s.name === speciesName || isLegal(s.name))
-      .map((s) => s.name),
+    statFormes: [base, ...battleFormes].filter(
+      (name) => !isLegal || name === speciesName || isLegal(name),
+    ),
     megaFormes: family
       .filter(
-        (s) => classify(s.name) === 'mega' && CURATED_MEGA_FORM_SLUGS.has(s.name.toLowerCase()),
+        (s) => MEGA_SUFFIX_RE.test(s.name) && CURATED_MEGA_FORM_SLUGS.has(s.name.toLowerCase()),
       )
       .map((s) => s.name),
   };
