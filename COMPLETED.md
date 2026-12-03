@@ -166,6 +166,13 @@ Split `CalcPage.tsx` from 382 to 248 lines: the Battle Log write-back link into 
 only the edited move, and no write-back after a Box load. See commit
 e4a6ae7181bd3a877e12ec4d646e7e1d3d853663.
 
+## [Calc Resets and Flash Fire] — Leg 2 (2026-12-03)
+
+Wired a Clear All button (unlinks the Battle Log opponent first), a Field panel Reset, per-Pokémon Reset
+boosts and a per-side Flash Fire toggle. User checked the toggle boosting Mega Houndoom's Flamethrower
+~1.5× and stacking with Sun, and that each reset cleared only its own section. See commit
+9f4735df61565cd59a285b6a7ebd3b516f8d2fc6.
+
 ## [Calc Resets and Flash Fire] — Leg 1 (2026-12-03)
 
 Added `clearAll`, `resetField` and per-Pokémon boost resets to `useCalcState` (each touches only its own

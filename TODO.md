@@ -27,13 +27,6 @@ Done when:
   Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
-- **[Calc Resets and Flash Fire] — Leg 2** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  UI side. Wire a Clear All button, a Field panel reset, a stat-boost reset
-  and a Flash Fire toggle in the Field panel to Leg 1's actions.
-  Done check: each button resets only its section and the toggle changes
-  Fire damage on a Mega Houndoom. Manual verification: yes · Review: no
-
 - **[Calc Item Tooltip Dismiss] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   In the calc, after picking a new item, the item tooltip stays visible
