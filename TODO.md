@@ -15,23 +15,6 @@ Done when:
   in-battle state changes while team-building forms (Rotom, Tauros-Paldea,
   Indeedee, Basculegion and those four) are separately searchable.
 
-- **[Calc Forme Toggle Classification] — Leg 1** *(Last touched:
-  2026-12-02 · Re-checks: 0)*
-  Built 2026-12-02, awaiting the user's manual calc check: `statFormes`
-  now comes from the curated `config/inBattleFormes.ts`, and Greninja-Bond
-  lost its Base/Bond toggle (user-approved test change).
-  Decided 2026-12-02: the calc forme toggle offers only in-battle state
-  changes (Mega, Aegislash stance); every form picked at team building is
-  its own search. `classify` in `calcFormes.ts` currently puts Rotom's
-  appliances, Tauros-Paldea's breeds and (after the Default Form leg)
-  Lycanroc/Gourgeist/Toxtricity/Tatsugiri in `statFormes`; fix it and the
-  header, and pin Indeedee/Basculegion `-F` staying out. The Default Form
-  leg also made bare Mimikyu/Morpeko/Maushold/Palafin legal, so check which
-  toggles those now get too.
-  Done check: tests pin those families as toggle-free, with Aegislash and
-  Mega toggles unchanged.
-  Manual verification: yes (calc) · Review: no
-
 ## Unscheduled
 
 - **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-02 ·

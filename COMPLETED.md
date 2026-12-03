@@ -150,6 +150,13 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D Update archive above)
 
+## [Calc Forme Toggle Classification] — Leg 1 (2026-12-02)
+
+The calc forme toggle now offers only in-battle formes from the curated
+`config/inBattleFormes.ts` plus Megas; the user verified Rotom-Wash,
+Tauros-Paldea-Combat, Lycanroc, Tatsugiri and Greninja-Bond show no toggle
+while Aegislash's stances and Charizard's Megas are unchanged. See commit 5c55bc0.
+
 ## [Default Form Legality Slugs] — Leg 1 (2026-12-02)
 
 Bare default-form names (Lycanroc, Gourgeist, Toxtricity, Tatsugiri, plus
