@@ -162,6 +162,13 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since it shares a
   date with the README Media & Refresh archive above)
 
+## [Calc Type Override] — Leg 3 (2026-12-03)
+
+Added a Type row under each calc panel's Species row (`CalcTypeOverride.tsx`, pick rules in
+`utils/calcTypeOverride.ts`). Manually verified: a Soaked Charizard takes Earthquake, a Water typing
+drops Flamethrower's STAB, Typeless, the amber outline on light and dark badges, and the reset on a
+species change and via the button. See commit bd4bea95118f52def1dd1e3e632dc1a1fcf2fd41.
+
 ## [Calc Type Override] — Leg 2 (2026-12-03)
 
 Added `CalcPokemonState.typeOverride`, passed to @smogon/calc through `toCalcTypes` (which pads a
