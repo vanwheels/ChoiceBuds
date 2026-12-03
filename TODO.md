@@ -27,14 +27,6 @@ Done when:
   Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
-- **[Calc Item Tooltip Dismiss] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  In the calc, after picking a new item, the item tooltip stays visible
-  until the item box is hovered again. It should close as soon as the
-  selection is made.
-  Done check: the tooltip is gone right after a pick. Manual verification:
-  yes · Review: no
-
 - **[Calc Load From Team Sort] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   The calc's "Load from team" list should be grouped by regulation, with

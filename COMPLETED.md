@@ -158,6 +158,12 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
 
+## [Calc Item Tooltip Dismiss] — Leg 1 (2026-12-03)
+
+Picking an option in a calc autocomplete now clears its hover tooltip, since the picked row unmounts
+before its mouseleave can fire. User checked the item tooltip closes right after a pick. See commit
+71d2394127dcec46e236c417ab57f76a63d35236.
+
 ## [CalcPage Split] — Leg 1 (2026-12-03)
 
 Split `CalcPage.tsx` from 382 to 248 lines: the Battle Log write-back link into `useOpponentEntryLink`
