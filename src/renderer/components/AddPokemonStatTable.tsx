@@ -45,7 +45,7 @@
  *
  * Mega forms get their own sortable rows (Add Pokémon Table: Mega Form Rows
  * Leg 2, see TODO.md and docs/investigations/mega-form-rows-scoping.md) - one
- * per Mega form in config/megaEvolution.ts's MEGA_FORMS,
+ * per Mega form in config/megaEvolutionData.ts's MEGA_FORMS,
  * gated to species already present in the `roster` prop (so a Mega row never
  * outlives its base species' own legality/dedupe rules - `roster` here is
  * already regulation- and already-on-team-filtered by TeamCard.tsx). Base

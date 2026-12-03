@@ -3,6 +3,7 @@ paths:
   - "src/renderer/hooks/usePokemonFormToggle.ts"
   - "src/renderer/components/*FormToggleBadge*.tsx"
   - "src/renderer/config/megaEvolution.ts"
+  - "src/renderer/config/megaEvolutionData.ts"
   - "src/renderer/config/megaAbilities.ts"
   - "src/renderer/utils/aegislashForme.ts"
   - "src/renderer/utils/battleMegaToggle.ts"

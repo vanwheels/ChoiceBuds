@@ -95,7 +95,7 @@ const MEGA_TEXT_SUFFIX_PATTERN = /-mega(-[a-z])?$/i;
 
 // A gender token wedged between the base species and "-Mega" (e.g.
 // "Meowstic-F-Mega") - Meowstic is the only gender-divergent species with a
-// Mega Stone (config/megaEvolution.ts's 'meowsticite' entry), and its Mega
+// Mega Stone (config/megaEvolutionData.ts's 'meowsticite' entry), and its Mega
 // form has exactly one curated slug ("meowstic-mega"), not a per-gender
 // split - stripped before the curated-slug check below so both genders
 // resolve to that one slug. Written to match any of the app's 4

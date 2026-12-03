@@ -144,7 +144,7 @@ export default function EditablePokemonCore({
   const isOverSPCap = totalSP > MAX_TOTAL_SP;
 
   // Mega sprite only applies while holding this exact species' own Mega
-  // Stone - see config/megaEvolution.ts for the verified stone->species map.
+  // Stone - see config/megaEvolutionData.ts for the verified stone->species map.
   const megaApiSlug = getMegaApiSlug(showdownData.item, showdownData.species);
   const megaSprite = useMegaSprite(megaApiSlug);
 

@@ -1,5 +1,5 @@
 /**
- * Test suite for megaEvolution.ts's Mega Stone -> species mapping and the
+ * Test suite for the Mega Stone -> species mapping (megaEvolutionData.ts) and the
  * Floette exception in particular (Champions Data Leg 6): our own species
  * matching (getMegaApiSlug/getMegaFormsForSpecies) needs "floette-eternal" -
  * the real legal Floette per utils/pokemonRules.ts - but @smogon/calc's own

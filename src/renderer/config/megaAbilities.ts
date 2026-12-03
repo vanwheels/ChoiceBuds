@@ -13,7 +13,7 @@
  * for those entries). Every Champions-invented Mega form (species not part
  * of any mainline Mega Evolution line) is verified against an in-game or
  * datamine-derived source instead - see the two provenance groups below.
- * `config/megaEvolution.ts`'s MEGA_STONE_TO_SPECIES is the full roster this
+ * `config/megaEvolutionData.ts`'s MEGA_STONE_TO_SPECIES is the full roster this
  * table is checked against; for every species below with no listed entry,
  * Mega-ing still swaps the sprite (see hooks/useMegaSprite.ts) - just not
  * the ability.

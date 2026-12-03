@@ -20,7 +20,7 @@ import { IN_BATTLE_FORME_SOURCES } from '../config/inBattleFormes';
 
 /** Matches -Mega, -Mega-X/-Y (Charizard/Mewtwo/Raichu) and -Mega-Z (Reg
  * M-C's third Mega form for Absol/Garchomp/Lucario, see
- * config/megaEvolution.ts) - any single-letter suffix, so it keeps matching
+ * config/megaEvolutionData.ts) - any single-letter suffix, so it keeps matching
  * if more show up. */
 const MEGA_SUFFIX_RE = /-mega(-[a-z])?$/i;
 const GMAX_SUFFIX_RE = /-gmax$/i;

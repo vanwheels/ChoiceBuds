@@ -27,15 +27,6 @@ Done when:
   Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
-- **[Mega Evolution Table Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `config/megaEvolution.ts` is 405 lines, half static tables and half
-  lookup logic, and the Tatsugiri leg adds to it. Move the static tables
-  (`MEGA_STONE_TO_SPECIES`, `MEGA_FORMS` and their comments) into a data
-  file and keep the logic, with existing imports still resolving.
-  Done check: logic file under 300; suite, lint and type-check pass
-  unchanged. Manual verification: no · Review: yes (moves named exports)
-
 - **[Tatsugiri Mega Form Binding] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   Now that the Tatsugiri forms are separate species entries, each form

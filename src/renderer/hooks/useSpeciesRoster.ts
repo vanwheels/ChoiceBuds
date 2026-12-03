@@ -39,7 +39,7 @@ const CACHE_KEY = 'choicebuds:speciesRoster:v4';
 /**
  * Mega Evolution is item-driven (holding the right Mega Stone), not a roster
  * pick. Any single-letter suffix (not just -x/-y) so this also excludes Reg
- * M-C's "-mega-z" form (Absol/Garchomp/Lucario, see config/megaEvolution.ts)
+ * M-C's "-mega-z" form (Absol/Garchomp/Lucario, see config/megaEvolutionData.ts)
  * if PokeAPI ever adds a resource for it - same pattern as
  * utils/calcFormes.ts's MEGA_SUFFIX_RE.
  */

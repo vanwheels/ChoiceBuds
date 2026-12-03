@@ -24,7 +24,7 @@ const UNRELATED: CalcSpeciesRef[] = [
 ];
 
 // Mewtwo has no Mega Stone anywhere in Champions' real item pool (see
-// megaEvolution.ts's MEGA_STONE_TO_SPECIES) - only present here to prove a
+// megaEvolutionData.ts's MEGA_STONE_TO_SPECIES) - only present here to prove a
 // @smogon/calc-shaped Mega entry with no curated backing is filtered out
 // entirely, not misclassified into statFormes.
 const UNCURATED_MEGA_FAMILY: CalcSpeciesRef[] = [
@@ -35,7 +35,7 @@ const UNCURATED_MEGA_FAMILY: CalcSpeciesRef[] = [
 
 // Absol has two real curated Megas as of Reg M-C: its ordinary Mega
 // ("Absol-Mega", from Absolite) and its new second "Mega Z" form
-// ("Absol-Mega-Z", from Absolite Z) - see config/megaEvolution.ts. Both
+// ("Absol-Mega-Z", from Absolite Z) - see config/megaEvolutionData.ts. Both
 // should survive; this used to be the one @smogon/calc-shaped "-Mega-Z" name
 // this file treated as an uncurated duplicate to drop, before Reg M-C made
 // it real.
