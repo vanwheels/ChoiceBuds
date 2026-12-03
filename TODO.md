@@ -1,18 +1,27 @@
-﻿# ChoiceBuds TODO
+# ChoiceBuds TODO
 
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Current Milestone: Reg M-D Follow-ups
-
-Done when:
-- Validate Team flags a cross-form duplicate of the same Pokédex number, and
-  the calc's forme toggle offers only forms legal in the selected regulation.
-- `GLOBALLY_REMOVED_MOVES` matches the current Showdown `champions` mod, and
-  move tooltips show effect chances (Rock Slide shows 30% in M-C).
-- The full suite passes three consecutive runs with no timeout flake.
-
 ## Unscheduled
+
+- **[Network-Free Test Setup] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 0)*
+  The shared test setup (`src/renderer/test/setupElectronMock.ts`) leaves
+  global `fetch` live, so a new test on an uncached PokeAPI path silently
+  hits the network (the Reg M-D Follow-ups flake). Make `fetch` reject by
+  default there, letting the four service tests that stub it opt back in.
+  Done check: full suite passes with the default in place.
+  Manual verification: no · Review: no
+
+- **[Cached Move Backfill Retry Cap] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 0)*
+  `getCachedMove` in `hooks/useGameData.ts` treats an entry missing
+  `target`/`meta` as a miss, with no per-session attempted set, so offline
+  each read likely retries a failing fetch (the shape `2474873` fixed for
+  `effectChance`). Confirm, then cap it the same way.
+  Done check: a test with the fetch rejecting shows one attempt per session.
+  Manual verification: no · Review: no
 
 - **[Default Form Legality Slugs] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*

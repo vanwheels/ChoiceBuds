@@ -30,3 +30,7 @@ the Worker's required-field check for the *entire* payload, not just the
 one singleton. Any field added to an already-live nested singleton or
 object needs its own explicit backfill check on load, not just a type
 change.
+
+A lazy re-fetch of a cached entry that lacks a newly added field must cap
+its retries per session (an attempted set) and be tested with the fetch
+rejecting; otherwise every read retries a failing request while offline.

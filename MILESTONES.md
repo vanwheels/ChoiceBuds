@@ -127,3 +127,8 @@ milestone.
   movepools, regulation-dated balance patches, per-regulation item
   legality, Season M-9 —
   [post-mortem](docs/postmortems/reg-m-d-update.md)
+- **Reg M-D Follow-ups** — 2026-12-02 — Shipped — Species Clause across
+  forms, regulation-legal calc forme toggle, `GLOBALLY_REMOVED_MOVES`
+  synced to the `champions` mod, move effect chances restored, flaky
+  network-bound test fixed —
+  [post-mortem](docs/postmortems/reg-m-d-follow-ups.md)

@@ -53,7 +53,9 @@ Deep-dive split out of `ARCHITECTURE.md`; the summary there links here.
   at `useGameData`'s read boundary via `utils/gameDataReadBoundary.ts`: `championsMoveOverrides.ts`,
   `championsAbilityOverrides.ts`, `championsMovepoolChanges.ts`;
   `missingMoveDescriptions.ts` fills PokeAPI's own description gaps at the
-  same read boundary, same pattern, different reason). Those tables apply
+  same read boundary, same pattern, different reason;
+  `utils/moveEffectChance.ts` fills the stored `effectChance` back into
+  PokeAPI's bare "a chance to" text there too, before the overrides). Those tables apply
   to every regulation; `championsRegulationPatches.ts` holds the dated
   layer, whose entries apply from a tagged regulation onward (so a new
   regulation's balance patch never shows in older teams or calcs).

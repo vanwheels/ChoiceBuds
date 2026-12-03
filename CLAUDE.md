@@ -154,6 +154,8 @@ cross-device sync, web build, and gender/form handling.
 ## Active checks
 
 - Run `npm run format:check` before each leg's commit, not only at release.
+- Before committing a docs edit, check no tracked `.md` starts with a BOM
+  (`head -c3 <file> | od -An -tx1` shows `ef bb bf`).
 
 - Make the user's manual check as small as possible: build the state it
   needs yourself (test account, teams, battles, storage) before handover,

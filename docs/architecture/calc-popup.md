@@ -61,3 +61,8 @@ it (not `App.tsx`) so the engine stays behind the lazy-loaded tab boundary.
   `result.move` (calculate clones the move), so move rows tint by the type
   actually used (Weather Ball, -ate abilities); the static type is the
   fallback before a calc exists.
+- **Forme toggle legality**: `utils/calcFormes.ts`'s `getFormeFamily` takes
+  an optional legality predicate; `useCalcSideStats.ts` passes the selected
+  regulation's species legality, so the toggle offers only legal stat
+  formes. The current species is always kept, so a pick survives a
+  regulation switch.
