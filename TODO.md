@@ -3,7 +3,17 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Unscheduled
+## Current Milestone: Test Hygiene & Form Legality
+
+Done when:
+- The full suite passes with `fetch` rejecting by default, and the IDE and
+  `tsc` agree on test files.
+- An offline cached-move read with missing `target`/`meta` makes at most one
+  fetch per session.
+- Lycanroc, Gourgeist, Toxtricity and Tatsugiri are legal where their
+  regulation's roster has them, and the calc forme toggle offers only
+  in-battle state changes while team-building forms (Rotom, Tauros-Paldea,
+  Indeedee, Basculegion and those four) are separately searchable.
 
 - **[Network-Free Test Setup] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
@@ -23,12 +33,24 @@ highest-to-lowest priority within each section.
   `tsc` agree. Done check: no IDE diagnostic and type-check still passes.
   Manual verification: no · Review: no
 
+- **[useGameData Split] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 0)*
+  `hooks/useGameData.ts` is 304 lines, past the soft cap, and the Retry Cap
+  leg adds to it. Extract a cohesive piece (e.g. the move read/backfill
+  callbacks) into a sibling module, keeping the hook's public interface
+  (`useGameData.types.ts`) unchanged, and fix every comment that names the
+  moved code (`championsMoveOverrides.ts`, `missingMoveDescriptions.ts`).
+  Done check: `useGameData.ts` under ~250 lines; suite, lint and type-check
+  pass; grep shows no stale references.
+  Manual verification: no · Review: yes
+
 - **[Cached Move Backfill Retry Cap] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   `getCachedMove` in `hooks/useGameData.ts` treats an entry missing
   `target`/`meta` as a miss, with no per-session attempted set, so offline
   each read likely retries a failing fetch (the shape `2474873` fixed for
-  `effectChance`). Confirm, then cap it the same way.
+  `effectChance`). Confirm, then cap it the same way; the test goes in a new
+  sibling file, not the 603-line `useGameData.test.ts`.
   Done check: a test with the fetch rejecting shows one attempt per session.
   Manual verification: no · Review: no
 
@@ -44,12 +66,17 @@ highest-to-lowest priority within each section.
 
 - **[Calc Forme Toggle Classification] — Leg 1** *(Last touched:
   2026-12-02 · Re-checks: 0)*
-  `calcFormes.ts`'s header says separately searchable forms aren't
-  toggles, but `classify` puts Rotom's appliances and Tauros-Paldea-Aqua/
-  Blaze/Combat in `statFormes` (their suffixes aren't caught). Decide which
-  families should toggle, then fix the classifier and its tests.
-  Done check: tests pin the decided Rotom and Tauros behavior.
+  Decided 2026-12-02: the calc forme toggle offers only in-battle state
+  changes (Mega, Aegislash stance); every form picked at team building is
+  its own search. `classify` in `calcFormes.ts` currently puts Rotom's
+  appliances, Tauros-Paldea's breeds and (after the Default Form leg)
+  Lycanroc/Gourgeist/Toxtricity/Tatsugiri in `statFormes`; fix it and the
+  header, and pin Indeedee/Basculegion `-F` staying out.
+  Done check: tests pin those families as toggle-free, with Aegislash and
+  Mega toggles unchanged.
   Manual verification: yes (calc) · Review: no
+
+## Unscheduled
 
 - **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 1)*
