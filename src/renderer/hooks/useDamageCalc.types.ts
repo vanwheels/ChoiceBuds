@@ -3,7 +3,7 @@
  * from useDamageCalc.ts, which is where the calc components import it from.
  */
 
-import type { StatsTable, NatureName } from '@smogon/calc/dist/data/interface';
+import type { StatsTable, NatureName, TypeName } from '@smogon/calc/dist/data/interface';
 import type { RegulationId } from '../utils/pokemonRules';
 import type { FormeFamily } from '../utils/calcFormes';
 import type { CalcLegalOptions } from './useCalcLegalOptions';
@@ -66,6 +66,9 @@ export interface UseDamageCalcReturn {
   pokemon2NatureEffect: NatureStatEffect;
   pokemon1Speed: number | null;
   pokemon2Speed: number | null;
+  /** Each side's species typing, ignoring its type override - what the Type row shows and resets to. */
+  pokemon1SpeciesTypes: TypeName[] | null;
+  pokemon2SpeciesTypes: TypeName[] | null;
   p1Results: CalcMoveResultEntry[];
   p2Results: CalcMoveResultEntry[];
   selectedResult: SelectedResultRef | null;

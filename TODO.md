@@ -14,24 +14,12 @@ Done when:
 - A calc type override changes damage and a species change clears it (in
   the repo, checked in the app).
 
-- **[Calc Type Override] — Leg 2** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  Add `typeOverride` to `CalcPokemonState`, clear it in `useCalcState` on a
-  species change, and pass it through `buildPokemon` via a `toCalcTypes`
-  helper that pads a single type with `'???'` (the calc's deep merge
-  otherwise keeps the old second type). Expose each side's species types
-  from `useCalcSideStats`. See
-  [calc-type-override-scope.md](docs/investigations/calc-type-override-scope.md).
-  Done check: new `damageCalcEngine.typeOverride.test.ts` plus state tests
-  cover the scope doc's rules; suite passes. Manual verification: no ·
-  Review: no
-
 - **[Calc Type Override] — Leg 3** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   A Type row next to Species in the Pokémon panel (`CalcTypeOverride.tsx`):
   species typing as badges, a two-slot picker with Typeless, a reset
-  button, and an amber outline while overridden. Needs Leg 2 and
-  CalcPokemonPanel Split first. See
+  button, and an amber outline while overridden. Reads
+  `typeOverride` and `pokemon1/2SpeciesTypes` from Leg 2. See
   [calc-type-override-scope.md](docs/investigations/calc-type-override-scope.md).
   Done check: Soaking a Charizard in the calc changes Thunderbolt/Earthquake
   damage and a species change resets it. Manual verification: yes ·

@@ -1,12 +1,12 @@
 /**
  * useCalcSideStats - one calc side's derived display stats (forme family,
- * nature arrows, base/boosted stats, effective Speed). useDamageCalc calls
+ * nature arrows, base/boosted stats, effective Speed, species typing). useDamageCalc calls
  * it once per side. Internal to useDamageCalc.
  */
 
 import { useMemo } from 'react';
 import { toID } from '@smogon/calc';
-import type { Generation, StatsTable } from '@smogon/calc/dist/data/interface';
+import type { Generation, StatsTable, TypeName } from '@smogon/calc/dist/data/interface';
 import { getFormeFamily, type CalcSpeciesRef, type FormeFamily } from '../utils/calcFormes';
 import { resolveCalcSpecies } from '../utils/championsStats';
 import { validateSpeciesLegality, type RegulationId } from '../utils/pokemonRules';
@@ -26,6 +26,8 @@ export interface CalcSideStats {
   baseStats: StatsTable | null;
   boostedStats: StatsTable | null;
   speed: number | null;
+  /** The species' own typing, ignoring any type override; null with no/unknown species. */
+  speciesTypes: TypeName[] | null;
 }
 
 /** Derive `pokemon`'s display stats under the shared field and its own side's conditions. */
@@ -57,12 +59,12 @@ export function useCalcSideStats(
     () => computeBoostedStats(gen, pokemon, weather, terrain, side),
     [gen, pokemon, weather, terrain, side],
   );
-  const baseStats = useMemo(
+  const species = useMemo(
     () =>
-      pokemon.species
-        ? (gen.species.get(toID(resolveCalcSpecies(pokemon.species)))?.baseStats ?? null)
-        : null,
+      pokemon.species ? gen.species.get(toID(resolveCalcSpecies(pokemon.species))) : undefined,
     [gen, pokemon.species],
   );
-  return { formes, natureEffect, baseStats, boostedStats, speed };
+  const baseStats = species?.baseStats ?? null;
+  const speciesTypes = useMemo(() => (species ? [...species.types] : null), [species]);
+  return { formes, natureEffect, baseStats, boostedStats, speed, speciesTypes };
 }

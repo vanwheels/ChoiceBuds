@@ -40,6 +40,7 @@ describe('useDamageCalc state and setters', () => {
       sps: ZERO_STATS,
       boosts: ZERO_STATS,
       curHp: null,
+      typeOverride: null,
       moves: [
         { name: '', isCrit: false },
         { name: '', isCrit: false },
@@ -99,5 +100,33 @@ describe('useDamageCalc state and setters', () => {
     expect(result.current.field.pokemon1Side.spikes).toBe(2);
     expect(result.current.field.pokemon1Side.isReflect).toBe(true);
     expect(result.current.field.pokemon2Side.spikes).toBe(0);
+  });
+});
+
+// Rule (calc-type-override-scope.md): a species change replaces the typing,
+// like Mega Evolution or a forme change in-game, so it clears the override;
+// any other edit keeps it.
+describe('useDamageCalc type override', () => {
+  it('a species change clears the override', () => {
+    const { result } = setup();
+    act(() => result.current.setPokemon1({ species: 'Charizard', typeOverride: ['Water'] }));
+    expect(result.current.pokemon1.typeOverride).toEqual(['Water']);
+    act(() => result.current.setPokemon1({ species: 'Charizard-Mega-Y' }));
+    expect(result.current.pokemon1.typeOverride).toBe(null);
+  });
+
+  it('a non-species update keeps it, as does re-setting the same species', () => {
+    const { result } = setup();
+    act(() => result.current.setPokemon2({ species: 'Charizard', typeOverride: ['???'] }));
+    act(() => result.current.setPokemon2({ item: 'Charcoal', level: 100 }));
+    act(() => result.current.setPokemon2({ species: 'Charizard' }));
+    expect(result.current.pokemon2.typeOverride).toEqual(['???']);
+  });
+
+  it('an update that sets both species and override keeps the new override', () => {
+    const { result } = setup();
+    act(() => result.current.setPokemon1({ species: 'Charizard', typeOverride: ['Water'] }));
+    act(() => result.current.setPokemon1({ species: 'Garchomp', typeOverride: ['Fire'] }));
+    expect(result.current.pokemon1.typeOverride).toEqual(['Fire']);
   });
 });

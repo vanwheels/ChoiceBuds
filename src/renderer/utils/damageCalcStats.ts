@@ -6,7 +6,13 @@
 
 import { Pokemon, Field } from '@smogon/calc';
 import { getFinalSpeed } from '@smogon/calc/dist/mechanics/util';
-import type { StatsTable, Weather, Terrain, Generation } from '@smogon/calc/dist/data/interface';
+import type {
+  StatsTable,
+  Weather,
+  Terrain,
+  Generation,
+  TypeName,
+} from '@smogon/calc/dist/data/interface';
 import { MAX_IVS, spsToEvs, resolveCalcSpecies } from './championsStats';
 import {
   defaultSideConditions,
@@ -85,6 +91,17 @@ export function computeEffectiveSpeed(
   return computeBoostedStats(gen, state, weather, terrain, side)?.spe ?? null;
 }
 
+/**
+ * A type override as `@smogon/calc`'s `overrides.types`. The calc deep-merges
+ * overrides into the species by array index (again on every internal clone),
+ * so a lone `['Water']` over Fire/Flying would come out Water/Flying; padding
+ * the second slot with the typeless `'???'`, which is neutral to every
+ * attacking type, makes a single type stick.
+ */
+export function toCalcTypes(override: TypeName[]): [TypeName, TypeName] {
+  return [override[0], override[1] ?? '???'];
+}
+
 /** Exported for reuse by utils/speedTiers.ts, which builds the same kind
  * of fully-known Pokemon from a CalcPokemonState for its own Speed math
  * rather than duplicating this construction logic. */
@@ -105,5 +122,6 @@ export function buildPokemon(
     // Pokemon ignores a curHP above its own max, so a stale value left over
     // from a higher-HP species safely falls back to full HP.
     curHP: state.curHp ?? undefined,
+    ...(state.typeOverride && { overrides: { types: toCalcTypes(state.typeOverride) } }),
   });
 }

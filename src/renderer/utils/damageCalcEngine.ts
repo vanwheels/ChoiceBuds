@@ -62,6 +62,7 @@ export {
   computeBoostedStats,
   computeEffectiveSpeed,
   buildPokemon,
+  toCalcTypes,
 } from './damageCalcStats';
 
 /**

@@ -204,6 +204,8 @@ export function useDamageCalc(
     pokemon2NatureEffect: p2Stats.natureEffect,
     pokemon1Speed,
     pokemon2Speed,
+    pokemon1SpeciesTypes: p1Stats.speciesTypes,
+    pokemon2SpeciesTypes: p2Stats.speciesTypes,
     p1Results,
     p2Results,
     selectedResult,

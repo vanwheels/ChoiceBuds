@@ -73,13 +73,24 @@ export function useCalcState(gen: Generation): UseCalcStateReturn {
     if (Object.keys(fieldUpdates).length > 0) setFieldState((f) => ({ ...f, ...fieldUpdates }));
   };
 
+  // A species change replaces the typing (Mega Evolution, a forme change), so
+  // it drops a type override unless the same update sets one. Every load path
+  // (Team, Box, trays, real sets, drag-drop) comes through these setters.
+  const mergePokemon = (
+    prev: CalcPokemonState,
+    updates: Partial<CalcPokemonState>,
+  ): CalcPokemonState => {
+    const next = { ...prev, ...updates };
+    if (next.species !== prev.species && !('typeOverride' in updates)) next.typeOverride = null;
+    return next;
+  };
   const setPokemon1 = (updates: Partial<CalcPokemonState>) => {
     applyAutoField('p1', pokemon1, updates);
-    setPokemon1State((prev) => ({ ...prev, ...updates }));
+    setPokemon1State((prev) => mergePokemon(prev, updates));
   };
   const setPokemon2 = (updates: Partial<CalcPokemonState>) => {
     applyAutoField('p2', pokemon2, updates);
-    setPokemon2State((prev) => ({ ...prev, ...updates }));
+    setPokemon2State((prev) => mergePokemon(prev, updates));
   };
 
   const setMoveAt = (side: 'p1' | 'p2', index: number, updates: Partial<CalcMoveSlot>) => {

@@ -16,6 +16,7 @@ import type {
   StatusName,
   Generation,
   StatID,
+  TypeName,
 } from '@smogon/calc/dist/data/interface';
 import { getChampionsCalcMoveOverride } from '../config/championsMoveOverrides';
 import type { RegulationId } from './pokemonRules';
@@ -113,6 +114,12 @@ export interface CalcPokemonState {
   /** Flat current HP; null = full HP. % is derived from this (see calcCurrentHp.ts). */
   curHp: number | null;
   moves: CalcMoveSlot[];
+  /**
+   * The Pokemon's current typing when changed mid-battle (Soak, Protean,
+   * Burn Up...); null = the species' own typing. One or two types, or
+   * `['???']` for Typeless. Cleared by a species change (useCalcState).
+   */
+  typeOverride: TypeName[] | null;
 }
 
 export function defaultPokemonState(): CalcPokemonState {
@@ -128,6 +135,7 @@ export function defaultPokemonState(): CalcPokemonState {
     boosts: { ...ZERO_STATS },
     curHp: null,
     moves: defaultMoveSlots(),
+    typeOverride: null,
   };
 }
 

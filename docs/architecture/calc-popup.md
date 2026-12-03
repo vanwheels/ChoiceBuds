@@ -103,3 +103,10 @@ derivation) behind it; the engine re-exports their public API.
   the game type, a format choice like the regulation. `CalcPage`'s Clear
   All unlinks the Battle Log opponent entry before clearing, so the blanked
   Pokémon 2 isn't written back into it.
+- **Type override**: `CalcPokemonState.typeOverride` (null = species
+  typing, `['???']` = Typeless) drives STAB and effectiveness via
+  `buildPokemon`'s `overrides.types`. `toCalcTypes` pads a single type with
+  `'???'` because the calc deep-merges overrides by array index, which would
+  keep the old second type. A species change in `useCalcState` clears it
+  (Mega Evolution and forme changes replace the typing in-game);
+  `useCalcSideStats` exposes the species' own typing for the UI.

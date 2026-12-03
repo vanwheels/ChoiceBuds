@@ -2,7 +2,8 @@
  * Calc section resets. Rule under test: each reset clears only its own
  * section - Clear All both Pokemon and the field, Field reset only weather/
  * terrain/side conditions, a boost reset only that Pokemon's boosts. The game
- * type and regulation are format choices and survive every reset.
+ * type and regulation are format choices and survive every reset. A type
+ * override belongs to the Pokemon, so only Clear All drops it.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -16,7 +17,12 @@ const BOOSTS = { hp: 0, atk: 2, def: -1, spa: 0, spd: 0, spe: 1 };
 function dirty(result: ReturnType<typeof setup>['result']) {
   act(() => result.current.setRegulationId('REG-MA'));
   act(() =>
-    result.current.setPokemon1({ species: 'Houndoom-Mega', item: 'Charcoal', boosts: BOOSTS }),
+    result.current.setPokemon1({
+      species: 'Houndoom-Mega',
+      item: 'Charcoal',
+      boosts: BOOSTS,
+      typeOverride: ['Water'],
+    }),
   );
   act(() => result.current.setPokemon2({ species: 'Garchomp', boosts: { ...BOOSTS, spe: -2 } }));
   act(() => result.current.setPokemon1Move(0, { name: 'Flamethrower' }));

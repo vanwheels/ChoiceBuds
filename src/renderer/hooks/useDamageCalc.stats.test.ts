@@ -105,3 +105,16 @@ describe('useDamageCalc derived stats', () => {
     );
   });
 });
+
+describe('useDamageCalc species types', () => {
+  it("is null with no species, the species' own typing once set, and ignores the override", () => {
+    const { result } = setup();
+    expect(result.current.pokemon1SpeciesTypes).toBe(null);
+    act(() => result.current.setPokemon1({ species: 'Charizard' }));
+    expect(result.current.pokemon1SpeciesTypes).toEqual(['Fire', 'Flying']);
+    act(() => result.current.setPokemon1({ typeOverride: ['Water'] }));
+    expect(result.current.pokemon1SpeciesTypes).toEqual(['Fire', 'Flying']);
+    act(() => result.current.setPokemon2({ species: 'Charizard-Mega-X' }));
+    expect(result.current.pokemon2SpeciesTypes).toEqual(['Fire', 'Dragon']);
+  });
+});
