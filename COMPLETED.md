@@ -158,6 +158,12 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
 
+## [Mega Evolution Table Split] — Leg 1 (2026-12-03)
+
+Moved the Mega stone tables out of `config/megaEvolution.ts` (405 lines, now 254) into
+`config/megaEvolutionData.ts`, re-exported so existing imports resolve unchanged; reviewed via
+`/leg-review`. See commit cb1daa3a8e740191da16a8095b1d5ef8a77585cb.
+
 ## [Reg M-D Default Format] — Leg 1 (2026-12-03)
 
 New installs already defaulted to M-D. The leg added `defaultRegulationLatestSeen` so existing
