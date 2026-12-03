@@ -14,15 +14,6 @@ Done when:
 - A calc type override changes damage and a species change clears it (in
   the repo, checked in the app).
 
-- **[Meowstic Calc Mega Toggle] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  Found by Tatsugiri Mega Form Binding's sibling check: neither Meowstic
-  nor Meowstic-F gets a Calc Mega toggle, because @smogon/calc names the
-  Megas `Meowstic-M-Mega`/`Meowstic-F-Mega` while `getOwnCalcMegaSlugs`
-  produces `meowstic-mega`/nothing. Map both in its calc slug aliases.
-  Done check: a calcFormes test gives each gender only its own Mega.
-  Manual verification: no · Review: no
-
 - **[CalcPokemonPanel Split] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   `components/calc/CalcPokemonPanel.tsx` is 532 lines, past the hard cap,

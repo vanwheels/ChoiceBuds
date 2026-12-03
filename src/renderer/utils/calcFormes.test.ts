@@ -200,6 +200,19 @@ describe('getFormeFamily with a regulation legality filter', () => {
     }
   });
 
+  // One stone, two genders: @smogon/calc names the Megas Meowstic-M-Mega and
+  // Meowstic-F-Mega, and each gender reaches only its own.
+  it.each([
+    ['Meowstic', 'Meowstic-M-Mega'],
+    ['Meowstic-F', 'Meowstic-F-Mega'],
+  ])('binds %s to %s only, from either side of the toggle', (form, mega) => {
+    for (const name of [form, mega]) {
+      const family = getFormeFamily(realSpecies, name, legalIn('REG-MD'));
+      expect(family.megaFormes).toEqual([mega]);
+      expect(family.megaBase).toBe(form);
+    }
+  });
+
   // Sibling check: the other team-building formes that share a stone with
   // their family root keep reaching it, and revert to themselves.
   it.each([

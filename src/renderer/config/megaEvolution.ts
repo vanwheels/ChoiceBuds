@@ -84,11 +84,22 @@ const CALC_MEGA_BASE_ALIASES: Record<string, string> = {
  * Evolves into: only its own, so Droopy Tatsugiri gets `tatsugiri-droopy-mega`
  * and never Curly's or Stretchy's even though the calc dex files all three
  * under one "Tatsugiri" family. Empty for a species with no Champions stone.
+ *
+ * A gender-divergent species (FEMALE_MEGA_SPECIES) shares one stone row, but
+ * the calc names each gender's Mega apart ("Meowstic-M-Mega"/
+ * "Meowstic-F-Mega"), so the male gets an "-m-" infix and the female her own
+ * species prefix. Built here rather than in CALC_MEGA_SLUG_ALIASES because
+ * that table also rewrites CURATED_MEGA_FORM_SLUGS, whose "meowstic-mega"
+ * the sprite prefetch and VGCPastes text parsing rely on.
  */
 export function getOwnCalcMegaSlugs(species: string): string[] {
   const normalized = toMegaBaseSpecies(species);
-  const owner = CALC_MEGA_BASE_ALIASES[normalized] ?? normalized;
+  const femaleOf = FEMALE_MEGA_SPECIES[normalized];
+  const owner = femaleOf ?? CALC_MEGA_BASE_ALIASES[normalized] ?? normalized;
+  const hasFemaleForm = Object.values(FEMALE_MEGA_SPECIES).includes(owner);
   return MEGA_FORMS.filter((entry) => entry.species === owner).map((entry) => {
+    if (femaleOf) return `${normalized}-${entry.suffix}`;
+    if (hasFemaleForm) return `${entry.species}-m-${entry.suffix}`;
     const slug = `${entry.species}-${entry.suffix}`;
     return CALC_MEGA_SLUG_ALIASES[slug] ?? slug;
   });
