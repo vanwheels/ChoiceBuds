@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## [0.19.2] - 2026-12-03
+
+Fixes for Pokémon whose default form goes by its plain name, plus a tidier calc forme toggle.
+
 ### Fixed
 - **Calc:** Lycanroc, Gourgeist, Toxtricity, Tatsugiri, Mimikyu, Morpeko, Maushold and Palafin now appear in the species picker in regulations that allow them.
 - **Teams:** Validate Team no longer flags those Pokémon as illegal when imported under their plain names.
