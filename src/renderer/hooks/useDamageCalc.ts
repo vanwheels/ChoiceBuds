@@ -22,31 +22,23 @@
  * The actual calc engine (state factories, boost/stat-multiplier math,
  * buildPokemon/computeSideResults) lives in utils/damageCalcEngine.ts, kept
  * pure and React-free so it's independently unit-testable; the option lists
- * live in useCalcOptions.ts and each side's derived stats in
- * useCalcSideStats.ts - this file only owns the state and re-exports the engine's types/constants so existing
+ * live in useCalcOptions.ts, the editable Pokemon/field state and its setters
+ * in useCalcState.ts, and each side's derived stats in useCalcSideStats.ts -
+ * this file owns the regulation and result selection, derives results, and
+ * re-exports the engine's types/constants so existing
  * `from '../../hooks/useDamageCalc'` imports across the calc components
  * keep working unchanged.
  */
 
 import { useMemo, useState } from 'react';
 import { ALL_REGULATION_IDS, type RegulationId } from '../utils/pokemonRules';
-import { resolveAutoField } from '../utils/calcAutoField';
 import { useCalcLegalOptions } from './useCalcLegalOptions';
 import { useCalcOptions } from './useCalcOptions';
 import { useCalcSideStats } from './useCalcSideStats';
-import { getMegaAbility } from '../config/megaAbilities';
+import { useCalcState } from './useCalcState';
 import type { UseGameDataReturn } from './useGameData';
 import type { SelectedResultRef, UseDamageCalcReturn } from './useDamageCalc.types';
-import {
-  defaultPokemonState,
-  defaultFieldState,
-  computeEffectiveSpeed,
-  computeSideResults,
-  type CalcMoveSlot,
-  type CalcPokemonState,
-  type CalcSideConditions,
-  type CalcFieldState,
-} from '../utils/damageCalcEngine';
+import { computeSideResults } from '../utils/damageCalcEngine';
 
 export {
   WEATHER_OPTIONS,
@@ -71,13 +63,12 @@ export function useDamageCalc(
   defaultRegulation: RegulationId,
 ): UseDamageCalcReturn {
   const [regulationId, setRegulationId] = useState<RegulationId>(defaultRegulation);
-  const [pokemon1, setPokemon1State] = useState<CalcPokemonState>(defaultPokemonState);
-  const [pokemon2, setPokemon2State] = useState<CalcPokemonState>(defaultPokemonState);
-  const [field, setFieldState] = useState<CalcFieldState>(defaultFieldState);
   const [selectedResult, setSelectedResult] = useState<SelectedResultRef | null>(null);
 
   const options = useCalcOptions(regulationId);
   const { gen, allSpecies, moveOptions, abilityOptions } = options;
+  const state = useCalcState(gen);
+  const { pokemon1, pokemon2, field } = state;
 
   const p1Stats = useCalcSideStats(
     gen,
@@ -120,58 +111,6 @@ export function useDamageCalc(
 
   const pokemon1MoveOptions = pokemon1Legal.moves.length > 0 ? pokemon1Legal.moves : moveOptions;
   const pokemon2MoveOptions = pokemon2Legal.moves.length > 0 ? pokemon2Legal.moves : moveOptions;
-
-  // A species/ability change re-applies the entering Pokemon's weather/terrain
-  // (Calc Page Rework: Auto Weather & Terrain) as a one-shot write, so a later
-  // manual chip click simply overrides it. Other edits never touch the field.
-  const applyAutoField = (
-    side: 'p1' | 'p2',
-    prev: CalcPokemonState,
-    updates: Partial<CalcPokemonState>,
-  ) => {
-    const next = { ...prev, ...updates };
-    if (next.species === prev.species && next.ability === prev.ability) return;
-    const [p1, p2] = side === 'p1' ? [next, pokemon2] : [pokemon1, next];
-    const abilityOf = (p: CalcPokemonState) =>
-      p.ability || getMegaAbility(p.species.toLowerCase()) || '';
-    const fieldUpdates = resolveAutoField({
-      changedSide: side,
-      p1Ability: abilityOf(p1),
-      p2Ability: abilityOf(p2),
-      p1Speed: computeEffectiveSpeed(gen, p1, '', '', field.pokemon1Side),
-      p2Speed: computeEffectiveSpeed(gen, p2, '', '', field.pokemon2Side),
-      gameType: field.gameType,
-    });
-    if (Object.keys(fieldUpdates).length > 0) setFieldState((f) => ({ ...f, ...fieldUpdates }));
-  };
-
-  const setPokemon1 = (updates: Partial<CalcPokemonState>) => {
-    applyAutoField('p1', pokemon1, updates);
-    setPokemon1State((prev) => ({ ...prev, ...updates }));
-  };
-  const setPokemon2 = (updates: Partial<CalcPokemonState>) => {
-    applyAutoField('p2', pokemon2, updates);
-    setPokemon2State((prev) => ({ ...prev, ...updates }));
-  };
-
-  const setMoveAt = (side: 'p1' | 'p2', index: number, updates: Partial<CalcMoveSlot>) => {
-    const setter = side === 'p1' ? setPokemon1State : setPokemon2State;
-    setter((prev) => ({
-      ...prev,
-      moves: prev.moves.map((slot, i) => (i === index ? { ...slot, ...updates } : slot)),
-    }));
-  };
-  const setPokemon1Move = (index: number, updates: Partial<CalcMoveSlot>) =>
-    setMoveAt('p1', index, updates);
-  const setPokemon2Move = (index: number, updates: Partial<CalcMoveSlot>) =>
-    setMoveAt('p2', index, updates);
-
-  const setField = (updates: Partial<Pick<CalcFieldState, 'gameType' | 'weather' | 'terrain'>>) =>
-    setFieldState((prev) => ({ ...prev, ...updates }));
-  const setPokemon1Side = (updates: Partial<CalcSideConditions>) =>
-    setFieldState((prev) => ({ ...prev, pokemon1Side: { ...prev.pokemon1Side, ...updates } }));
-  const setPokemon2Side = (updates: Partial<CalcSideConditions>) =>
-    setFieldState((prev) => ({ ...prev, pokemon2Side: { ...prev.pokemon2Side, ...updates } }));
 
   const p1Results = useMemo(
     () =>
@@ -238,16 +177,7 @@ export function useDamageCalc(
   return {
     regulationId,
     setRegulationId,
-    pokemon1,
-    pokemon2,
-    setPokemon1,
-    setPokemon2,
-    setPokemon1Move,
-    setPokemon2Move,
-    field,
-    setField,
-    setPokemon1Side,
-    setPokemon2Side,
+    ...state,
     speciesOptions: options.speciesOptions,
     itemOptions: options.itemOptions,
     allItemOptions: options.allItemOptions,
