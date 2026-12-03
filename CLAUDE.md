@@ -96,6 +96,8 @@ cross-device sync, web build, and gender/form handling.
   branch, no PR gate).
 - **GitHub Releases:** the tag is `package.json`'s `version` with a leading
   `v` (`services/github.ts` strips the `v` before comparing). Sequence:
+  0. If the release changed a screen pictured in `docs/media/`, run
+     `npm run media` and commit the regenerated files before tagging.
   1. Push the tag first (`git tag vX.Y.Z && git push origin vX.Y.Z`).
      `.github/workflows/release.yml` builds Windows/macOS installers and
      attaches them via `electron-builder --publish always`, which resolves
