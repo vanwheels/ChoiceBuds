@@ -150,6 +150,13 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D Update archive above)
 
+## [Default Form Legality Slugs] — Leg 1 (2026-12-02)
+
+Bare default-form names (Lycanroc, Gourgeist, Toxtricity, Tatsugiri, plus
+sibling-check finds Mimikyu, Morpeko, Maushold, Palafin) now resolve through
+`SHOWDOWN_FORM_TO_POKEAPI_SLUG` for legality as well as fetching; pinned in
+`defaultFormSlugs.test.ts`. See commit f5f44b9.
+
 ## [Cached Move Backfill Retry Cap] — Leg 1 (2026-12-02)
 
 `getMoveData` now backfills a cached move missing `target`/`meta` at most
