@@ -12,20 +12,6 @@ Done when:
   move tooltips show effect chances (Rock Slide shows 30% in M-C).
 - The full suite passes three consecutive runs with no timeout flake.
 
-- **[Move Effect Chance Text] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 0)*
-  PokeAPI's `short_effect` for some moves omits the percentage (Rock
-  Slide: "Has a chance to make the target flinch."), carrying it in a
-  separate `effect_chance` field that `pokeapiService.ts` never stores, so
-  move tooltips show no number. Found during Reg M-D Move Overrides Leg 6.
-  Store `effect_chance` and fill it into texts that lack it, or audit which
-  moves are affected first.
-  Done check: Rock Slide's M-C tooltip shows 30%, with a test over a saved
-  PokeAPI fixture.
-  Storing it changes the persisted PokeAPI cache shape, so older cache
-  entries without the field must still render.
-  Manual verification: yes (Rock Slide tooltip) · Review: yes
-
 ## Unscheduled
 
 - **[Default Form Legality Slugs] — Leg 1** *(Last touched: 2026-12-02 ·

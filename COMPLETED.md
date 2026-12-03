@@ -146,6 +146,13 @@ Entries prior to this file's oldest are in:
   boundary - named with the milestone slug since it overlaps the
   2026-11-24 archive above)
 
+## [Move Effect Chance Text] — Leg 1 (2026-12-02)
+
+Move descriptions fill PokeAPI's `effect_chance` back into its now-bare
+"a chance to" text, with older cache entries re-fetched at most once per
+session; manually checked Rock Slide's team-editor tooltip at 30% in M-C and
+20% in M-D, plus a 10% chance move. See commits f71b660 and 2474873.
+
 ## [Stale Globally Removed Moves] — Leg 1 (2026-12-02)
 
 Removed 20 moves from `GLOBALLY_REMOVED_MOVES` that species in Showdown's
