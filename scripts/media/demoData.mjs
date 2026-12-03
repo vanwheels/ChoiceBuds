@@ -136,3 +136,37 @@ export const DEMO_TEAMS_DATABASE = {
   tombstones: [],
   lastModified: FIXED_TIME,
 };
+
+const SP_LABELS = {
+  hp: 'HP',
+  attack: 'Atk',
+  defense: 'Def',
+  specialAttack: 'SpA',
+  specialDefense: 'SpD',
+  speed: 'Spe',
+};
+
+function toShowdownBlock(p) {
+  const evs = Object.entries(p.sp)
+    .filter(([, v]) => v > 0)
+    .map(([stat, v]) => `${v} ${SP_LABELS[stat]}`)
+    .join(' / ');
+  return [
+    `${p.species}${p.gender ? ` (${p.gender})` : ''} @ ${p.item}`,
+    `Ability: ${p.ability}`,
+    'Level: 50',
+    `EVs: ${evs}`,
+    `${p.nature} Nature`,
+    ...p.moves.map((m) => `- ${m}`),
+  ].join('\n');
+}
+
+/**
+ * The same roster as Showdown export text, for the team-import GIF. Derived
+ * from ROSTER so the imported team can't drift from the seeded one. `EVs:`
+ * carries Champions SP values, which is how this app's parser reads it.
+ */
+export const DEMO_IMPORT_TEXT = ROSTER.map(toShowdownBlock).join('\n\n');
+
+/** A database with no teams, so the import GIF starts from an empty Teams page. */
+export const EMPTY_TEAMS_DATABASE = { ...DEMO_TEAMS_DATABASE, teams: [] };

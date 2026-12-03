@@ -15,8 +15,10 @@ Done when:
 `[Screenshot & GIF Script] — Leg 1` shipped before the 2026-11-24 deferral;
 `[README Refresh] — Leg 1` shipped 2026-12-02.
 
-- **[Screenshot & GIF Script] — Leg 2** *(Last touched: 2026-12-02 ·
+- **[Screenshot & GIF Script] — Leg 2** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
+  Built and committed; awaiting Vanny's manual check of `docs/media/` before
+  the COMPLETED.md entry.
   Extend `npm run media` with scripted Playwright interactions recorded to
   video and converted to GIF with `ffmpeg` (installed on Windows; the Mac is
   unchecked): `team-import.gif` plus one more, each one interaction, 3-8s,
