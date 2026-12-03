@@ -150,6 +150,15 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D Update archive above)
 
+## [Test Array.at Lib Mismatch] — Leg 1 (2026-12-02)
+
+Closed with no code change: the item's premises didn't hold.
+`championsRegMdMovepools.test.ts` has no `.at()` call, and git history
+shows it never had one (line 44 uses `entries[entries.length - 1]`).
+`tsc --listFiles` shows all 114 test files are in the type-checked set, and
+VS Code reports no warnings or errors anywhere, so the IDE and `tsc`
+already agree. The diagnostic most likely came from an unsaved buffer.
+
 ## [Network-Free Test Setup] — Leg 1 (2026-12-02)
 
 The shared Vitest setup now makes global `fetch` reject by default, with

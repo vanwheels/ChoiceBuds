@@ -15,15 +15,6 @@ Done when:
   in-battle state changes while team-building forms (Rotom, Tauros-Paldea,
   Indeedee, Basculegion and those four) are separately searchable.
 
-- **[Test Array.at Lib Mismatch] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 0)*
-  The IDE flags `.at()` in `championsRegMdMovepools.test.ts:44` because
-  `tsconfig.json`'s `lib` stops at ES2020, yet `npm run type-check` passes,
-  which suggests test files sit outside the type-checked set. Confirm why,
-  then either add `ES2022.Array` to `lib` or swap the call, so the IDE and
-  `tsc` agree. Done check: no IDE diagnostic and type-check still passes.
-  Manual verification: no · Review: no
-
 - **[useGameData Split] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   `hooks/useGameData.ts` is 304 lines, past the soft cap, and the Retry Cap
