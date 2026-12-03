@@ -15,15 +15,6 @@ Done when:
   pick, and a Load From Team list grouped by regulation.
 - Calc Type Override has a scope doc with its build legs filed.
 
-- **[Reg M-D Default Format] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  Reg M-D is now the live regulation, so it should be the default format
-  wherever the app picks one (new teams, the calc, format filters). Grep
-  every place that defaults to M-C and switch them together.
-  Done check: a test pins the default to M-D; suite, lint and type-check
-  pass. Manual verification: yes (a new team and a fresh calc open on M-D) ·
-  Review: no
-
 - **[Reg M-D Sample Teams] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   Confirm the VGCPastes sheet has a "Champions M-D" tab, then add

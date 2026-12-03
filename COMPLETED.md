@@ -157,3 +157,10 @@ Entries prior to this file's oldest are in:
   (the README Media & Refresh milestone's six legs, split out at its
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
+
+## [Reg M-D Default Format] — Leg 1 (2026-12-03)
+
+New installs already defaulted to M-D. The leg added `defaultRegulationLatestSeen` so existing
+installs still saved on the old default move to M-D, while a deliberately chosen older
+regulation (now including M-A) is kept. Vanny checked that Settings, the Import Team modal and
+the calc open on M-D, and that an M-A pick survives a restart. See commit 3d2fab7d8d438fc6896cc4a640097e1299148de1.
