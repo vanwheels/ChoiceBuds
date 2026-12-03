@@ -162,6 +162,13 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since it shares a
   date with the README Media & Refresh archive above)
 
+## [Calc Type Override] — Leg 2 (2026-12-03)
+
+Added `CalcPokemonState.typeOverride`, passed to @smogon/calc through `toCalcTypes` (which pads a
+single type with `'???'`), cleared by a species change, plus each side's species typing from
+`useCalcSideStats`. New engine and state tests cover the scope doc's rules. See commit
+b4237671427d7d200ef16002c3e395d49a7a2410.
+
 ## [CalcPokemonPanel Split] — Leg 1 (2026-12-03)
 
 Split `CalcPokemonPanel.tsx` (532 → 299) and `CalcPokemonPanelFields.tsx` (355 → 209): usage,
