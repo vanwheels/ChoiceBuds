@@ -46,10 +46,9 @@
  * fix despite being purely cosmetic per the REG_MC_ADDED_SPECIES doc comment
  * below - PokeAPI still splits its 4 plumage colors into separate resources,
  * so utils/pokemonRules.ts's canonicalizeCosmeticVariantSlug collapses them back to
- * one slug instead of listing all 4. Ruled out as false positives: the
- * intentionally-duplicated bare "aegislash"/"tauros-paldea-{combat,blaze,
- * aqua}" entries (already covered under their correctly-spelled slugs
- * elsewhere in the same table).
+ * one slug instead of listing all 4. Showdown/calc spellings that differ
+ * from PokeAPI's (e.g. the "-breed"-less Paldean Tauros) resolve through
+ * SHOWDOWN_FORM_TO_POKEAPI_SLUG below rather than a second roster row.
  */
 
 /**
@@ -84,11 +83,6 @@ export const REG_MA_SPECIES: string[] = [
   'tauros-paldea-combat-breed',
   'tauros-paldea-blaze-breed',
   'tauros-paldea-aqua-breed',
-  // @smogon/calc's own species data spells these without "-breed" - both spellings kept
-  // since Showdown-text parsing (Teams tab) may still produce the "-breed" form.
-  'tauros-paldea-combat',
-  'tauros-paldea-blaze',
-  'tauros-paldea-aqua',
   'gyarados',
   'ditto',
   'vaporeon',
@@ -465,4 +459,9 @@ export const SHOWDOWN_FORM_TO_POKEAPI_SLUG: Readonly<Record<string, string>> = {
   pyroar: 'pyroar-male',
   toxtricity: 'toxtricity-amped',
   tatsugiri: 'tatsugiri-curly',
+  // Showdown and @smogon/calc drop "-breed" from the Paldean Tauros breeds;
+  // PokeAPI keeps it (bare `/pokemon/tauros-paldea-combat` 404s).
+  'tauros-paldea-combat': 'tauros-paldea-combat-breed',
+  'tauros-paldea-blaze': 'tauros-paldea-blaze-breed',
+  'tauros-paldea-aqua': 'tauros-paldea-aqua-breed',
 };

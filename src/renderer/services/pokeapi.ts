@@ -157,26 +157,7 @@ export function normalizeSpeciesForAPI(name: string, gender?: 'M' | 'F' | 'N' | 
   normalized = normalized.replace(/\s+/g, '-'); // Spaces to hyphens
   normalized = normalized.replace(/[.]/g, ''); // Remove periods
 
-  // Handle specific form names that PokeAPI expects
-  const formMappings: Record<string, string> = {
-    'nidoran-f': 'nidoran-f',
-    'nidoran-m': 'nidoran-m',
-    'mr-mime': 'mr-mime',
-    'mime-jr': 'mime-jr',
-    'type-null': 'type-null',
-    'tapu-koko': 'tapu-koko',
-    'tapu-lele': 'tapu-lele',
-    'tapu-bulu': 'tapu-bulu',
-    'tapu-fini': 'tapu-fini',
-    // @smogon/calc spells the Paldean Tauros breeds without "-breed" (see
-    // utils/pokemonRules.ts) but PokeAPI's actual slugs all keep it - confirmed
-    // live 404 on `/pokemon/tauros-paldea-combat` before this fix.
-    'tauros-paldea-combat': 'tauros-paldea-combat-breed',
-    'tauros-paldea-blaze': 'tauros-paldea-blaze-breed',
-    'tauros-paldea-aqua': 'tauros-paldea-aqua-breed',
-  };
-
-  return SHOWDOWN_FORM_TO_POKEAPI_SLUG[normalized] ?? (formMappings[normalized] || normalized);
+  return SHOWDOWN_FORM_TO_POKEAPI_SLUG[normalized] ?? normalized;
 }
 
 /**

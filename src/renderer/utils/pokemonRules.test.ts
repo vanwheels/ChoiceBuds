@@ -74,13 +74,13 @@ describe('validateSpeciesLegality', () => {
     expect(validateSpeciesLegality('basculegion-f', 'REG-MA')).toBe(true);
   });
 
-  it('accepts the "-breed" spelling of the Paldean Tauros forms', () => {
-    expect(validateSpeciesLegality('tauros-paldea-combat-breed', 'REG-MA')).toBe(true);
-  });
-
-  it('accepts the non-"-breed" @smogon/calc spelling of the Paldean Tauros forms too', () => {
-    expect(validateSpeciesLegality('tauros-paldea-combat', 'REG-MA')).toBe(true);
-  });
+  it.each(['combat', 'blaze', 'aqua'])(
+    'accepts both spellings of the Paldean Tauros %s breed',
+    (breed) => {
+      expect(validateSpeciesLegality(`tauros-paldea-${breed}-breed`, 'REG-MA')).toBe(true);
+      expect(validateSpeciesLegality(`tauros-paldea-${breed}`, 'REG-MA')).toBe(true);
+    },
+  );
 
   it('accepts both Maushold varieties (PokeAPI has no bare "maushold" resource)', () => {
     expect(validateSpeciesLegality('maushold-family-of-four', 'REG-MA')).toBe(true);

@@ -27,19 +27,6 @@ Done when:
   Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
-- **[Tauros-Paldea Slug Table] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `normalizeSpeciesForAPI` in `services/pokeapi.ts` still keeps a private
-  `formMappings` for the Tauros-Paldea breeds (`-combat` to
-  `-combat-breed`), and `REG_MA_SPECIES` lists both spellings to keep
-  legality passing. That breaks the one-table rule
-  (`.claude/rules/name-translation-tables.md`). Move the breeds into
-  `SHOWDOWN_FORM_TO_POKEAPI_SLUG`, drop the identity entries and the
-  duplicate roster rows, and update the roster header comment.
-  Done check: a test pins both spellings legal and fetching the `-breed`
-  slug; suite, lint and type-check pass.
-  Manual verification: no · Review: no
-
 - **[useDamageCalc Split] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   `hooks/useDamageCalc.ts` (282 lines) would pass 300 with the reset and
@@ -103,6 +90,15 @@ Done when:
   filed. Manual verification: no · Review: no
 
 ## Unscheduled
+
+- **[Aegislash Roster Duplicate] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  Found by Tauros-Paldea Slug Table: `REG_MA_SPECIES` still lists bare
+  `'aegislash'` beside `-blade`/`-shield`, though
+  `SHOWDOWN_FORM_TO_POKEAPI_SLUG` already maps the bare name to
+  `aegislash-shield` before the legality check. Drop the bare row.
+  Done check: a pokemonRules test keeps "aegislash" and both formes legal.
+  Manual verification: no · Review: no
 
 - **[Meowstic Calc Mega Toggle] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*

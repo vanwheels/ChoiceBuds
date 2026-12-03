@@ -118,4 +118,10 @@ describe('normalizeSpeciesForAPI', () => {
     expect(normalizeSpeciesForAPI('Sirfetch’d')).toBe('sirfetchd');
     expect(normalizeSpeciesForAPI('Mr. Mime')).toBe('mr-mime');
   });
+
+  it('keeps hyphenated names whose PokeAPI slug matches the normalized name', () => {
+    expect(normalizeSpeciesForAPI('Tapu Koko')).toBe('tapu-koko');
+    expect(normalizeSpeciesForAPI('Mime Jr.')).toBe('mime-jr');
+    expect(normalizeSpeciesForAPI('Nidoran-F')).toBe('nidoran-f');
+  });
 });
