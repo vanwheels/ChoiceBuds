@@ -16,7 +16,9 @@ Done when:
 - Calc Type Override has a scope doc with its build legs filed.
 
 - **[Reg M-D Sample Teams] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
+  Re-checks: 1)*
+  Blocked: the VGCPastes sheet had no M-D tab on 2026-12-03 (its tabs stop
+  at Champions M-C).
   Confirm the VGCPastes sheet has a "Champions M-D" tab, then add
   `'Reg M-D': 'Champions M-D'` to `services/vgcPastes.ts`'s tab map and drop
   its "no M-D tab yet" comment. If the tab still doesn't exist, mark this
@@ -153,10 +155,10 @@ Done when:
   content is removed. Manual verification: yes (Vanny views the six files) ·
   Review: no
 
-- **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 1)*
-  Blocked: Mega Stone spellings, Bulbapedia pages and the VGCPastes M-D
-  tab weren't published on 2026-12-02.
+- **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 2)*
+  Blocked: on 2026-12-03 Serebii's items page still didn't list the four
+  stones, and Bulbapedia's stone pages returned 403 to scripted fetches.
   Close the remaining "Gaps to close after launch" in
   `docs/investigations/reg-m-d.md`: the Heatranite/Tatsugirinite/
   Latiasite/Latiosite spellings on Serebii's items page and a Bulbapedia
