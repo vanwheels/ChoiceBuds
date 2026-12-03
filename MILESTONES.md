@@ -141,3 +141,9 @@ milestone.
   team, README restructured to the public shape with hero GIF and captioned
   screenshots, MIT `LICENSE`, media step in the release sequence —
   [post-mortem](docs/postmortems/readme-media-and-refresh.md)
+- **Reg M-D Live & Calc QoL** — 2026-12-03 — Shipped — M-D as the default
+  regulation for existing installs, Tatsugiri Mega binding, Tauros-Paldea
+  slug table, calc Clear All/Field/boost resets, a Flash Fire toggle via a
+  patched `@smogon/calc`, Load from Team grouped by regulation, four split
+  legs, Calc Type Override scoped —
+  [post-mortem](docs/postmortems/reg-m-d-live-and-calc-qol.md)

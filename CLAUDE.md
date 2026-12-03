@@ -170,9 +170,14 @@ cross-device sync, web build, and gender/form handling.
   result if the change did nothing? If the fixture or seeded state already
   holds the value the code writes (or lacks what it acts on), pick another.
 - When planning a leg, run `wc -l` on each file it adds to, tests included;
-  if one would pass ~300 lines, file and run its split as an earlier leg.
-  A leg adding to CLAUDE.md (~200 cap) or ARCHITECTURE.md (~one page) runs
+  if one would pass ~300 lines, file and run its split as an earlier leg;
+  re-run it when a leg's approach reaches a file its plan didn't list,
+  before the first edit. A leg adding to CLAUDE.md (~200 cap) or ARCHITECTURE.md (~one page) runs
   `wc -l` on it too and adds only a rule or linked summary, never history.
+- When planning a milestone, list `src` files over 500 lines (skipping data
+  files and `_archived/`) and file a split leg for each one not yet filed.
+- After a split or move, grep `src` for each moved symbol's name in comments
+  and repoint stale ones before committing.
 - A `Manual verification: yes` leg gets its COMPLETED.md entry only after
   the user reports the check, and the entry states what was checked.
 - When planning a leg, give each "deployed" done clause a live check step,

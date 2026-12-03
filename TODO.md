@@ -3,18 +3,6 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Current Milestone: Reg M-D Live & Calc QoL
-
-Done when:
-- M-D is the default format everywhere the app picks one, and M-D sample
-  teams load in the app (or that item is Blocked on the sheet).
-- Each Tatsugiri form Mega Evolves only into its own Mega, and the
-  Tauros-Paldea breeds resolve through the single slug table.
-- The calc has Clear All plus Field and boost resets, a Flash Fire toggle
-  that still boosts after Mega Evolution, an item tooltip that closes on
-  pick, and a Load From Team list grouped by regulation.
-- Calc Type Override has a scope doc with its build legs filed.
-
 ## Unscheduled
 
 - **[Aegislash Roster Duplicate] — Leg 1** *(Last touched: 2026-12-03 ·
@@ -37,10 +25,45 @@ Done when:
 
 - **[CalcPokemonPanel Split] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
-  `components/calc/CalcPokemonPanel.tsx` is 527 lines, past the hard cap,
+  `components/calc/CalcPokemonPanel.tsx` is 532 lines, past the hard cap,
   and `CalcPokemonPanelFields.tsx` is 352. Split both by concern before the
   next leg that adds to either.
   Done check: both under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[RecordMatchForm Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `components/battlelog/RecordMatchForm.tsx` is 696 lines, past the 500-line hard cap. Split it by concern
+  (module-level helpers and sub-components out of the page body).
+  Done check: under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[BoxPage Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `components/BoxPage.tsx` is 540 lines, past the 500-line hard cap. Split it by concern
+  (module-level helpers and sub-components out of the page body).
+  Done check: under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[AddPokemonStatTable Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `components/AddPokemonStatTable.tsx` is 527 lines, past the 500-line hard cap. Split it by concern
+  (module-level helpers and sub-components out of the page body).
+  Done check: under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[EditOverlays Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `components/EditOverlays.tsx` is 515 lines, past the 500-line hard cap. Split it by concern
+  (module-level helpers and sub-components out of the page body).
+  Done check: under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[SpeedTiersPage Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `components/speedtiers/SpeedTiersPage.tsx` is 513 lines, past the 500-line hard cap. Split it by concern
+  (module-level helpers and sub-components out of the page body).
+  Done check: under 300 with no visible change; suite passes.
   Manual verification: yes · Review: yes (refactor)
 
 - **[Calc Type Override] — Leg 2** *(Last touched: 2026-12-03 ·
