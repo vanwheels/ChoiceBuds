@@ -90,4 +90,6 @@ it (not `App.tsx`) so the engine stays behind the lazy-loaded tab boundary.
   Power. Bumping the package means regenerating the patch.
 - **Resets**: `useCalcState.ts` owns `clearAll`, `resetField` and the
   per-Pokémon boost resets, each touching only its own section; all keep
-  the game type, a format choice like the regulation.
+  the game type, a format choice like the regulation. `CalcPage`'s Clear
+  All unlinks the Battle Log opponent entry before clearing, so the blanked
+  Pokémon 2 isn't written back into it.

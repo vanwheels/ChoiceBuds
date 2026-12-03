@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+- **Calc:** A Clear All button, a Field panel Reset and a Reset boosts button under each Pokémon's stats.
+- **Calc:** A Flash Fire toggle on each side of the Field panel. The boost carries over after Mega Evolving, so Mega Houndoom and Mega Heatran keep it, and it stacks with Mega Houndoom's Solar Power.
+
 ### Changed
 - **Settings:** The default regulation now moves to Reg M-D if it was set to the previous latest regulation. A deliberately chosen older regulation is kept.
 

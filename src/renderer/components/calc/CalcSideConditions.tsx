@@ -40,6 +40,10 @@ const ALWAYS_TOGGLES: Array<[keyof CalcSideConditionsState, string]> = [
   ['isProtected', 'Protect'],
   ['isSeeded', 'Leech Seed'],
   ['isSaltCured', 'Salt Cure'],
+  // Not gated on ownAbility like the auras below: the boost outlives Mega
+  // Evolution, so the Pokémon that needs it (Mega Houndoom, Mega Heatran)
+  // no longer has Flash Fire as its ability.
+  ['isFlashFire', 'Flash Fire'],
 ];
 
 /**

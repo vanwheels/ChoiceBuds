@@ -51,6 +51,7 @@ interface CalcPokemonPanelFieldsProps {
   vgcPastesState: UseVgcPastesCacheReturn;
   realSets: UseCalcRealSetsLookupReturn;
   onChange: (updates: Partial<CalcPokemonState>) => void;
+  onResetBoosts: () => void;
   onSpeciesSelect: (species: string) => void;
   onPickSavedSet: (entry: SavedPokemonEntry) => void;
   onCloseSavedSetPicker: () => void;
@@ -87,6 +88,7 @@ export default function CalcPokemonPanelFields({
   vgcPastesState,
   realSets,
   onChange,
+  onResetBoosts,
   onSpeciesSelect,
   onPickSavedSet,
   onCloseSavedSetPicker,
@@ -317,6 +319,7 @@ export default function CalcPokemonPanelFields({
         natureEffect={natureEffect}
         onChangeSp={(key, value) => onChange({ sps: { ...state.sps, [key]: value } })}
         onChangeBoost={(key, value) => onChange({ boosts: { ...state.boosts, [key]: value } })}
+        onResetBoosts={onResetBoosts}
       />
 
       <CalcCurrentHp

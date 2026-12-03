@@ -26,6 +26,8 @@ interface CalcFieldPanelProps {
   pokemon2Ability: string;
   pokemon1Speed: number | null;
   pokemon2Speed: number | null;
+  /** Weather, terrain and both sides' conditions back to defaults; game type kept. */
+  onReset: () => void;
 }
 
 /** "who moves first" at a glance - null when either side's species/stats aren't set up yet. */
@@ -104,10 +106,21 @@ export default function CalcFieldPanel({
   pokemon2Ability,
   pokemon1Speed,
   pokemon2Speed,
+  onReset,
 }: CalcFieldPanelProps) {
   return (
     <div className="flex-1 min-w-[280px] bg-zinc-900/40 border border-zinc-800/80 rounded-xl p-3 flex flex-col gap-2">
-      <h3 className="text-sm font-bold text-zinc-100 uppercase tracking-wide">Field</h3>
+      <div className="flex items-center justify-between">
+        <h3 className="text-sm font-bold text-zinc-100 uppercase tracking-wide">Field</h3>
+        <button
+          type="button"
+          onClick={onReset}
+          title="Clear weather, terrain and both sides' conditions"
+          className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide rounded bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-100 transition-colors cursor-pointer"
+        >
+          Reset
+        </button>
+      </div>
 
       <SpeedTierBanner pokemon1Speed={pokemon1Speed} pokemon2Speed={pokemon2Speed} />
 

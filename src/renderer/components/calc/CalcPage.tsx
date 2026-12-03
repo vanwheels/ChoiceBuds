@@ -105,6 +105,10 @@ export default function CalcPage({
     setField,
     setPokemon1Side,
     setPokemon2Side,
+    clearAll,
+    resetField,
+    resetPokemon1Boosts,
+    resetPokemon2Boosts,
     speciesOptions,
     pokemon1MoveOptions,
     pokemon2MoveOptions,
@@ -140,6 +144,22 @@ export default function CalcPage({
         regulationId={regulationId}
         onSelect={setRegulationId}
       />
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => {
+            // Unlink first: a blanked Pokemon 2 would otherwise be written back
+            // into the linked Battle Log opponent entry as cleared fields.
+            setLinkedEntryId(null);
+            clearAll();
+          }}
+          title="Reset both Pokémon and the field (regulation and game type kept)"
+          className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide rounded bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-100 transition-colors cursor-pointer"
+        >
+          Clear All
+        </button>
+      </div>
 
       <CalcMovesRow
         calcState={calcState}
@@ -178,6 +198,7 @@ export default function CalcPage({
             vgcRealSetsState={vgcRealSetsState}
             resolveSprite={spriteCacheState.resolveSprite}
             onChange={setPokemon1}
+            onResetBoosts={resetPokemon1Boosts}
             onMoveUsageChange={setPokemon1MovePercentByName}
           />
           <CalcBoxPanel
@@ -197,6 +218,7 @@ export default function CalcPage({
           pokemon2Ability={pokemon2.ability}
           pokemon1Speed={pokemon1Speed}
           pokemon2Speed={pokemon2Speed}
+          onReset={resetField}
         />
         <div className="flex-1 min-w-[280px] flex flex-col gap-3">
           <CalcPokemonPanel
@@ -224,6 +246,7 @@ export default function CalcPage({
             vgcRealSetsState={vgcRealSetsState}
             resolveSprite={spriteCacheState.resolveSprite}
             onChange={setPokemon2}
+            onResetBoosts={resetPokemon2Boosts}
             onMoveUsageChange={setPokemon2MovePercentByName}
           />
           <CalcBoxPanel

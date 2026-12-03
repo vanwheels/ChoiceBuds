@@ -130,6 +130,8 @@ interface CalcPokemonPanelProps {
   vgcRealSetsState: UseVgcRealSetsCacheReturn;
   resolveSprite: (remoteUrl: string) => string;
   onChange: (updates: Partial<CalcPokemonState>) => void;
+  /** This panel's stat boosts back to +0 (useCalcState's per-Pokémon boost reset). */
+  onResetBoosts: () => void;
   /** Lifts this panel's usage-ranked move percentages (keyed by normalizeSlug(name)) up to CalcPage, which forwards them through CalcMovesRow into CalcMoveGrid - see this file's header comment. */
   onMoveUsageChange?: (percentByName: Record<string, number>) => void;
 }
@@ -164,6 +166,7 @@ export default function CalcPokemonPanel({
   vgcRealSetsState,
   resolveSprite,
   onChange,
+  onResetBoosts,
   onMoveUsageChange,
 }: CalcPokemonPanelProps) {
   const [savedSetPickerSpecies, setSavedSetPickerSpecies] = useState<string | null>(null);
@@ -505,6 +508,7 @@ export default function CalcPokemonPanel({
         vgcPastesState={vgcPastesState}
         realSets={realSets}
         onChange={onChange}
+        onResetBoosts={onResetBoosts}
         onSpeciesSelect={handleSpeciesSelect}
         onPickSavedSet={handlePickSavedSet}
         onCloseSavedSetPicker={closeSavedSetPicker}

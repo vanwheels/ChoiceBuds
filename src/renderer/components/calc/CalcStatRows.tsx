@@ -31,6 +31,8 @@ interface CalcStatRowsProps {
   natureEffect: NatureStatEffect;
   onChangeSp: (key: keyof StatsTable, value: number) => void;
   onChangeBoost: (key: keyof StatsTable, value: number) => void;
+  /** Every boost back to +0; SPs untouched. */
+  onResetBoosts: () => void;
 }
 
 export default function CalcStatRows({
@@ -41,8 +43,10 @@ export default function CalcStatRows({
   natureEffect,
   onChangeSp,
   onChangeBoost,
+  onResetBoosts,
 }: CalcStatRowsProps) {
   const total = Object.values(sps).reduce((sum, v) => sum + v, 0);
+  const hasBoosts = Object.values(boosts).some((v) => v !== 0);
 
   return (
     <div className="bg-zinc-800 rounded px-2 py-1.5 border border-zinc-600 flex flex-col gap-1">
@@ -115,11 +119,20 @@ export default function CalcStatRows({
           </div>
         );
       })}
-      <p
-        className={`text-[10px] text-right ${total > MAX_SP_TOTAL ? 'text-red-400' : 'text-zinc-500'}`}
-      >
-        {total} / {MAX_SP_TOTAL} SP total
-      </p>
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          onClick={onResetBoosts}
+          disabled={!hasBoosts}
+          title="Set every stat boost back to +0"
+          className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide rounded bg-zinc-900 text-zinc-400 enabled:hover:bg-zinc-700 enabled:hover:text-zinc-100 disabled:opacity-40 transition-colors enabled:cursor-pointer"
+        >
+          Reset boosts
+        </button>
+        <p className={`text-[10px] ${total > MAX_SP_TOTAL ? 'text-red-400' : 'text-zinc-500'}`}>
+          {total} / {MAX_SP_TOTAL} SP total
+        </p>
+      </div>
     </div>
   );
 }
