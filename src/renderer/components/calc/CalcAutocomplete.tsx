@@ -111,6 +111,9 @@ export default function CalcAutocomplete({
     setQuery(option);
     setEdited(false);
     setIsOpen(false);
+    // The picked row unmounts under the cursor, so its onMouseLeave never
+    // fires; without this the tooltip lingers until the input is re-hovered.
+    setHovered(null);
   };
 
   return (

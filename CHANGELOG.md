@@ -10,6 +10,7 @@
 - **Settings:** The default regulation now moves to Reg M-D if it was set to the previous latest regulation. A deliberately chosen older regulation is kept.
 
 ### Fixed
+- **Calc:** Picking an item, ability, move or species now closes its hover tooltip right away.
 - **Settings:** A default regulation of Reg M-A no longer resets on the next launch.
 - **Calc:** Sirfetch'd now appears in the species picker in regulations that allow it.
 - **Calc:** Tatsugiri's Mega toggle no longer offers the other forms' Megas or switches to Curly Form when turned off.
