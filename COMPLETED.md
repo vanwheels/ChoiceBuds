@@ -150,6 +150,12 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D Update archive above)
 
+## [Network-Free Test Setup] — Leg 1 (2026-12-02)
+
+The shared Vitest setup now makes global `fetch` reject by default, with
+service tests opting back in via `vi.stubGlobal`; the full suite passes
+with no test hitting the guard. See commit 48a49e3.
+
 ## [Screenshot & GIF Script] — Leg 1 (2026-10-31)
 
 Added `npm run media` (`scripts/media.mjs`) and a fixed, invented Reg M-A demo
