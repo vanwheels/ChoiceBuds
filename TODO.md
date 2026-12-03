@@ -15,18 +15,6 @@ Done when:
   pick, and a Load From Team list grouped by regulation.
 - Calc Type Override has a scope doc with its build legs filed.
 
-- **[Reg M-D Sample Teams] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 1)*
-  Blocked: the VGCPastes sheet had no M-D tab on 2026-12-03 (its tabs stop
-  at Champions M-C).
-  Confirm the VGCPastes sheet has a "Champions M-D" tab, then add
-  `'Reg M-D': 'Champions M-D'` to `services/vgcPastes.ts`'s tab map and drop
-  its "no M-D tab yet" comment. If the tab still doesn't exist, mark this
-  item Blocked instead. Re-check Reg M-D Data Cross-check's sources in the
-  same pass and bump its counter.
-  Done check: M-D sample teams load in the app. Manual verification: yes ·
-  Review: no
-
 ## Unscheduled
 
 - **[Aegislash Roster Duplicate] — Leg 1** *(Last touched: 2026-12-03 ·
@@ -101,6 +89,18 @@ Done when:
   condition that proves its pictured content has rendered.
   Done check: `npm run media` passes twice, and each new wait fails if its
   content is removed. Manual verification: yes (Vanny views the six files) ·
+  Review: no
+
+- **[Reg M-D Sample Teams] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 1)*
+  Blocked: the VGCPastes sheet had no M-D tab on 2026-12-03 (its tabs stop
+  at Champions M-C).
+  Confirm the VGCPastes sheet has a "Champions M-D" tab, then add
+  `'Reg M-D': 'Champions M-D'` to `services/vgcPastes.ts`'s tab map and drop
+  its "no M-D tab yet" comment. If the tab still doesn't exist, mark this
+  item Blocked instead. Re-check Reg M-D Data Cross-check's sources in the
+  same pass and bump its counter.
+  Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
 - **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-03 ·
