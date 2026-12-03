@@ -158,6 +158,13 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
 
+## [Tatsugiri Mega Form Binding] — Leg 1 (2026-12-03)
+
+The stone tables already bound each form correctly; the leak was the Calc/Speed Tiers Mega
+toggle, which offered every Tatsugiri form all three Megas and reverted to Curly. It now keeps
+only the forme's own Megas and reverts to that forme; the sibling check filed Meowstic's missing
+toggle as its own TODO item. See commit 3cd8d9faeae4dc46c6fd0720da7c308ec8313bcb.
+
 ## [Mega Evolution Table Split] — Leg 1 (2026-12-03)
 
 Moved the Mega stone tables out of `config/megaEvolution.ts` (405 lines, now 254) into
