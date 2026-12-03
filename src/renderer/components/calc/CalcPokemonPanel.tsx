@@ -31,7 +31,7 @@ import { AnimatePresence } from 'framer-motion';
 import type { DragEvent } from 'react';
 import type { CalcPokemonState, NatureStatEffect } from '../../hooks/useDamageCalc';
 import type { FormeFamily } from '../../utils/calcFormes';
-import type { NatureName, StatsTable } from '@smogon/calc/dist/data/interface';
+import type { NatureName, StatsTable, TypeName } from '@smogon/calc/dist/data/interface';
 import type {
   Team,
   SavedPokemonEntry,
@@ -72,6 +72,8 @@ interface CalcPokemonPanelProps {
   /** This panel's own move-slot options (CalcPage's pokemon1MoveOptions/pokemon2MoveOptions) - used only to rank the move axis via applyUsageWeighting(); the move pickers themselves live in the sibling CalcMoveGrid, not here. */
   moveOptions: string[];
   formes: FormeFamily;
+  /** The species' own typing for the Type row (useCalcSideStats). */
+  speciesTypes: TypeName[] | null;
   baseStats: StatsTable | null;
   boostedStats: StatsTable | null;
   natureEffect: NatureStatEffect;
@@ -112,6 +114,7 @@ export default function CalcPokemonPanel({
   natureOptions,
   moveOptions,
   formes,
+  speciesTypes,
   baseStats,
   boostedStats,
   natureEffect,
@@ -260,6 +263,7 @@ export default function CalcPokemonPanel({
         sortedNatureOptions={usageState.sortedNatureOptions}
         formes={formes}
         megaGroup={megaGroup}
+        speciesTypes={speciesTypes}
         baseStats={baseStats}
         boostedStats={boostedStats}
         natureEffect={natureEffect}

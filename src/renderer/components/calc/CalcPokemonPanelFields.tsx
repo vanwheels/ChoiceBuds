@@ -1,4 +1,4 @@
-import type { NatureName, StatsTable } from '@smogon/calc/dist/data/interface';
+import type { NatureName, StatsTable, TypeName } from '@smogon/calc/dist/data/interface';
 import type { CalcPokemonState, NatureStatEffect } from '../../hooks/useDamageCalc';
 import { STATUS_LABELS } from '../../hooks/useDamageCalc';
 import type { FormeFamily } from '../../utils/calcFormes';
@@ -21,6 +21,7 @@ import CalcRealSetsSection from './CalcRealSetsSection';
 import FormeToggle from './FormeToggle';
 import CalcSpeciesRow from './CalcSpeciesRow';
 import CalcItemAbilityRow from './CalcItemAbilityRow';
+import CalcTypeOverride from './CalcTypeOverride';
 
 interface CalcPokemonPanelFieldsProps {
   state: CalcPokemonState;
@@ -31,6 +32,7 @@ interface CalcPokemonPanelFieldsProps {
   sortedNatureOptions: NatureName[];
   formes: FormeFamily;
   megaGroup: string[];
+  speciesTypes: TypeName[] | null;
   baseStats: StatsTable | null;
   boostedStats: StatsTable | null;
   natureEffect: NatureStatEffect;
@@ -65,6 +67,7 @@ export default function CalcPokemonPanelFields({
   sortedNatureOptions,
   formes,
   megaGroup,
+  speciesTypes,
   baseStats,
   boostedStats,
   natureEffect,
@@ -104,6 +107,12 @@ export default function CalcPokemonPanelFields({
         onCloseSavedSetPicker={onCloseSavedSetPicker}
         onMegaToggle={onMegaToggle}
         onCycleGender={onCycleGender}
+      />
+
+      <CalcTypeOverride
+        speciesTypes={speciesTypes}
+        typeOverride={state.typeOverride}
+        onChange={(typeOverride) => onChange({ typeOverride })}
       />
 
       {formes.statFormes.length > 1 && (

@@ -109,4 +109,7 @@ derivation) behind it; the engine re-exports their public API.
   `'???'` because the calc deep-merges overrides by array index, which would
   keep the old second type. A species change in `useCalcState` clears it
   (Mega Evolution and forme changes replace the typing in-game);
-  `useCalcSideStats` exposes the species' own typing for the UI.
+  `useCalcSideStats` exposes the species' own typing to the Type row
+  (`CalcTypeOverride.tsx`, under the Species row), whose pick rules live in
+  `utils/calcTypeOverride.ts`; picking the species' own typing back stores
+  null rather than a no-op override.

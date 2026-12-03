@@ -5,6 +5,7 @@
 ### Added
 - **Calc:** A Clear All button, a Field panel Reset and a Reset boosts button under each Pokémon's stats.
 - **Calc:** A Flash Fire toggle on each side of the Field panel. The boost carries over after Mega Evolving, so Mega Houndoom and Mega Heatran keep it, and it stacks with Mega Houndoom's Solar Power.
+- **Calc:** A Type row under each Pokémon's species for Soak, Protean, Color Change or Burn Up. Damage and STAB follow the new typing, an amber outline shows while it's changed, and picking a new species resets it.
 
 ### Changed
 - **Calc:** The Load from Team list now shows the calc's current regulation first, then the other regulations newest-first, alphabetical within each.

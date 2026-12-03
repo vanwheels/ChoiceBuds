@@ -121,6 +121,8 @@ export default function CalcPage({
     pokemon2Formes,
     pokemon1BaseStats,
     pokemon2BaseStats,
+    pokemon1SpeciesTypes,
+    pokemon2SpeciesTypes,
     pokemon1BoostedStats,
     pokemon2BoostedStats,
     pokemon1NatureEffect,
@@ -184,6 +186,7 @@ export default function CalcPage({
             natureOptions={natureOptions}
             moveOptions={pokemon1MoveOptions}
             formes={pokemon1Formes}
+            speciesTypes={pokemon1SpeciesTypes}
             baseStats={pokemon1BaseStats}
             boostedStats={pokemon1BoostedStats}
             natureEffect={pokemon1NatureEffect}
@@ -231,6 +234,7 @@ export default function CalcPage({
             natureOptions={natureOptions}
             moveOptions={pokemon2MoveOptions}
             formes={pokemon2Formes}
+            speciesTypes={pokemon2SpeciesTypes}
             baseStats={pokemon2BaseStats}
             boostedStats={pokemon2BoostedStats}
             natureEffect={pokemon2NatureEffect}

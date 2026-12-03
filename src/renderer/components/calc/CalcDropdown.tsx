@@ -1,7 +1,8 @@
 import { useRef, useState, type ReactNode } from 'react';
 
 interface CalcDropdownProps {
-  label: string;
+  /** Trigger content: usually text, or badges (CalcTypeOverride). */
+  label: ReactNode;
   children: (close: () => void) => ReactNode;
 }
 
