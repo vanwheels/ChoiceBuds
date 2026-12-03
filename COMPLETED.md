@@ -158,6 +158,13 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
 
+## [Tauros-Paldea Slug Table] — Leg 1 (2026-12-03)
+
+Moved the "-breed"-less Paldean Tauros names out of `pokeapi.ts`'s private `formMappings` (and its
+no-op identity entries) into `SHOWDOWN_FORM_TO_POKEAPI_SLUG`, and dropped the duplicate roster rows;
+the same pattern on bare `aegislash` was filed as its own TODO item. See commit
+7b4fa26f8de37ec1ffe595548db7e8403cac3b71.
+
 ## [Tatsugiri Mega Form Binding] — Leg 1 (2026-12-03)
 
 The stone tables already bound each form correctly; the leak was the Calc/Speed Tiers Mega
