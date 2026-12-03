@@ -7,6 +7,8 @@ built around the Showdown/Pokepaste teams you already have.
 [![Release](https://github.com/vanwheels/ChoiceBuds/actions/workflows/release.yml/badge.svg)](https://github.com/vanwheels/ChoiceBuds/actions/workflows/release.yml)
 [![Latest release](https://img.shields.io/github/v/release/vanwheels/ChoiceBuds)](https://github.com/vanwheels/ChoiceBuds/releases/latest)
 
+![Importing a team from Showdown text](docs/media/team-import.gif)
+
 ## Try it / Download
 
 - **Web:** [choicebuds.vannyproductions.com](https://choicebuds.vannyproductions.com).
@@ -42,6 +44,15 @@ built around the Showdown/Pokepaste teams you already have.
 - **Profiles:** Share a public profile with open or closed teamsheets that
   others can import.
 - **Mobile:** The web app works on phones, with swipeable team and Box cards.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Teams page](docs/media/teams.png) | ![Type Matchup page](docs/media/type-matchup.png) |
+| A team's six Pokémon with their items, abilities, moves and stat spreads. | A team's offensive coverage and defensive weak points against every type. |
+| ![Speed Tiers flipping under Trick Room](docs/media/speed-tiers-trick-room.gif) | ![Teams page on a phone](docs/media/teams-mobile.png) |
+| Where each team member lands against every Pokémon legal in its regulation, and how the order flips under Trick Room. | The web app on a phone. |
 
 ## For developers
 
