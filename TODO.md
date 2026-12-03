@@ -27,15 +27,6 @@ Done when:
   Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
-- **[CalcPage Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `components/calc/CalcPage.tsx` is 382 lines and the Clear All button
-  lands there. Extract sub-components by concern so the page is under 300
-  with no visible change.
-  Done check: `CalcPage.tsx` under 300; suite, lint and type-check pass.
-  Manual verification: yes (calc page looks and behaves the same) ·
-  Review: yes (refactor)
-
 - **[Calc Resets and Flash Fire] — Leg 2** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   UI side. Wire a Clear All button, a Field panel reset, a stat-boost reset

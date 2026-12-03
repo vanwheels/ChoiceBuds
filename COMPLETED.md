@@ -158,6 +158,14 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
 
+## [CalcPage Split] — Leg 1 (2026-12-03)
+
+Split `CalcPage.tsx` from 382 to 248 lines: the Battle Log write-back link into `useOpponentEntryLink`
+(with rule-based tests), the sprite/move-grid row into `CalcMovesRow`, and the regulation switcher into
+`CalcRegulationButtons`. User checked regulation switching, move selection, opponent-tray write-back of
+only the edited move, and no write-back after a Box load. See commit
+e4a6ae7181bd3a877e12ec4d646e7e1d3d853663.
+
 ## [Calc Resets and Flash Fire] — Leg 1 (2026-12-03)
 
 Added `clearAll`, `resetField` and per-Pokémon boost resets to `useCalcState` (each touches only its own
