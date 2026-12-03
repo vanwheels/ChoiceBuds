@@ -158,6 +158,13 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
 
+## [Damage Calc Engine Split] — Leg 1 (2026-12-03)
+
+Split `utils/damageCalcEngine.ts` (647 lines) into `damageCalcState.ts`, `damageCalcEntries.ts` and
+`damageCalcStats.ts`, leaving `computeSideResults` plus re-exports of the old public API in the engine
+(256 lines), with no behavior change; `/leg-review` passed. See commit
+1f1014fee3501f4de97a64e7d2d0d8390e8656fa.
+
 ## [useDamageCalc Split] — Leg 1 (2026-12-03)
 
 Moved the calc's Pokémon/field state, setters and auto weather/terrain write into `useCalcState.ts`
