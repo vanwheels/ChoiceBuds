@@ -61,8 +61,16 @@ it (not `App.tsx`) so the engine stays behind the lazy-loaded tab boundary.
   `result.move` (calculate clones the move), so move rows tint by the type
   actually used (Weather Ball, -ate abilities); the static type is the
   fallback before a calc exists.
-- **Forme toggle legality**: `utils/calcFormes.ts`'s `getFormeFamily` takes
-  an optional legality predicate; `useCalcSideStats.ts` passes the selected
-  regulation's species legality, so the toggle offers only legal stat
-  formes. The current species is always kept, so a pick survives a
-  regulation switch.
+- **Forme toggle**: the toggle offers only in-battle state changes. Stat
+  formes come from the curated `config/inBattleFormes.ts` (e.g. Aegislash's
+  stances), Megas from the Mega tables; a form picked at team building
+  (Rotom appliances, Tauros-Paldea breeds, Lycanroc, Tatsugiri) is its own
+  species search, never a toggle. Why: an exclusion rule over
+  `@smogon/calc`'s dex siblings kept letting team-building forms in.
+  `getFormeFamily` also takes a legality predicate; `useCalcSideStats.ts`
+  passes the selected regulation's, and the current species is always
+  kept, so a pick survives a regulation switch.
+- **Species names**: legality and PokeAPI fetching both resolve a Showdown
+  name through `SHOWDOWN_FORM_TO_POKEAPI_SLUG` (`config/regulationRosters.ts`),
+  so a bare default-form name ("Lycanroc") maps to the roster's suffixed
+  slug (`.claude/rules/name-translation-tables.md`).

@@ -132,3 +132,7 @@ milestone.
   synced to the `champions` mod, move effect chances restored, flaky
   network-bound test fixed —
   [post-mortem](docs/postmortems/reg-m-d-follow-ups.md)
+- **Test Hygiene & Form Legality** — 2026-12-02 — Shipped — network-free
+  test setup, `useGameData` split, cached-move backfill retry cap, bare
+  default-form names legal, calc forme toggle limited to in-battle forms —
+  [post-mortem](docs/postmortems/test-hygiene-and-form-legality.md)

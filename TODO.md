@@ -3,19 +3,20 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Current Milestone: Test Hygiene & Form Legality
-
-Done when:
-- The full suite passes with `fetch` rejecting by default, and the IDE and
-  `tsc` agree on test files.
-- An offline cached-move read with missing `target`/`meta` makes at most one
-  fetch per session.
-- Lycanroc, Gourgeist, Toxtricity and Tatsugiri are legal where their
-  regulation's roster has them, and the calc forme toggle offers only
-  in-battle state changes while team-building forms (Rotom, Tauros-Paldea,
-  Indeedee, Basculegion and those four) are separately searchable.
-
 ## Unscheduled
+
+- **[Tauros-Paldea Slug Table] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 0)*
+  `normalizeSpeciesForAPI` in `services/pokeapi.ts` still keeps a private
+  `formMappings` for the Tauros-Paldea breeds (`-combat` to
+  `-combat-breed`), and `REG_MA_SPECIES` lists both spellings to keep
+  legality passing. That breaks the one-table rule
+  (`.claude/rules/name-translation-tables.md`). Move the breeds into
+  `SHOWDOWN_FORM_TO_POKEAPI_SLUG`, drop the identity entries and the
+  duplicate roster rows, and update the roster header comment.
+  Done check: a test pins both spellings legal and fetching the `-breed`
+  slug; suite, lint and type-check pass.
+  Manual verification: no · Review: no
 
 - **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 1)*

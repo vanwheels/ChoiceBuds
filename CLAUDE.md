@@ -155,6 +155,8 @@ cross-device sync, web build, and gender/form handling.
 ## Active checks
 
 - Run `npm run format:check` before each leg's commit, not only at release.
+- Before filing an IDE-only diagnostic as a TODO, reproduce it with
+  `npm run type-check`/`lint` on the saved file.
 - Before committing a docs edit, check no tracked `.md` starts with a BOM
   (`head -c3 <file> | od -An -tx1` shows `ef bb bf`).
 
