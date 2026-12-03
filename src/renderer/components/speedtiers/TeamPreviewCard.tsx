@@ -78,7 +78,7 @@ export default function TeamPreviewCard({
 }: TeamPreviewCardProps) {
   const incRepeat = useHoldRepeat(() => onChange({ spSpeed: Math.min(32, override.spSpeed + 1) }));
   const decRepeat = useHoldRepeat(() => onChange({ spSpeed: Math.max(0, override.spSpeed - 1) }));
-  const megaGroup = formes.megaFormes.length > 0 ? [formes.root, ...formes.megaFormes] : [];
+  const megaGroup = formes.megaFormes.length > 0 ? [formes.megaBase, ...formes.megaFormes] : [];
   // The Mega toggle below only ever changes `override.species` - `pokemon`
   // itself stays the team's real, unmodified saved data (see
   // speedTierOverrides.ts's header on why sprite swapping was originally cut

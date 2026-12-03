@@ -291,7 +291,12 @@ describe('useDamageCalc', () => {
 
   it('pokemon*Formes is empty for no species, and includes the real Mega siblings for a Mega-capable species', () => {
     const { result } = setup();
-    expect(result.current.pokemon1Formes).toEqual({ root: '', statFormes: [], megaFormes: [] });
+    expect(result.current.pokemon1Formes).toEqual({
+      root: '',
+      megaBase: '',
+      statFormes: [],
+      megaFormes: [],
+    });
 
     act(() => result.current.setPokemon1({ species: 'Charizard' }));
 

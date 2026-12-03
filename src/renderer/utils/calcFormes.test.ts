@@ -55,7 +55,12 @@ const ALL_SPECIES = [
 
 describe('getFormeFamily', () => {
   it('returns an empty family for an empty species name', () => {
-    expect(getFormeFamily(ALL_SPECIES, '')).toEqual({ root: '', statFormes: [], megaFormes: [] });
+    expect(getFormeFamily(ALL_SPECIES, '')).toEqual({
+      root: '',
+      megaBase: '',
+      statFormes: [],
+      megaFormes: [],
+    });
   });
 
   it('finds the root and Mega siblings for a species with no baseSpecies pointer', () => {
@@ -178,6 +183,44 @@ describe('getFormeFamily with a regulation legality filter', () => {
     const family = getFormeFamily(realSpecies, 'Charizard', legalIn('REG-MD'));
     expect([...family.megaFormes].sort()).toEqual(['Charizard-Mega-X', 'Charizard-Mega-Y']);
     expect(family.statFormes).toEqual(['Charizard']);
+  });
+
+  // One stone, three forms: each form Mega Evolves only into its own Mega,
+  // and its Mega reverts to that form, never to another (bare "Tatsugiri"
+  // is Curly in @smogon/calc).
+  it.each([
+    ['Tatsugiri', 'Tatsugiri-Curly-Mega'],
+    ['Tatsugiri-Droopy', 'Tatsugiri-Droopy-Mega'],
+    ['Tatsugiri-Stretchy', 'Tatsugiri-Stretchy-Mega'],
+  ])('binds %s to %s only, from either side of the toggle', (form, mega) => {
+    for (const name of [form, mega]) {
+      const family = getFormeFamily(realSpecies, name, legalIn('REG-MD'));
+      expect(family.megaFormes).toEqual([mega]);
+      expect(family.megaBase).toBe(form);
+    }
+  });
+
+  // Sibling check: the other team-building formes that share a stone with
+  // their family root keep reaching it, and revert to themselves.
+  it.each([
+    ['Greninja-Bond', 'Greninja-Mega'],
+    ['Floette-Eternal', 'Floette-Mega'],
+  ])('keeps %s on %s', (form, mega) => {
+    const family = getFormeFamily(realSpecies, form);
+    expect(family.megaFormes).toEqual([mega]);
+    expect(family.megaBase).toBe(form);
+  });
+
+  it('keeps the Mega toggle on while Floette-Mega is the active species', () => {
+    const family = getFormeFamily(realSpecies, 'Floette-Mega');
+    expect(family.megaFormes).toEqual(['Floette-Mega']);
+    expect(family.megaBase).toBe('Floette');
+  });
+
+  it("keeps Charizard's Mega X/Y split from either Mega", () => {
+    const family = getFormeFamily(realSpecies, 'Charizard-Mega-Y');
+    expect([...family.megaFormes].sort()).toEqual(['Charizard-Mega-X', 'Charizard-Mega-Y']);
+    expect(family.megaBase).toBe('Charizard');
   });
 
   it('keeps the current species even when the regulation bans it', () => {

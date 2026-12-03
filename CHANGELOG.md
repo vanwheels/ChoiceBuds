@@ -8,6 +8,7 @@
 ### Fixed
 - **Settings:** A default regulation of Reg M-A no longer resets on the next launch.
 - **Calc:** Sirfetch'd now appears in the species picker in regulations that allow it.
+- **Calc:** Tatsugiri's Mega toggle no longer offers the other forms' Megas or switches to Curly Form when turned off.
 
 ## [0.19.2] - 2026-12-03
 

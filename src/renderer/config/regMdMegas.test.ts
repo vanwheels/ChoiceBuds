@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CURATED_MEGA_FORM_SLUGS,
   getMegaApiSlug,
+  getOwnCalcMegaSlugs,
   normalizeMegaSpeciesOnImport,
   resolveOpponentMegaControl,
 } from './megaEvolution';
@@ -29,6 +30,14 @@ describe('Reg M-D Mega Stones', () => {
     ['Tatsugiri-Stretchy', 'tatsugiri-stretchy-mega'],
   ])('resolves Tatsugirinite on %s to %s', (species, slug) => {
     expect(getMegaApiSlug('Tatsugirinite', species)).toBe(slug);
+  });
+
+  it.each([
+    ['Tatsugiri', 'tatsugiri-curly-mega'],
+    ['Tatsugiri-Droopy', 'tatsugiri-droopy-mega'],
+    ['Tatsugiri-Stretchy', 'tatsugiri-stretchy-mega'],
+  ])("gives the calc's %s only %s", (species, slug) => {
+    expect(getOwnCalcMegaSlugs(species)).toEqual([slug]);
   });
 
   it("doesn't resolve either stone on the other species", () => {

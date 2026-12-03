@@ -7,15 +7,16 @@
  * Tauros-Paldea breeds, Lycanroc, Greninja-Bond...) is its own species
  * search, so it never shows up as a toggle sibling.
  *
- * Mega Evolution is gated on config/megaEvolution.ts's
- * CURATED_MEGA_FORM_SLUGS rather than the name shape alone: @smogon/calc's
- * bundled dex models a broader mainline/Legends Z-A roster than Champions
- * supports (confirmed live 2026-08-31), so a name match would show Mega
- * toggles for species Champions has no stone for. The same roster drives the
- * team builder's sprite swap, so both surfaces agree.
+ * Mega Evolution is gated on config/megaEvolution.ts's getOwnCalcMegaSlugs
+ * rather than the name shape alone: @smogon/calc's bundled dex models a
+ * broader mainline/Legends Z-A roster than Champions supports (confirmed live
+ * 2026-08-31), so a name match would show Mega toggles for species Champions
+ * has no stone for. It also files every Tatsugiri Mega under one family, so
+ * the family alone would offer each form all three. The same stone tables
+ * drive the team builder's sprite swap, so both surfaces agree.
  */
 
-import { CURATED_MEGA_FORM_SLUGS } from '../config/megaEvolution';
+import { getOwnCalcMegaSlugs } from '../config/megaEvolution';
 import { IN_BATTLE_FORME_SOURCES } from '../config/inBattleFormes';
 
 /** Matches -Mega, -Mega-X/-Y (Charizard/Mewtwo/Raichu) and -Mega-Z (Reg
@@ -26,9 +27,19 @@ const MEGA_SUFFIX_RE = /-mega(-[a-z])?$/i;
 const GMAX_SUFFIX_RE = /-gmax$/i;
 
 /** The team-building forme `name` is played as: a battle forme maps back to
- * its (first) source, a Mega/Gmax to the family root. */
-function teamBuildForme(name: string, root: string): string {
-  if (MEGA_SUFFIX_RE.test(name) || GMAX_SUFFIX_RE.test(name)) return root;
+ * its (first) source, a Mega to the forme that owns it (Tatsugiri-Droopy-Mega
+ * to Tatsugiri-Droopy, not the root, or the toggle would revert to Curly), a
+ * Gmax or an unowned Mega to the family root. */
+function teamBuildForme(name: string, root: string, byName: Map<string, CalcSpeciesRef>): string {
+  if (GMAX_SUFFIX_RE.test(name)) return root;
+  if (MEGA_SUFFIX_RE.test(name)) {
+    const stripped = name.replace(MEGA_SUFFIX_RE, '');
+    const megaSlug = name.toLowerCase();
+    const owner = [stripped, root].find(
+      (candidate) => byName.has(candidate) && getOwnCalcMegaSlugs(candidate).includes(megaSlug),
+    );
+    return owner ?? root;
+  }
   return IN_BATTLE_FORME_SOURCES[name]?.[0] ?? name;
 }
 
@@ -53,7 +64,9 @@ export interface FormeFamily {
   root: string;
   /** The team-building forme plus the battle formes it changes into - length 1 means no toggle needed */
   statFormes: string[];
-  /** Mega Evolution siblings, if any (not necessarily Reg-legal, toggle is opt-in) */
+  /** The forme the Mega toggle reverts to: the team-building forme that owns `megaFormes` */
+  megaBase: string;
+  /** This forme's own Mega Evolutions, if any (not necessarily Reg-legal, toggle is opt-in) */
   megaFormes: string[];
 }
 
@@ -69,26 +82,26 @@ export function getFormeFamily(
   speciesName: string,
   isLegal?: (name: string) => boolean,
 ): FormeFamily {
-  if (!speciesName) return { root: '', statFormes: [], megaFormes: [] };
+  if (!speciesName) return { root: '', megaBase: '', statFormes: [], megaFormes: [] };
 
   const byName = new Map(allSpecies.map((s) => [s.name, s]));
   const root = findRoot(speciesName, byName);
   const family = allSpecies.filter((s) => s.name === root || findRoot(s.name, byName) === root);
 
-  const base = teamBuildForme(speciesName, root);
+  const base = teamBuildForme(speciesName, root, byName);
   const battleFormes = family
     .map((s) => s.name)
     .filter((name) => IN_BATTLE_FORME_SOURCES[name]?.includes(base));
+  const ownMegas = new Set(getOwnCalcMegaSlugs(base));
 
   return {
     root,
+    megaBase: base,
     statFormes: [base, ...battleFormes].filter(
       (name) => !isLegal || name === speciesName || isLegal(name),
     ),
     megaFormes: family
-      .filter(
-        (s) => MEGA_SUFFIX_RE.test(s.name) && CURATED_MEGA_FORM_SLUGS.has(s.name.toLowerCase()),
-      )
+      .filter((s) => MEGA_SUFFIX_RE.test(s.name) && ownMegas.has(s.name.toLowerCase()))
       .map((s) => s.name),
   };
 }

@@ -61,8 +61,38 @@ export const CURATED_MEGA_FORM_SLUGS = new Set(
  * finds in @smogon/calc's dex, silently hiding the Calc tab's Mega toggle for
  * Floette. Substituted with the slug @smogon/calc itself uses.
  */
-CURATED_MEGA_FORM_SLUGS.delete('floette-eternal-mega');
-CURATED_MEGA_FORM_SLUGS.add('floette-mega');
+const CALC_MEGA_SLUG_ALIASES: Record<string, string> = {
+  'floette-eternal-mega': 'floette-mega',
+};
+for (const [ours, calc] of Object.entries(CALC_MEGA_SLUG_ALIASES)) {
+  CURATED_MEGA_FORM_SLUGS.delete(ours);
+  CURATED_MEGA_FORM_SLUGS.add(calc);
+}
+
+/**
+ * The calc treats bare "Floette" as Floette-Mega's base (its dex hangs the
+ * Mega off it, and the Calc toggle reverts there), so the calc-side lookup
+ * needs it. Kept out of MEGA_BASE_SPECIES_ALIASES so the team builder's
+ * getMegaApiSlug still refuses Floettite on the illegal plain Floette.
+ */
+const CALC_MEGA_BASE_ALIASES: Record<string, string> = {
+  floette: 'floette-eternal',
+};
+
+/**
+ * The lowercase @smogon/calc Mega names `species` (a calc species name) Mega
+ * Evolves into: only its own, so Droopy Tatsugiri gets `tatsugiri-droopy-mega`
+ * and never Curly's or Stretchy's even though the calc dex files all three
+ * under one "Tatsugiri" family. Empty for a species with no Champions stone.
+ */
+export function getOwnCalcMegaSlugs(species: string): string[] {
+  const normalized = toMegaBaseSpecies(species);
+  const owner = CALC_MEGA_BASE_ALIASES[normalized] ?? normalized;
+  return MEGA_FORMS.filter((entry) => entry.species === owner).map((entry) => {
+    const slug = `${entry.species}-${entry.suffix}`;
+    return CALC_MEGA_SLUG_ALIASES[slug] ?? slug;
+  });
+}
 
 /**
  * Mega slugs (the stone tables' `{species}-{suffix}` scheme) whose PokeAPI resource

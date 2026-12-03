@@ -407,7 +407,7 @@ export default function CalcPokemonPanel({
     onChange({ gender: next });
   };
 
-  const megaGroup = formes.megaFormes.length > 0 ? [formes.root, ...formes.megaFormes] : [];
+  const megaGroup = formes.megaFormes.length > 0 ? [formes.megaBase, ...formes.megaFormes] : [];
 
   // Accepts a drag from either panel's own CalcTeamTray (or the other panel's -
   // dragging across sides is a deliberate way to quick-swap which Pokemon
