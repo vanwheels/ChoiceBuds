@@ -154,6 +154,13 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D archives above)
 
+## [Screenshot & GIF Script] — Leg 3 (2026-12-03)
+
+CLAUDE.md's GitHub Releases sequence now opens with a step to run
+`npm run media` and commit the result before tagging when the release changed
+a screen pictured in `docs/media/`. See commit
+4f3ef364fe6ccdd9463766f86f1addf1ab2ac3bf.
+
 ## [Demo Team Replacement] — Leg 1 (2026-12-03)
 
 Replaced the invented "Rain Goodstuffs" demo team with Vanny's own "Pod Sand"

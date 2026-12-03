@@ -13,17 +13,8 @@ Done when:
 - A `LICENSE` file matching `package.json`'s MIT declaration exists.
 
 `[Screenshot & GIF Script] — Leg 1` shipped before the 2026-11-24 deferral;
-`[README Refresh] — Leg 1` shipped 2026-12-02.
-
-- **[Screenshot & GIF Script] — Leg 3** *(Last touched: 2026-12-02 ·
-  Re-checks: 0)*
-  Add a step to CLAUDE.md's GitHub Releases sequence: run `npm run media`
-  before tagging when the release changed a pictured screen. This lives in
-  the project CLAUDE.md, not the global `release` skill, which other
-  projects share.
-  Done check: the step is in the sequence and CLAUDE.md stays under its
-  ~200-line cap.
-  Manual verification: no · Review: no
+`[README Refresh] — Leg 1` shipped 2026-12-02; `[Screenshot & GIF Script]`
+Legs 2-3 shipped 2026-12-03.
 
 - **[README Refresh] — Leg 2** *(Last touched: 2026-12-02 · Re-checks: 0)*
   Depends on `[Screenshot & GIF Script] — Leg 2` and `[README Refresh] — Leg
