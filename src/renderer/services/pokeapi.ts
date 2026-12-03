@@ -168,39 +168,6 @@ export function normalizeSpeciesForAPI(name: string, gender?: 'M' | 'F' | 'N' | 
     'tapu-lele': 'tapu-lele',
     'tapu-bulu': 'tapu-bulu',
     'tapu-fini': 'tapu-fini',
-    // PokeAPI has no bare "aegislash" slug - only its Blade/Shield stat-formes
-    // (see utils/pokemonRules.ts). Showdown/pokepast.es exports always say
-    // just "Aegislash" for its default forme, which is Shield.
-    aegislash: 'aegislash-shield',
-    // PokeAPI has no bare "palafin" slug either - only its Zero/Hero formes
-    // (see utils/pokemonRules.ts). Showdown/pokepast.es exports always say
-    // just "Palafin" for its default (team-building) forme, which is Zero.
-    palafin: 'palafin-zero',
-    // Same class of gap as aegislash/palafin above, found live 2026-07-19 while
-    // auditing PokeAPI's new "champions" version group: these species also have
-    // no bare PokeAPI slug, only their default-variety forme, but weren't
-    // caught yet because Showdown/pokepast.es exports them by bare name for
-    // their default forme same as Aegislash/Palafin. Confirmed live 404 on
-    // `/pokemon/mimikyu` etc. before this fix - Mimikyu is an extremely common
-    // VGC pick, so this was a real, silent import-enrichment failure.
-    gourgeist: 'gourgeist-average',
-    lycanroc: 'lycanroc-midday',
-    maushold: 'maushold-family-of-four',
-    mimikyu: 'mimikyu-disguised',
-    morpeko: 'morpeko-full-belly',
-    pyroar: 'pyroar-male',
-    // Same class of gap as the block above, found 2026-09-14 while diagnosing
-    // VGCPastes catalog sprite-matching gaps (see docs/investigations/
-    // vgcpastes-catalog-sprite-matching.md) rather than the original 2026-07-19
-    // audit - confirmed live 404 on `/pokemon/toxtricity` (200 on
-    // `/pokemon/toxtricity-amped`) before this fix. Toxtricity is a common
-    // enough VGC pick that this was a real, silent import-enrichment failure
-    // the same way Mimikyu's was.
-    toxtricity: 'toxtricity-amped',
-    // Reg M-D: Showdown exports Curly Tatsugiri as bare "Tatsugiri", but PokeAPI
-    // has no bare `tatsugiri` resource (confirmed 404 on 2026-11-24). Droopy and
-    // Stretchy export with their suffix, which already matches PokeAPI's slugs.
-    tatsugiri: 'tatsugiri-curly',
     // @smogon/calc spells the Paldean Tauros breeds without "-breed" (see
     // utils/pokemonRules.ts) but PokeAPI's actual slugs all keep it - confirmed
     // live 404 on `/pokemon/tauros-paldea-combat` before this fix.

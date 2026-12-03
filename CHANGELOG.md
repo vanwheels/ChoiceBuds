@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+- **Calc:** Lycanroc, Gourgeist, Toxtricity, Tatsugiri, Mimikyu, Morpeko, Maushold and Palafin now appear in the species picker in regulations that allow them.
+- **Teams:** Validate Team no longer flags those Pokémon as illegal when imported under their plain names.
+
 ## [0.19.1] - 2026-12-02
 
 Reg M-D follow-up fixes: Species Clause across forms, regulation-legal calc forms, and move data corrections.

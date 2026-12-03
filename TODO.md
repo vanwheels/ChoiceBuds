@@ -15,16 +15,6 @@ Done when:
   in-battle state changes while team-building forms (Rotom, Tauros-Paldea,
   Indeedee, Basculegion and those four) are separately searchable.
 
-- **[Default Form Legality Slugs] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 0)*
-  `validateSpeciesLegality` rejects Showdown's bare default-form names
-  Lycanroc, Gourgeist, Toxtricity and Tatsugiri (PokeAPI has only
-  `-midday`/`-average`/`-amped`/`-curly`), so they're missing from the
-  calc's species picker in every regulation and from its forme toggles.
-  Check `SHOWDOWN_FORM_TO_POKEAPI_SLUG` and team validation before mapping.
-  Done check: tests show all four legal where their roster has them.
-  Manual verification: no · Review: no
-
 - **[Calc Forme Toggle Classification] — Leg 1** *(Last touched:
   2026-12-02 · Re-checks: 0)*
   Decided 2026-12-02: the calc forme toggle offers only in-battle state
@@ -32,7 +22,9 @@ Done when:
   its own search. `classify` in `calcFormes.ts` currently puts Rotom's
   appliances, Tauros-Paldea's breeds and (after the Default Form leg)
   Lycanroc/Gourgeist/Toxtricity/Tatsugiri in `statFormes`; fix it and the
-  header, and pin Indeedee/Basculegion `-F` staying out.
+  header, and pin Indeedee/Basculegion `-F` staying out. The Default Form
+  leg also made bare Mimikyu/Morpeko/Maushold/Palafin legal, so check which
+  toggles those now get too.
   Done check: tests pin those families as toggle-free, with Aegislash and
   Mega toggles unchanged.
   Manual verification: yes (calc) · Review: no

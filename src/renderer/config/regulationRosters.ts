@@ -451,4 +451,18 @@ export const REG_MD_ADDED_FORMS: string[] = ['greninja-battle-bond'];
  */
 export const SHOWDOWN_FORM_TO_POKEAPI_SLUG: Readonly<Record<string, string>> = {
   'greninja-bond': 'greninja-battle-bond',
+  // Default forms Showdown and @smogon/calc name bare, which PokeAPI only
+  // serves under the default variety's suffix (bare `/pokemon/<name>` 404s,
+  // confirmed live for Mimikyu, Toxtricity and Tatsugiri). Missing here, the
+  // bare name fetches nothing and fails every legality filter.
+  aegislash: 'aegislash-shield',
+  gourgeist: 'gourgeist-average',
+  lycanroc: 'lycanroc-midday',
+  maushold: 'maushold-family-of-four',
+  mimikyu: 'mimikyu-disguised',
+  morpeko: 'morpeko-full-belly',
+  palafin: 'palafin-zero',
+  pyroar: 'pyroar-male',
+  toxtricity: 'toxtricity-amped',
+  tatsugiri: 'tatsugiri-curly',
 };
