@@ -27,16 +27,6 @@ Done when:
   Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
-- **[Calc Type Override] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  Scoping only; the leg ends at the plan. The calc needs a way to change a
-  Pokémon's current typing for damage calcs: Protean and Color Change, plus
-  Soak and Burn Up, all change it. The override also changes STAB to match
-  the new type (Tera isn't in Champions yet, so it's out of scope). Scope
-  the UI and whether it lives per side in the calc state.
-  Done check: a scope doc in `docs/investigations/` with the build legs
-  filed. Manual verification: no · Review: no
-
 ## Unscheduled
 
 - **[Aegislash Roster Duplicate] — Leg 1** *(Last touched: 2026-12-03 ·
@@ -64,6 +54,29 @@ Done when:
   next leg that adds to either.
   Done check: both under 300 with no visible change; suite passes.
   Manual verification: yes · Review: yes (refactor)
+
+- **[Calc Type Override] — Leg 2** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  Add `typeOverride` to `CalcPokemonState`, clear it in `useCalcState` on a
+  species change, and pass it through `buildPokemon` via a `toCalcTypes`
+  helper that pads a single type with `'???'` (the calc's deep merge
+  otherwise keeps the old second type). Expose each side's species types
+  from `useCalcSideStats`. See
+  [calc-type-override-scope.md](docs/investigations/calc-type-override-scope.md).
+  Done check: new `damageCalcEngine.typeOverride.test.ts` plus state tests
+  cover the scope doc's rules; suite passes. Manual verification: no ·
+  Review: no
+
+- **[Calc Type Override] — Leg 3** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  A Type row next to Species in the Pokémon panel (`CalcTypeOverride.tsx`):
+  species typing as badges, a two-slot picker with Typeless, a reset
+  button, and an amber outline while overridden. Needs Leg 2 and
+  CalcPokemonPanel Split first. See
+  [calc-type-override-scope.md](docs/investigations/calc-type-override-scope.md).
+  Done check: Soaking a Charizard in the calc changes Thunderbolt/Earthquake
+  damage and a species change resets it. Manual verification: yes ·
+  Review: no
 
 - **[Click-Outside Dismiss] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
