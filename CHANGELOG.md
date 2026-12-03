@@ -2,10 +2,15 @@
 
 ## Unreleased
 
+## [0.19.1] - 2026-12-02
+
+Reg M-D follow-up fixes: Species Clause across forms, regulation-legal calc forms, and move data corrections.
+
 ### Fixed
 - **Teams:** Validate Team now flags two forms of the same Pokémon, such as Rotom-Wash and Rotom-Heat or Greninja and Greninja (Battle Bond), under the Species Clause.
 - **Calc:** The forme toggle offers only forms legal in the selected regulation, so Greninja no longer shows Ash-Greninja, and shows Battle Bond only from Reg M-D.
 - **Moves:** Move descriptions show their effect chance again, such as Rock Slide's 30% flinch chance.
+- **Moves:** Moves that Champions Pokémon still learn, such as Slash, Milk Drink, Pyro Ball and Magma Storm, no longer go missing from some Pokémon's move lists.
 
 ## [0.19.0] - 2026-12-02
 
