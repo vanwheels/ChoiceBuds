@@ -1,13 +1,62 @@
 # ChoiceBuds
 
-ChoiceBuds is a desktop app for importing and managing Pokémon VGC (Video
-Game Championships) teams from Showdown/Pokepaste export text, with a damage
-calculator, battle logging, and statistics built around them.
+A team manager, damage calculator and battle log for Pokémon Champions VGC,
+built around the Showdown/Pokepaste teams you already have.
 
-AI-assisted development; design, direction and verification by Vanny.
+[![Deploy Web](https://github.com/vanwheels/ChoiceBuds/actions/workflows/deploy-web.yml/badge.svg)](https://github.com/vanwheels/ChoiceBuds/actions/workflows/deploy-web.yml)
+[![Release](https://github.com/vanwheels/ChoiceBuds/actions/workflows/release.yml/badge.svg)](https://github.com/vanwheels/ChoiceBuds/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/vanwheels/ChoiceBuds)](https://github.com/vanwheels/ChoiceBuds/releases/latest)
 
-ChoiceBuds is a fan project and is not affiliated with Game Freak, Nintendo,
-or The Pokémon Company.
+## Try it / Download
+
+- **Web:** [choicebuds.vannyproductions.com](https://choicebuds.vannyproductions.com).
+  No account needed; your teams stay in your browser. Sign in only if you
+  want them synced across devices.
+- **Desktop (Windows, macOS):** grab the installer from the
+  [latest release](https://github.com/vanwheels/ChoiceBuds/releases/latest).
+  The builds are unsigned, so Windows SmartScreen and macOS Gatekeeper will
+  ask you to confirm the first launch. The desktop app updates itself.
+
+## Features
+
+- **Teams:** Paste Showdown text or a pokepast.es link to import a team, then
+  edit it in place. Validate Team checks species, items and the Species Clause
+  against the team's regulation, Reg M-A through Reg M-D.
+- **Teams:** Browse real tournament teams from the VGCPastes catalog and
+  import any of them in one click.
+- **Teams:** Export a team as Showdown text, a new Pokepaste link, or a
+  filled-in Play! Pokémon team list PDF.
+- **Box:** Keep a library of saved Pokémon builds, search it with tag chips,
+  and drop any build into a team.
+- **Calc:** A damage calculator with Champions' balance changes, regulation-
+  legal pickers ranked by ladder usage, and weather, terrain and Mega
+  toggles.
+- **Battle Log:** Record each battle's teams, the four each side brought,
+  Mega Evolutions and the result.
+- **Statistics:** Win rates by team and season, how often each team member is
+  brought, and the opponents you face most.
+- **Type Matchup and Speed Tiers:** See a team's type coverage, and where its
+  Pokémon land on the speed tiers under Tailwind, Trick Room or a Choice
+  Scarf.
+- **Tourney:** The upcoming VGC tournament schedule, from Regionals to Worlds.
+- **Profiles:** Share a public profile with open or closed teamsheets that
+  others can import.
+- **Mobile:** The web app works on phones, with swipeable team and Box cards.
+
+## For developers
+
+Requires Node 24.
+
+```sh
+npm install
+npm run dev        # desktop app (Electron) with hot reload
+npm run dev:web    # web build at http://localhost:5174
+npm run test       # Vitest
+npm run build      # type-check and production build
+```
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how the app is put together, and
+[CHANGELOG.md](CHANGELOG.md) for what changed in each release.
 
 ## 🎨 Credits & Data Asset Pipelines
 
@@ -30,4 +79,12 @@ ChoiceBuds is built on top of incredible open-source datasets, asset pipelines, 
 * **[msikma / PokéSprite Repository](https://github.com/msikma/pokesprite)** - MIT-licensed. Powers our clean, compact Shiny star indicator badges and interactive gender symbols.
 * **[Pokémon Showdown Sprite CDN](https://play.pokemonshowdown.com/sprites/)** - Hotlinked directly for the animated (GIF) Pokémon sprites shown when the Settings page's "Show Animated Sprites" toggle is on, chosen for its Gen 6+/Mega coverage over PokeAPI's own animated sprite field (falls back to the static PokeAPI/sprites image above for any species/form Showdown hasn't added a sprite for yet). Also hotlinked for its own small "misc" UI icons - the Mega Evolution and Shiny badges shown on a team card's Pokémon slots.
 
----
+
+AI-assisted development; design, direction and verification by Vanny.
+
+ChoiceBuds is a fan project and is not affiliated with Game Freak, Nintendo,
+or The Pokémon Company.
+
+## License
+
+[MIT](LICENSE)
