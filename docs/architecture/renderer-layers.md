@@ -17,7 +17,7 @@ Deep-dive split out of `ARCHITECTURE.md`; the summary there links here.
   `NEVER_EXPIRES`), `useGameData` (move/item/ability/learnset/Champions-usage
   cache — everything except `ChampionsUsageEntry` is likewise permanent; it
   composes `useGameDataPersistence` for the disk round trip and
-  `useGameDataItems` for the item slice),
+  `useGameDataItems`/`useGameDataMoves` for the item and move slices),
   `useInitialSync` (on launch, diffs the legal species roster against
   `GameDataCache.lastSyncedSpeciesNames` and bulk-syncs whatever's missing;
   gates the app behind a `LoadingScreen` — this plus Champions usage's 5-day

@@ -19,7 +19,7 @@
  * genuinely still missing).
  *
  * Move/ability de-duplication across species needs no special handling here:
- * getMoveData/getAbilityData (useGameData.ts) already check their own cache
+ * getMoveData/getAbilityData (useGameDataMoves.ts/useGameData.ts) check their own cache
  * before fetching, so a move known by 40 species is only ever fetched once.
  * Item metadata (name/category/description/spriteUrl) is fetched by
  * useGameDataItems.ts's background effect (via useGameData), not here - this hook only needs to

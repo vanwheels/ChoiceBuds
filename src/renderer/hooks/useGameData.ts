@@ -14,7 +14,6 @@ import type {
 import { normalizeSpeciesForAPI } from '../services/pokeapi';
 import {
   normalizeNameForAPI,
-  fetchMoveData,
   fetchAbilityData,
   fetchSpeciesLearnset,
 } from '../services/pokeapiService';
@@ -22,14 +21,10 @@ import { fetchChampionsUsage, normalizeUsageCacheKey } from '../services/champio
 import type { RegulationId } from '../utils/pokemonRules';
 import { readCacheEntry, runCachedFetch, createEmptyGameDataCache } from '../utils/cacheManager';
 import { applyChampionsAbilityOverride } from '../config/championsAbilityOverrides';
-import {
-  applyMoveReadBoundary,
-  applyMovepoolChangesIfNeeded,
-  sortOptionsByUsage,
-} from '../utils/gameDataReadBoundary';
-import { isMissingEffectChance } from '../utils/moveEffectChance';
+import { applyMovepoolChangesIfNeeded, sortOptionsByUsage } from '../utils/gameDataReadBoundary';
 import { useGameDataPersistence } from './useGameDataPersistence';
 import { useGameDataItems } from './useGameDataItems';
+import { useGameDataMoves } from './useGameDataMoves';
 import type { Gender, UseGameDataReturn } from './useGameData.types';
 
 export type { UseGameDataReturn } from './useGameData.types';
@@ -43,45 +38,28 @@ export function useGameData(): UseGameDataReturn {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Latest-value ref so the getters below can read the current cache without
-  // closing over the `cache` state value itself - every public getter
-  // (getCachedMove/getMoveData/etc.) used to list `cache` as a useCallback
-  // dependency, which gave each one a brand-new identity on *every* setCache
-  // call anywhere in the app, not just ones touching its own species/move/
-  // item. Consumers listing these getters in their own effect dependency
-  // arrays (e.g. EditOverlays.tsx) then had those effects re-fire on every
-  // unrelated cache write, which cascaded into an infinite update loop with
-  // several concurrently-mounted cards hitting real cache misses at once -
-  // see docs/investigations/web-teamcard-expand-infinite-loop.md. Synced via
-  // effect rather than written during render (react-hooks/refs forbids
-  // mutating a ref mid-render) - every getter is only ever invoked from an
-  // event handler, another effect, or a promise continuation, all of which
-  // run after this effect has already applied the latest value, so there's
-  // no window where a getter would read a stale ref.
+  // Latest-value ref that every cache getter reads (here and in the
+  // useGameDataMoves/useGameDataItems slices it's passed to), so no getter
+  // lists `cache` as a useCallback dependency. A getter that did would get a
+  // new identity on every setCache anywhere in the app, re-firing consumer
+  // effects that depend on it (e.g. EditOverlays.tsx) and cascading into an
+  // infinite update loop - see
+  // docs/investigations/web-teamcard-expand-infinite-loop.md. Synced via
+  // effect because react-hooks/refs forbids mutating a ref mid-render; getters
+  // only run from handlers, effects or promise continuations, all after this
+  // effect applies, so none reads a stale ref.
   const cacheRef = useRef(cache);
   useEffect(() => {
     cacheRef.current = cache;
   }, [cache]);
 
   // Read-time corrections live in utils/gameDataReadBoundary.ts.
-  //
-  // `target` was added to MoveData after `flags`, and `meta` after `target` -
-  // an entry cached before either addition (still valid for 30 days) is
-  // missing that field despite the type now claiming it's required. Treating
-  // that as a cache miss (rather than silently falling back to a wrong/
-  // unknown target category, or no status/flinch/crit data for the Battle
-  // Logger's status-infliction chip) forces one live re-fetch, which then
-  // self-heals the cache entry going forward - same self-healing philosophy
-  // as the read-boundary overrides, just for fields PokeAPI itself supplies instead
-  // of a hand-authored correction table.
-  const getCachedMove = useCallback(
-    (moveName: string, regulation: RegulationId): MoveData | null => {
-      const move = readCacheEntry(cacheRef.current?.moves, normalizeNameForAPI(moveName));
-      if (!move || !move.target || !move.meta) return null;
-      return applyMoveReadBoundary(move, regulation);
-    },
-    [],
-  );
+  const { getCachedMove, getMoveData } = useGameDataMoves({
+    cacheRef,
+    setCache,
+    setIsLoading,
+    setError,
+  });
 
   const { getItems, getItemData, getCachedItem } = useGameDataItems({
     cache,
@@ -113,7 +91,7 @@ export function useGameData(): UseGameDataReturn {
       // hasChampionsMoveData was added 2026-07-19 - an entry cached before that
       // (still valid for 30 days) predates the field despite the type now
       // claiming it's required. Same self-healing treatment as getCachedMove's
-      // target/meta check above: treat it as a cache miss so users get the
+      // target/meta check (useGameDataMoves.ts): treat it as a cache miss so users get the
       // corrected trust-PokeAPI-first behavior on next fetch rather than
       // silently defaulting to "apply the hand table" for up to 30 days.
       //
@@ -128,38 +106,6 @@ export function useGameData(): UseGameDataReturn {
       return applyMovepoolChangesIfNeeded(learnset, regulation);
     },
     [],
-  );
-
-  const effectChanceRefetched = useRef(new Set<string>());
-
-  const getMoveData = useCallback(
-    async (moveName: string, regulation: RegulationId): Promise<MoveData | null> => {
-      // An entry cached before effectChance was stored still renders (the
-      // calc's cache-only getCachedMove path relies on that), but this async
-      // path re-fetches it once per session so its chance text gains the
-      // number, keeping the old entry if that fetch fails. The attempted-set
-      // stops an offline user re-firing that fetch on every picker open;
-      // a failure isn't written back, so the next session tries again.
-      const cached = getCachedMove(moveName, regulation);
-      const normalizedName = normalizeNameForAPI(moveName);
-      if (cached) {
-        if (!isMissingEffectChance(cached) || effectChanceRefetched.current.has(normalizedName)) {
-          return cached;
-        }
-        effectChanceRefetched.current.add(normalizedName);
-      }
-      const fresh = await runCachedFetch(
-        setCache,
-        setIsLoading,
-        setError,
-        'moves',
-        normalizedName,
-        () => fetchMoveData(normalizedName),
-        `Failed to fetch move "${moveName}"`,
-      );
-      return fresh ? applyMoveReadBoundary(fresh, regulation) : cached;
-    },
-    [getCachedMove, setCache],
   );
 
   const getAbilityData = useCallback(

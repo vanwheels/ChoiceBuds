@@ -26,7 +26,7 @@
  *     above wherever the two would conflict, but still useful for entries
  *     Showdown's mod doesn't cover in a directly-portable form (e.g. the
  *     hand-written descriptions below).
- * Applied at the READ boundary (utils/gameDataReadBoundary.ts, from useGameData.ts's getCachedMove/getMoveData),
+ * Applied at the READ boundary (utils/gameDataReadBoundary.ts, from useGameDataMoves.ts's getCachedMove/getMoveData),
  * not at fetch time - so it's self-healing against move data already sitting
  * in a user's 30-day game-data-cache.json, and any future correction here
  * takes effect immediately with no cache-version bump needed.

@@ -63,14 +63,14 @@ export interface MoveData {
   // ailment/flinch/crit-rate data. `ailment` is PokeAPI's raw ailment slug
   // (e.g. "paralysis", "none") - see config/statusConditions.ts's
   // mapAilmentToStatus for how this gets narrowed to our own StatusCondition
-  // type. Added after `target` - see useGameData.ts's getCachedMove for how
+  // type. Added after `target` - see useGameDataMoves.ts's getCachedMove for how
   // a pre-existing cache entry missing this field is treated as a miss.
   meta?: { ailment: string; ailmentChance: number; flinchChance: number; critRate: number };
   // PokeAPI's top-level `effect_chance` (null when the move has no chance
   // roll). Its English short_effect text dropped the percentage ("Has a
   // chance to ..."), so utils/moveEffectChance.ts fills it back in at read
   // time. Undefined on entries cached before the field existed - those still
-  // render, just without the number, until useGameData.ts's getMoveData
+  // render, just without the number, until useGameDataMoves.ts's getMoveData
   // re-fetches them (at most once per session).
   effectChance?: number | null;
   cachedAt: number; // Unix timestamp
