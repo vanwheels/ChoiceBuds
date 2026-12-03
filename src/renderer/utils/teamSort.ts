@@ -32,3 +32,26 @@ export function sortTeams(teams: Team[]): Team[] {
     return 0;
   });
 }
+
+/**
+ * Sorts teams for the calc's "Load from Team" picker: the calc's current
+ * regulation first, then every other regulation newest-first (in an M-D
+ * calc: M-D, M-C, M-B, M-A; in an M-B calc: M-B, M-D, M-C, M-A), then
+ * unknown formats last, and alphabetical by name (case-insensitive) within
+ * each group. Ignores `favorite`/`sortOrder` on purpose: the picker is a
+ * lookup list, not the user's curated Teams page order. Returns a new array.
+ */
+export function sortTeamsForCalc(teams: Team[], currentRegulation: string): Team[] {
+  // Unknown formats get regulationRank's past-the-end index, which would
+  // invert to -1 and tie with the current group, so they're ranked last here.
+  const groupRank = (format: string): number => {
+    if (format === currentRegulation) return -1;
+    const rank = regulationRank(format);
+    return rank === REGULATION_ORDER.length ? rank : REGULATION_ORDER.length - 1 - rank;
+  };
+  return [...teams].sort((a, b) => {
+    const groupDiff = groupRank(a.format) - groupRank(b.format);
+    if (groupDiff !== 0) return groupDiff;
+    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+  });
+}

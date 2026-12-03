@@ -91,6 +91,7 @@ import { enrichPokemonWithAPI } from '../../services/pokeapi';
 import { formatShowdownText } from '../../services/parser';
 import { applyUsageWeighting, type UsageRankedCandidate } from '../../utils/liveCalcUsageWeighting';
 import { normalizeSlug } from '../../utils/pokemonRules';
+import { sortTeamsForCalc } from '../../utils/teamSort';
 import SaveToLibraryDialog from '../SaveToLibraryDialog';
 import CalcTeamTray from './CalcTeamTray';
 import CalcOpponentTray from './CalcOpponentTray';
@@ -467,7 +468,7 @@ export default function CalcPokemonPanel({
           entirely rather than offering a second, conflicting source. */}
       {!opponentRoster && (
         <CalcTeamTray
-          teams={teams}
+          teams={sortTeamsForCalc(teams, regulation)}
           preferredTeamId={preferredTeamId}
           currentSpecies={state.species}
           resolveSprite={resolveSprite}

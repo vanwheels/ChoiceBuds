@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { sortTeams } from './teamSort';
+import { sortTeams, sortTeamsForCalc } from './teamSort';
 import type { Team } from '../types/pokemon';
 
 function makeTeam(overrides: Partial<Team> = {}): Team {
@@ -111,5 +111,67 @@ describe('sortTeams', () => {
     ];
 
     expect(sortTeams(teams).map((t) => t.id)).toEqual(['a', 'b', 'c']);
+  });
+});
+
+describe('sortTeamsForCalc', () => {
+  const ids = (teams: Team[]) => teams.map((t) => t.id);
+
+  it('puts the current regulation first, then the rest newest-first', () => {
+    const teams = [
+      makeTeam({ id: 'a', format: 'Reg M-A' }),
+      makeTeam({ id: 'c', format: 'Reg M-C' }),
+      makeTeam({ id: 'd', format: 'Reg M-D' }),
+      makeTeam({ id: 'b', format: 'Reg M-B' }),
+    ];
+
+    expect(ids(sortTeamsForCalc(teams, 'Reg M-D'))).toEqual(['d', 'c', 'b', 'a']);
+    expect(ids(sortTeamsForCalc(teams, 'Reg M-B'))).toEqual(['b', 'd', 'c', 'a']);
+  });
+
+  it('sorts alphabetically within each regulation group, ignoring case', () => {
+    const teams = [
+      makeTeam({ id: 'c-zeta', format: 'Reg M-C', name: 'Zeta' }),
+      makeTeam({ id: 'd-rain', format: 'Reg M-D', name: 'rain' }),
+      makeTeam({ id: 'c-alpha', format: 'Reg M-C', name: 'Alpha' }),
+      makeTeam({ id: 'd-Bulky', format: 'Reg M-D', name: 'Bulky' }),
+      makeTeam({ id: 'd-trick', format: 'Reg M-D', name: 'Trick Room' }),
+    ];
+
+    expect(ids(sortTeamsForCalc(teams, 'Reg M-D'))).toEqual([
+      'd-Bulky',
+      'd-rain',
+      'd-trick',
+      'c-alpha',
+      'c-zeta',
+    ]);
+  });
+
+  it('ignores favorite and sortOrder', () => {
+    const teams = [
+      makeTeam({ id: 'b', format: 'Reg M-D', name: 'B', favorite: true, sortOrder: 0 }),
+      makeTeam({ id: 'old', format: 'Reg M-A', name: 'A', favorite: true }),
+      makeTeam({ id: 'a', format: 'Reg M-D', name: 'A', sortOrder: 5 }),
+    ];
+
+    expect(ids(sortTeamsForCalc(teams, 'Reg M-D'))).toEqual(['a', 'b', 'old']);
+  });
+
+  it('puts teams with an unknown format last', () => {
+    const teams = [
+      makeTeam({ id: 'x', format: 'Reg Z' as Team['format'] }),
+      makeTeam({ id: 'a', format: 'Reg M-A' }),
+    ];
+
+    expect(ids(sortTeamsForCalc(teams, 'Reg M-D'))).toEqual(['a', 'x']);
+  });
+
+  it('does not mutate the input', () => {
+    const teams = [
+      makeTeam({ id: 'a', format: 'Reg M-A' }),
+      makeTeam({ id: 'd', format: 'Reg M-D' }),
+    ];
+    sortTeamsForCalc(teams, 'Reg M-D');
+    expect(ids(teams)).toEqual(['a', 'd']);
   });
 });
