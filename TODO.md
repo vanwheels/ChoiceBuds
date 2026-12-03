@@ -3,7 +3,16 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Unscheduled
+## Current Milestone: Calc Type Override & Form Fixes
+
+Done when:
+- Bare `aegislash` is gone from the M-A roster table while it and both
+  formes stay legal, and in the calc Meowstic and Meowstic-F each get a Mega
+  toggle for only their own Mega.
+- `CalcPokemonPanel.tsx` and `CalcPokemonPanelFields.tsx` are each under
+  300 lines with no visible change.
+- A calc type override changes damage and a species change clears it (in
+  the repo, checked in the app).
 
 - **[Aegislash Roster Duplicate] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
@@ -11,7 +20,8 @@ highest-to-lowest priority within each section.
   `'aegislash'` beside `-blade`/`-shield`, though
   `SHOWDOWN_FORM_TO_POKEAPI_SLUG` already maps the bare name to
   `aegislash-shield` before the legality check. Drop the bare row.
-  Done check: a pokemonRules test keeps "aegislash" and both formes legal.
+  Done check: a test in a new file (`pokemonRules.test.ts` is already 313
+  lines) keeps "aegislash" and both formes legal.
   Manual verification: no · Review: no
 
 - **[Meowstic Calc Mega Toggle] — Leg 1** *(Last touched: 2026-12-03 ·
@@ -29,41 +39,6 @@ highest-to-lowest priority within each section.
   and `CalcPokemonPanelFields.tsx` is 352. Split both by concern before the
   next leg that adds to either.
   Done check: both under 300 with no visible change; suite passes.
-  Manual verification: yes · Review: yes (refactor)
-
-- **[RecordMatchForm Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `components/battlelog/RecordMatchForm.tsx` is 696 lines, past the 500-line hard cap. Split it by concern
-  (module-level helpers and sub-components out of the page body).
-  Done check: under 300 with no visible change; suite passes.
-  Manual verification: yes · Review: yes (refactor)
-
-- **[BoxPage Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `components/BoxPage.tsx` is 540 lines, past the 500-line hard cap. Split it by concern
-  (module-level helpers and sub-components out of the page body).
-  Done check: under 300 with no visible change; suite passes.
-  Manual verification: yes · Review: yes (refactor)
-
-- **[AddPokemonStatTable Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `components/AddPokemonStatTable.tsx` is 527 lines, past the 500-line hard cap. Split it by concern
-  (module-level helpers and sub-components out of the page body).
-  Done check: under 300 with no visible change; suite passes.
-  Manual verification: yes · Review: yes (refactor)
-
-- **[EditOverlays Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `components/EditOverlays.tsx` is 515 lines, past the 500-line hard cap. Split it by concern
-  (module-level helpers and sub-components out of the page body).
-  Done check: under 300 with no visible change; suite passes.
-  Manual verification: yes · Review: yes (refactor)
-
-- **[SpeedTiersPage Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `components/speedtiers/SpeedTiersPage.tsx` is 513 lines, past the 500-line hard cap. Split it by concern
-  (module-level helpers and sub-components out of the page body).
-  Done check: under 300 with no visible change; suite passes.
   Manual verification: yes · Review: yes (refactor)
 
 - **[Calc Type Override] — Leg 2** *(Last touched: 2026-12-03 ·
@@ -88,6 +63,8 @@ highest-to-lowest priority within each section.
   Done check: Soaking a Charizard in the calc changes Thunderbolt/Earthquake
   damage and a species change resets it. Manual verification: yes ·
   Review: no
+
+## Unscheduled
 
 - **[Click-Outside Dismiss] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
@@ -148,6 +125,51 @@ highest-to-lowest priority within each section.
   Manual verification: no · Review: no
 
 ## Future Milestones (unscheduled)
+
+### Oversized File Splits
+
+- **[RecordMatchForm Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `components/battlelog/RecordMatchForm.tsx` is 696 lines, past the 500-line hard cap. Split it by concern
+  (module-level helpers and sub-components out of the page body).
+  Done check: under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[BoxPage Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `components/BoxPage.tsx` is 540 lines, past the 500-line hard cap. Split it by concern
+  (module-level helpers and sub-components out of the page body).
+  Done check: under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[AddPokemonStatTable Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `components/AddPokemonStatTable.tsx` is 527 lines, past the 500-line hard cap. Split it by concern
+  (module-level helpers and sub-components out of the page body).
+  Done check: under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[EditOverlays Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `components/EditOverlays.tsx` is 515 lines, past the 500-line hard cap. Split it by concern
+  (module-level helpers and sub-components out of the page body).
+  Done check: under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[SpeedTiersPage Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `components/speedtiers/SpeedTiersPage.tsx` is 513 lines, past the 500-line hard cap. Split it by concern
+  (module-level helpers and sub-components out of the page body).
+  Done check: under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[Hook Test Files Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `hooks/useSavedPokemon.test.ts` (624), `hooks/useTeams.test.ts` (620) and
+  `hooks/useGameData.test.ts` (603) are past the 500-line hard cap. Split
+  each by the behavior area its describe blocks cover.
+  Done check: each resulting file under 300, same test count; suite passes.
+  Manual verification: no · Review: no
 
 ### Standalone
 
