@@ -2,7 +2,7 @@
  * Test suite for the pure damage-calc engine - the Champions Damage
  * Calculator's state factories, boost/stat-multiplier math, and the actual
  * @smogon/calc invocation, exercised directly rather than through
- * useDamageCalc.ts's React state. Generations.get(9) (same call the hook
+ * useCalcState.ts's React state. Generations.get(9) (same call the hook
  * makes) gives a real Gen 9 data object synchronously in a plain Vitest
  * test - no mocking needed since this module is already pure and
  * side-effect-free (see damageCalcEngine.ts's header). Private helpers

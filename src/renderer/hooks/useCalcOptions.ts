@@ -44,7 +44,7 @@ export function useCalcOptions(regulationId: RegulationId): CalcOptions {
   );
   const moveOptions = useMemo(() => [...gen.moves].map((m) => m.name).sort(), [gen]);
   // The selected regulation's Champions pool; names are @smogon/calc's own
-  // spelling (asserted in useDamageCalc.test.ts) so a pick always resolves.
+  // spelling (asserted in useDamageCalc.options.test.ts) so a pick always resolves.
   const itemOptions = useMemo(() => [...getLegalItems(regulationId)].sort(), [regulationId]);
   // Full mainline list, kept for the later "All" section (Calc Item Picker Leg 5).
   const allItemOptions = useMemo(() => [...gen.items].map((i) => i.name).sort(), [gen]);

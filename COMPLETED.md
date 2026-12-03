@@ -158,6 +158,13 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
 
+## [useDamageCalc Split] — Leg 1 (2026-12-03)
+
+Moved the calc's Pokémon/field state, setters and auto weather/terrain write into `useCalcState.ts`
+(`useDamageCalc.ts` 282 → 212 lines) and split the 581-line test file into state, options, stats and
+results files with all 41 tests unchanged; `/leg-review` found only stale comments, fixed in the
+close-out commit. See commit 8e3637d08e1c734d0ca3b49ed0ecb0d498ca2a7b.
+
 ## [Tauros-Paldea Slug Table] — Leg 1 (2026-12-03)
 
 Moved the "-breed"-less Paldean Tauros names out of `pokeapi.ts`'s private `formMappings` (and its

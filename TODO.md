@@ -27,15 +27,6 @@ Done when:
   Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
-- **[useDamageCalc Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `hooks/useDamageCalc.ts` (282 lines) would pass 300 with the reset and
-  Flash Fire state, and `useDamageCalc.test.ts` is 581 lines. Split the
-  tests by concern and extract a cohesive piece of the hook (e.g. state
-  defaults/setters) so later legs have room.
-  Done check: both files under 300; suite passes with no test changed in
-  substance. Manual verification: no · Review: yes (refactor)
-
 - **[Calc Resets and Flash Fire] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   Hook side only. Add Clear All, Field-reset and boost-reset actions to the
