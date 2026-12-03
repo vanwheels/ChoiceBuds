@@ -5,9 +5,9 @@
  * useCalcState.ts's React state. Generations.get(9) (same call the hook
  * makes) gives a real Gen 9 data object synchronously in a plain Vitest
  * test - no mocking needed since this module is already pure and
- * side-effect-free (see damageCalcEngine.ts's header). Private helpers
- * (buildPokemon, boostMultiplier, etc.) are covered indirectly through the
- * exported entry points below rather than exported just for testing.
+ * side-effect-free (see damageCalcEngine.ts's header). Lower-level pieces
+ * (buildPokemon, boostMultiplier, the result-entry builders) are covered
+ * indirectly through the entry points below rather than tested one by one.
  */
 
 import { describe, expect, it } from 'vitest';

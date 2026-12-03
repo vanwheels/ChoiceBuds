@@ -8,7 +8,7 @@
  * speedTierList.ts + components/speedtiers/*).
  *
  * `@smogon/calc`'s own `Pokemon.rawStats` (what championsStats.ts/
- * damageCalcEngine.ts::computeBoostedStats reads) is base+nature+SP+IV only
+ * damageCalcStats.ts::computeBoostedStats reads) is base+nature+SP+IV only
  * - no item or Tailwind. The real speed-modifier chain (weather-boosting
  * abilities, Choice Scarf/Iron Ball, Tailwind, paralysis, gen-dependent
  * rounding) lives in `getFinalSpeed()` (dist/mechanics/util.js, typed in
@@ -162,7 +162,7 @@ function finalSpeed(
  * A roster Pokemon's real, field-modified effective Speed - its own SPs/
  * nature/item/ability plus the given field context. Null on an
  * unresolvable species/nature/item, same graceful-failure shape as
- * damageCalcEngine.ts::computeBoostedStats.
+ * damageCalcStats.ts::computeBoostedStats.
  */
 export function computeTeamSpeed(
   gen: Generation,

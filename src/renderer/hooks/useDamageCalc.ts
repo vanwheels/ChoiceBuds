@@ -20,8 +20,9 @@
  * free-form sandbox - nothing here validates a moveset against a species.
  *
  * The actual calc engine (state factories, boost/stat-multiplier math,
- * buildPokemon/computeSideResults) lives in utils/damageCalcEngine.ts, kept
- * pure and React-free so it's independently unit-testable; the option lists
+ * buildPokemon/computeSideResults) lives behind utils/damageCalcEngine.ts
+ * (split across damageCalcState/Entries/Stats.ts), kept pure and React-free
+ * so it's independently unit-testable; the option lists
  * live in useCalcOptions.ts, the editable Pokemon/field state and its setters
  * in useCalcState.ts, and each side's derived stats in useCalcSideStats.ts -
  * this file owns the regulation and result selection, derives results, and
