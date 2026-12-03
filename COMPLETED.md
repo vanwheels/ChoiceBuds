@@ -162,6 +162,13 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since it shares a
   date with the README Media & Refresh archive above)
 
+## [Meowstic Calc Mega Toggle] — Leg 1 (2026-12-03)
+
+`getOwnCalcMegaSlugs` now derives @smogon/calc's gendered Mega names (`meowstic-m-mega`,
+`meowstic-f-mega`) from `FEMALE_MEGA_SPECIES`, so each Meowstic gender gets a Calc Mega toggle for
+only its own Mega; a calcFormes test covers both sides of the toggle. See commit
+f482fd0e1261df341cd86085df646d279420d6f4.
+
 ## [Aegislash Roster Duplicate] — Leg 1 (2026-12-03)
 
 Dropped the bare `'aegislash'` row from `REG_MA_SPECIES`; the bare name still resolves to
