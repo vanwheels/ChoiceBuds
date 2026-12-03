@@ -14,6 +14,15 @@ highest-to-lowest priority within each section.
   Done check: full suite passes with the default in place.
   Manual verification: no · Review: no
 
+- **[Test Array.at Lib Mismatch] — Leg 1** *(Last touched: 2026-12-02 ·
+  Re-checks: 0)*
+  The IDE flags `.at()` in `championsRegMdMovepools.test.ts:44` because
+  `tsconfig.json`'s `lib` stops at ES2020, yet `npm run type-check` passes,
+  which suggests test files sit outside the type-checked set. Confirm why,
+  then either add `ES2022.Array` to `lib` or swap the call, so the IDE and
+  `tsc` agree. Done check: no IDE diagnostic and type-check still passes.
+  Manual verification: no · Review: no
+
 - **[Cached Move Backfill Retry Cap] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   `getCachedMove` in `hooks/useGameData.ts` treats an entry missing
