@@ -154,6 +154,15 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D archives above)
 
+## [README Refresh] — Leg 1 (2026-12-02)
+
+Restructured `README.md` to the public README shape (badges, Try it /
+Download, Features, For developers, then the unchanged Credits section, AI and
+not-affiliated lines, license) and added an MIT `LICENSE` matching
+`package.json`. Vanny checked the README as rendered on GitHub and approved it:
+badges, section order, Features wording, and LICENSE detected as MIT. See
+commit bb87c2b5b2b87fd5ca81d056592ed4dd3d40632a.
+
 ## [Screenshot & GIF Script] — Leg 1 (2026-10-31)
 
 Added `npm run media` (`scripts/media.mjs`) and a fixed, invented Reg M-A demo

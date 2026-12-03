@@ -12,18 +12,8 @@ Done when:
   Download, captioned screenshots, and the Credits section intact.
 - A `LICENSE` file matching `package.json`'s MIT declaration exists.
 
-`[Screenshot & GIF Script] — Leg 1` shipped before the 2026-11-24 deferral.
-
-- **[README Refresh] — Leg 1** *(Last touched: 2026-12-02 · Re-checks: 0)*
-  Restructure `README.md` to the `rules/docs.md` README shape, without media:
-  name, pitch and CI/version badges; Try it / Download (web link first, then
-  installers); user-voice Features matching the changelog; For developers
-  (setup, link to ARCHITECTURE.md); then Credits and data sources (the existing
-  long section), the AI-involvement and not-affiliated lines, and the license.
-  Add the missing `LICENSE` file (MIT, per `package.json`).
-  Done check: README renders on GitHub with all sections present; `LICENSE`
-  is MIT and matches `package.json`.
-  Manual verification: yes · Review: no
+`[Screenshot & GIF Script] — Leg 1` shipped before the 2026-11-24 deferral;
+`[README Refresh] — Leg 1` shipped 2026-12-02.
 
 - **[Screenshot & GIF Script] — Leg 2** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
