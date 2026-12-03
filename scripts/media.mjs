@@ -21,6 +21,9 @@ import {
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 375, height: 812 };
+// TeamCardRosterGrid only lays the six Pokémon out in one row once its
+// container reaches 1220px, which DESKTOP's width leaves it just short of.
+const WIDE = { width: 1600, height: 900 };
 
 /**
  * Screens to capture. `tab` is the sidebar label to click first (null =
@@ -28,7 +31,7 @@ const PHONE = { width: 375, height: 812 };
  * height, for screens whose point is below the fold.
  */
 const SHOTS = [
-  { name: 'teams.png', viewport: DESKTOP, tab: null, fitHeight: true },
+  { name: 'teams.png', viewport: WIDE, tab: null, fitHeight: true },
   { name: 'type-matchup.png', viewport: DESKTOP, tab: 'Type Matchup' },
   { name: 'speed-tiers.png', viewport: DESKTOP, tab: 'Speed Tiers' },
   { name: 'teams-mobile.png', viewport: PHONE, tab: null, mobile: true },
@@ -45,6 +48,29 @@ async function fitViewportToContent(page, width) {
   );
   await page.setViewportSize({ width, height });
   await page.waitForLoadState('networkidle');
+}
+
+/**
+ * Waits until all 24 move bubbles show their type color. Expanding fires
+ * hundreds of movepool requests, and each equipped move's bubble keeps
+ * MoveBubbleGrid's NEUTRAL_THEME until its own data lands, which can be after
+ * networkidle. Checked last, right before the screenshot: checked any
+ * earlier, the bubbles were seen colored and still captured gray. Counting
+ * the bubbles first stops the check passing before any have rendered, and
+ * the text class tells neutral apart from Dark-type moves (same bg-zinc-800).
+ */
+async function waitForMoveColors(page) {
+  await page.waitForFunction(
+    () => {
+      const bubbles = document.querySelectorAll('[data-pokemon-card] .cursor-grab');
+      const neutral = document.querySelectorAll(
+        '[data-pokemon-card] .cursor-grab.bg-zinc-800.text-zinc-400',
+      );
+      return bubbles.length === 24 && neutral.length === 0;
+    },
+    null,
+    { timeout: 30000 },
+  );
 }
 
 async function capture(browser, shot) {
@@ -65,6 +91,7 @@ async function capture(browser, shot) {
   await page.waitForLoadState('networkidle');
   await page.evaluate(() => document.fonts.ready);
   if (shot.fitHeight) await fitViewportToContent(page, shot.viewport.width);
+  if (!shot.mobile && !shot.tab) await waitForMoveColors(page);
   await page.screenshot({ path: path.join(OUT_DIR, shot.name) });
   console.log(`wrote docs/media/${shot.name}`);
   await context.close();
