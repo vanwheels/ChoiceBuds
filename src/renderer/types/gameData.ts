@@ -70,7 +70,8 @@ export interface MoveData {
   // roll). Its English short_effect text dropped the percentage ("Has a
   // chance to ..."), so utils/moveEffectChance.ts fills it back in at read
   // time. Undefined on entries cached before the field existed - those still
-  // render, just without the number; see useGameData.ts's getMoveData.
+  // render, just without the number, until useGameData.ts's getMoveData
+  // re-fetches them (at most once per session).
   effectChance?: number | null;
   cachedAt: number; // Unix timestamp
   expiresAt: number; // Unix timestamp

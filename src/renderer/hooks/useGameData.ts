@@ -130,15 +130,24 @@ export function useGameData(): UseGameDataReturn {
     [],
   );
 
+  const effectChanceRefetched = useRef(new Set<string>());
+
   const getMoveData = useCallback(
     async (moveName: string, regulation: RegulationId): Promise<MoveData | null> => {
       // An entry cached before effectChance was stored still renders (the
       // calc's cache-only getCachedMove path relies on that), but this async
-      // path re-fetches it once so its chance text gains the number, keeping
-      // the old entry if that fetch fails.
+      // path re-fetches it once per session so its chance text gains the
+      // number, keeping the old entry if that fetch fails. The attempted-set
+      // stops an offline user re-firing that fetch on every picker open;
+      // a failure isn't written back, so the next session tries again.
       const cached = getCachedMove(moveName, regulation);
-      if (cached && !isMissingEffectChance(cached)) return cached;
       const normalizedName = normalizeNameForAPI(moveName);
+      if (cached) {
+        if (!isMissingEffectChance(cached) || effectChanceRefetched.current.has(normalizedName)) {
+          return cached;
+        }
+        effectChanceRefetched.current.add(normalizedName);
+      }
       const fresh = await runCachedFetch(
         setCache,
         setIsLoading,

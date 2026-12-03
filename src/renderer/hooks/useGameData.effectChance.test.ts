@@ -84,6 +84,32 @@ describe('effectChance on legacy move cache entries', () => {
     consoleErrorSpy.mockRestore();
   });
 
+  it('getMoveData tries a failed re-fetch only once per session', async () => {
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const result = await renderWithMoves({ thunderbolt: makeMove() });
+    vi.mocked(fetchMoveData).mockClear();
+    vi.mocked(fetchMoveData).mockRejectedValueOnce(new Error('network down'));
+
+    await result.current.getMoveData('thunderbolt', 'REG-MC');
+    const second = await result.current.getMoveData('thunderbolt', 'REG-MC');
+    expect(fetchMoveData).toHaveBeenCalledTimes(1);
+    expect(second?.description).toBe('Has a chance to paralyze the target.');
+    consoleErrorSpy.mockRestore();
+  });
+
+  it('getMoveData does not re-fetch again after a successful refresh', async () => {
+    const result = await renderWithMoves({ thunderbolt: makeMove() });
+    vi.mocked(fetchMoveData).mockClear();
+    vi.mocked(fetchMoveData).mockResolvedValueOnce(makeMove({ effectChance: 10 }));
+
+    await result.current.getMoveData('thunderbolt', 'REG-MC');
+    await waitFor(() =>
+      expect(result.current.getCachedMove('thunderbolt', 'REG-MC')?.effectChance).toBe(10),
+    );
+    await result.current.getMoveData('thunderbolt', 'REG-MC');
+    expect(fetchMoveData).toHaveBeenCalledTimes(1);
+  });
+
   it('getMoveData does not re-fetch a legacy entry with no chance clause', async () => {
     const result = await renderWithMoves({
       tackle: makeMove({ name: 'tackle', description: 'Inflicts regular damage.' }),
