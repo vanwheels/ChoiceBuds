@@ -15,15 +15,6 @@ Done when:
   in-battle state changes while team-building forms (Rotom, Tauros-Paldea,
   Indeedee, Basculegion and those four) are separately searchable.
 
-- **[Network-Free Test Setup] — Leg 1** *(Last touched: 2026-12-02 ·
-  Re-checks: 0)*
-  The shared test setup (`src/renderer/test/setupElectronMock.ts`) leaves
-  global `fetch` live, so a new test on an uncached PokeAPI path silently
-  hits the network (the Reg M-D Follow-ups flake). Make `fetch` reject by
-  default there, letting the four service tests that stub it opt back in.
-  Done check: full suite passes with the default in place.
-  Manual verification: no · Review: no
-
 - **[Test Array.at Lib Mismatch] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   The IDE flags `.at()` in `championsRegMdMovepools.test.ts:44` because

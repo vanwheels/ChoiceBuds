@@ -37,7 +37,8 @@ in the OS userData directory (no database).
   `vite.config.ts` because the Electron/Tailwind plugins there don't apply
   to unit tests. `setupFiles` stubs `window.electron`
   (`src/renderer/test/setupElectronMock.ts`) with `vi.fn()` mocks, since
-  jsdom has no Electron main process. Hooks are tested with
+  jsdom has no Electron main process, and makes global `fetch` reject
+  (opt in per test with `vi.stubGlobal('fetch', ...)`). Hooks are tested with
   `@testing-library/react`'s `renderHook`/`act`. `deploy-web.yml` runs it
   before every web deploy. Run it from an uppercase `D:\` working
   directory: from a lowercase `d:` cwd every suite fails with "Vitest

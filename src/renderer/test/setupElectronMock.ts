@@ -23,9 +23,31 @@
  * dangling timer from test N now fires against test N+1's fresh mock
  * instead, inflating its call count. Explicit cleanup avoids relying on
  * `vitest.config.ts`'s `test.globals` (not set) to auto-register it.
+ *
+ * Global `fetch` rejects by default: a test that reaches an uncached
+ * PokeAPI (or any other) path would otherwise hit the real network and
+ * pass or flake depending on connectivity. Tests that exercise network
+ * code opt in with `vi.stubGlobal('fetch', ...)`. It's stubbed at load
+ * time (covers `beforeAll`/module-level calls) and again before each test,
+ * because those tests' `vi.unstubAllGlobals()` restores the real fetch.
  */
 import { beforeEach, afterEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
+
+function blockNetwork(): void {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((input: RequestInfo | URL) =>
+      Promise.reject(
+        new Error(
+          `network access is disabled in tests (fetch ${String(input)}); stub it with vi.stubGlobal('fetch', ...)`,
+        ),
+      ),
+    ),
+  );
+}
+
+blockNetwork();
 
 function createElectronMock() {
   return {
@@ -53,6 +75,7 @@ function createElectronMock() {
 }
 
 beforeEach(() => {
+  blockNetwork();
   window.electron = createElectronMock() as unknown as typeof window.electron;
 });
 
