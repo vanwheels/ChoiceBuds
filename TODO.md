@@ -15,17 +15,6 @@ Done when:
 `[Screenshot & GIF Script] — Leg 1` shipped before the 2026-11-24 deferral;
 `[README Refresh] — Leg 1` shipped 2026-12-02.
 
-- **[Demo Team Replacement] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  The invented demo team in `scripts/media/demoData.mjs` reads as
-  AI-generated: "Rain Goodstuffs" has no rain setter, and the six species
-  were never checked for Champions legality. Replace its roster and name with
-  a real-looking team, then rerun `npm run media`. Must land before
-  `[README Refresh] — Leg 2` puts the media on the README. Built with Vanny's
-  "Pod Sand" team and committed; awaiting Vanny's check of `docs/media/`.
-  Done check: Vanny approves the regenerated `docs/media/`.
-  Manual verification: yes · Review: no
-
 - **[Screenshot & GIF Script] — Leg 3** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*
   Add a step to CLAUDE.md's GitHub Releases sequence: run `npm run media`

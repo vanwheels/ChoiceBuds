@@ -154,6 +154,14 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D archives above)
 
+## [Demo Team Replacement] — Leg 1 (2026-12-03)
+
+Replaced the invented "Rain Goodstuffs" demo team with Vanny's own "Pod Sand"
+team, frozen from a real import by `scripts/media/freezeDemoTeam.mjs`;
+`teams.png` now shows all six Pokémon in one row with every move colored.
+Vanny checked all six `docs/media/` files. See commit
+9d6f409d7cf7339386ff381b0bda3508d1b80aaa.
+
 ## [Screenshot & GIF Script] — Leg 2 (2026-12-03)
 
 `npm run media` now records `team-import.gif` and `speed-tiers-trick-room.gif`
