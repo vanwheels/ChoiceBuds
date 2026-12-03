@@ -2,14 +2,21 @@
 
 Deep-dive split out of `ARCHITECTURE.md`; the summary there links here.
 
-`CalcPage.tsx` renders the damage calculator: two `CalcMoveGrid`s (one per
-Pokémon) above a shared `CalcResultPanel`, then a 3-column row
-(`CalcPokemonPanel` | `CalcFieldPanel` | `CalcPokemonPanel`). `useDamageCalc.ts`
+`CalcPage.tsx` renders the damage calculator: `CalcMovesRow` (each side's
+sprite and `CalcMoveGrid`) above a shared `CalcResultPanel`, then a 3-column
+row (`CalcPokemonPanel` | `CalcFieldPanel` | `CalcPokemonPanel`), with
+`CalcRegulationButtons` portalled into the host's header. `useDamageCalc.ts`
 wraps `@smogon/calc`: both Pokémon, the field and their setters live in
 `useCalcState.ts`, picker option lists in `useCalcOptions.ts`, each side's
 derived stats in `useCalcSideStats.ts`, and `useDamageCalc.ts` composes them
 and derives results and selection; `CalcPage.tsx` instantiates
 it (not `App.tsx`) so the engine stays behind the lazy-loaded tab boundary.
+
+- **Battle Log write-back**: `useOpponentEntryLink.ts` holds which opponent
+  entry Pokémon 2 was loaded from and reports only the moves/ability/item
+  that changed off a per-slot baseline, since the Battle Log unions reported
+  moves into the entry. The link clears when the session updater changes or
+  Pokémon 2 is loaded from another source.
 
 - **Result selection**: `useDamageCalc.ts`'s `effectiveSelectedResult` is
   `selectedResult ?? ` a memoized default — once both Pokémon have a species

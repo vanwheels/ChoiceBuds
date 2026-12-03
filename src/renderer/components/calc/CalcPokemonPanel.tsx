@@ -116,7 +116,7 @@ interface CalcPokemonPanelProps {
   preferredTeamId?: string;
   /** The current Battle Log session's live opponent roster, if any (see App.tsx's battleLogSession doc) - only passed to the Pokemon 2 panel, which is reserved for the opponent during a Battle Log session (Leg 4): its presence (even as an empty array) both renders CalcOpponentTray and hides this panel's own CalcTeamTray, since Pokemon 1 already covers the player's side. Undefined on Pokemon 1 and outside a Battle Log session, where this panel behaves exactly as a plain Calc panel always has. */
   opponentRoster?: OpponentPokemonEntry[];
-  /** Reports the id of whichever opponent-roster entry this panel's tray just loaded - only passed to the Pokemon 2 panel (see CalcPage.tsx's linkedEntryId), since Calc's write-back link is scoped to that slot. */
+  /** Reports the id of whichever opponent-roster entry this panel's tray just loaded - only passed to the Pokemon 2 panel (see hooks/useOpponentEntryLink.ts), since Calc's write-back link is scoped to that slot. */
   onLoadOpponentEntry?: (entryId: string) => void;
   savedPokemonState: UseSavedPokemonReturn;
   gameDataState: UseGameDataReturn;

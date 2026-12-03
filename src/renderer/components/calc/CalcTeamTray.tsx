@@ -15,7 +15,7 @@
  * dropdown to the Battle Log session's own selected team, so Pokemon 1 shows
  * that team's sprites immediately rather than an empty "Select a team..."
  * placeholder - synced via the "adjust state during render" pattern (see
- * CalcPage.tsx's linkedEntryId for the same shape) rather than an effect, so
+ * hooks/useOpponentEntryLink.ts's link reset for the same shape) rather than an effect, so
  * a later manual re-selection isn't clobbered on every unrelated render, but
  * a genuinely new preferredTeamId (a different Battle Log session, or Calc
  * opened for the first time this session) still takes effect immediately.

@@ -11,9 +11,9 @@
  * Teams-only session never has to parse/load the calc engine.
  */
 
-import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { useDamageCalc, ALL_REGULATION_IDS } from '../../hooks/useDamageCalc';
+import { useState } from 'react';
+import { useDamageCalc } from '../../hooks/useDamageCalc';
+import { useOpponentEntryLink } from '../../hooks/useOpponentEntryLink';
 import { useVgcPastesCache } from '../../hooks/useVgcPastesCache';
 import { useVgcRealSetsCache } from '../../hooks/useVgcRealSetsCache';
 import { useMegaSpritePrefetch } from '../../hooks/useMegaSprite';
@@ -28,11 +28,11 @@ import type { UseSpeciesRosterReturn } from '../../hooks/useSpeciesRoster';
 import { getRegulationLabel, toRegulationId } from '../../utils/pokemonRules';
 import { teamPokemonToCalcUpdates } from '../../utils/calcTeamImport';
 import CalcPokemonPanel from './CalcPokemonPanel';
-import CalcMoveGrid from './CalcMoveGrid';
-import CalcSideSprite from './CalcSideSprite';
+import CalcMovesRow from './CalcMovesRow';
 import CalcFieldPanel from './CalcFieldPanel';
 import CalcResultPanel from './CalcResultPanel';
 import CalcBoxPanel from './CalcBoxPanel';
+import CalcRegulationButtons from './CalcRegulationButtons';
 
 interface CalcPageProps {
   gameDataState: UseGameDataReturn;
@@ -72,27 +72,10 @@ export default function CalcPage({
   // species sprite preview (utils/calcSpriteResolve.ts) can resolve a Mega
   // forme's sprite without a per-panel fetch.
   useMegaSpritePrefetch();
-  // Which opponent-roster entry (if any) the Pokemon 2 panel's "Load from
-  // Opponent" tray last loaded - set via onLoadOpponentEntry below, and the
-  // target of the write-back effect further down. Reset to null (React's
-  // "adjust state during render" pattern - see docs/investigations/
-  // set-state-in-effect-lint-fix.md for why this project prefers it over a
-  // reset useEffect) whenever onUpdateOpponentEntry's identity changes,
-  // i.e. the Battle Log session boundary itself changes (a session
-  // starting, ending, or being replaced by a different one) - a link must
-  // never survive into an unrelated session.
-  const [linkedEntryId, setLinkedEntryId] = useState<string | null>(null);
-  const [prevOnUpdateOpponentEntry, setPrevOnUpdateOpponentEntry] = useState(
-    () => onUpdateOpponentEntry,
-  );
-  if (onUpdateOpponentEntry !== prevOnUpdateOpponentEntry) {
-    setPrevOnUpdateOpponentEntry(() => onUpdateOpponentEntry);
-    setLinkedEntryId(null);
-  }
   // Computed inside each side's CalcPokemonPanel (that's where the fetched
   // ChampionsUsageEntry lives) and lifted up here purely to reach the move
-  // grids above, which CalcPage renders as CalcPokemonPanel's siblings, not
-  // its children - see CalcPokemonPanel.tsx's header comment.
+  // grids in CalcMovesRow, a sibling of CalcPokemonPanel rather than its
+  // child - see CalcPokemonPanel.tsx's header comment.
   const [pokemon1MovePercentByName, setPokemon1MovePercentByName] = useState<
     Record<string, number>
   >({});
@@ -118,14 +101,11 @@ export default function CalcPage({
     pokemon2,
     setPokemon1,
     setPokemon2,
-    setPokemon1Move,
-    setPokemon2Move,
     field,
     setField,
     setPokemon1Side,
     setPokemon2Side,
     speciesOptions,
-    moveOptions,
     pokemon1MoveOptions,
     pokemon2MoveOptions,
     pokemon1Legal,
@@ -133,7 +113,6 @@ export default function CalcPage({
     itemOptions,
     abilityOptions,
     natureOptions,
-    getMoveType,
     pokemon1Formes,
     pokemon2Formes,
     pokemon1BaseStats,
@@ -144,145 +123,32 @@ export default function CalcPage({
     pokemon2NatureEffect,
     pokemon1Speed,
     pokemon2Speed,
-    p1Results,
-    p2Results,
-    setSelectedResult,
-    effectiveSelectedResult,
     selectedEntry,
   } = calcState;
 
-  // Write-back to the linked opponent entry (Regular Calc Battle Log
-  // Integration Leg 2/3) - reports pokemon2's moves/ability/item whenever
-  // any of them actually change, but only once the Pokemon 2 panel's own
-  // "Load from Opponent" tray has set linkedEntryId (and only while a
-  // Battle Log session is actually open, i.e. onUpdateOpponentEntry is set).
-  //
-  // linkBaselineRef tracks the per-field values as of the link's own start
-  // (or its last reported update) and only ever reports what has actually
-  // moved off that baseline - never a full snapshot of all three (or of all
-  // 4 move slots) every time any one of them changes. That distinction
-  // matters specifically for moves: RecordMatchForm.handleCalcUpdate unions
-  // a reported `moves` list into the entry's existing tags rather than
-  // overwriting it (a growable list, not a fixed 4 slots), so a stale,
-  // not-yet-touched slot riding along on some other slot's edit would get
-  // permanently baked into the entry even though ability/item's plain
-  // overwrite would have self-corrected on the next real change. Moves are
-  // diffed per slot index against the baseline (not as one joined string)
-  // for the same reason - editing slot 0 must not resurface slot 1's still-
-  // stale leftover name as if it were newly set. Establishing a new link's
-  // baseline (a fresh linkedEntryId) reports nothing.
-  const linkBaselineRef = useRef<{
-    entryId: string;
-    moves: string[];
-    ability: string;
-    item: string;
-  } | null>(null);
-  useEffect(() => {
-    if (!onUpdateOpponentEntry || !linkedEntryId) {
-      linkBaselineRef.current = null;
-      return;
-    }
-    const currentMoves = pokemon2.moves.map((m) => m.name);
-    const currentAbility = pokemon2.ability;
-    const currentItem = pokemon2.item;
-    const baseline = linkBaselineRef.current;
-    if (!baseline || baseline.entryId !== linkedEntryId) {
-      linkBaselineRef.current = {
-        entryId: linkedEntryId,
-        moves: currentMoves,
-        ability: currentAbility,
-        item: currentItem,
-      };
-      return;
-    }
-
-    const updates: Partial<OpponentPokemonEntry> = {};
-    const changedMoves = currentMoves.filter((name, i) => name && name !== baseline.moves[i]);
-    if (changedMoves.length > 0) updates.moves = changedMoves;
-    if (currentAbility !== baseline.ability && currentAbility) updates.ability = currentAbility;
-    if (currentItem !== baseline.item && currentItem) updates.item = currentItem;
-
-    if (Object.keys(updates).length > 0) {
-      onUpdateOpponentEntry(linkedEntryId, updates);
-      linkBaselineRef.current = {
-        entryId: linkedEntryId,
-        moves: currentMoves,
-        ability: currentAbility,
-        item: currentItem,
-      };
-    }
-  }, [onUpdateOpponentEntry, linkedEntryId, pokemon2.moves, pokemon2.ability, pokemon2.item]);
+  const { setLinkedEntryId } = useOpponentEntryLink(
+    onUpdateOpponentEntry,
+    pokemon2.moves,
+    pokemon2.ability,
+    pokemon2.item,
+  );
 
   return (
     <div className="flex flex-col gap-2">
-      {regulationSlot &&
-        createPortal(
-          <div className="flex gap-2">
-            {ALL_REGULATION_IDS.map((id) => (
-              <button
-                key={id}
-                onClick={() => setRegulationId(id)}
-                className={`px-3 py-1 text-xs font-bold uppercase tracking-wide rounded transition-colors cursor-pointer ${
-                  regulationId === id
-                    ? 'bg-accent-gold text-zinc-900'
-                    : 'bg-zinc-700 text-zinc-400 hover:bg-zinc-600'
-                }`}
-              >
-                {getRegulationLabel(id)}
-              </button>
-            ))}
-          </div>,
-          regulationSlot,
-        )}
+      <CalcRegulationButtons
+        slot={regulationSlot}
+        regulationId={regulationId}
+        onSelect={setRegulationId}
+      />
 
-      <div className="relative flex flex-wrap justify-center gap-3">
-        <CalcSideSprite
-          species={pokemon1.species}
-          gender={pokemon1.gender}
-          side="left"
-          roster={speciesRosterState.roster}
-          resolveSprite={spriteCacheState.resolveSprite}
-        />
-        <CalcSideSprite
-          species={pokemon2.species}
-          gender={pokemon2.gender}
-          side="right"
-          roster={speciesRosterState.roster}
-          resolveSprite={spriteCacheState.resolveSprite}
-        />
-        <CalcMoveGrid
-          getMoveType={getMoveType}
-          ability={pokemon1.ability}
-          title="Pokémon 1's Moves"
-          moves={pokemon1.moves}
-          results={p1Results}
-          moveOptions={moveOptions}
-          legalMoveOptions={pokemon1MoveOptions}
-          getMoveData={(name) => gameDataState.getCachedMove(name, regulationId)}
-          selectedIndex={
-            effectiveSelectedResult?.side === 'p1' ? effectiveSelectedResult.index : null
-          }
-          onChangeMove={setPokemon1Move}
-          onSelect={(index) => setSelectedResult({ side: 'p1', index })}
-          usagePercentByName={pokemon1MovePercentByName}
-        />
-        <CalcMoveGrid
-          getMoveType={getMoveType}
-          ability={pokemon2.ability}
-          title="Pokémon 2's Moves"
-          moves={pokemon2.moves}
-          results={p2Results}
-          moveOptions={moveOptions}
-          legalMoveOptions={pokemon2MoveOptions}
-          getMoveData={(name) => gameDataState.getCachedMove(name, regulationId)}
-          selectedIndex={
-            effectiveSelectedResult?.side === 'p2' ? effectiveSelectedResult.index : null
-          }
-          onChangeMove={setPokemon2Move}
-          onSelect={(index) => setSelectedResult({ side: 'p2', index })}
-          usagePercentByName={pokemon2MovePercentByName}
-        />
-      </div>
+      <CalcMovesRow
+        calcState={calcState}
+        gameDataState={gameDataState}
+        roster={speciesRosterState.roster}
+        resolveSprite={spriteCacheState.resolveSprite}
+        pokemon1MovePercentByName={pokemon1MovePercentByName}
+        pokemon2MovePercentByName={pokemon2MovePercentByName}
+      />
 
       <CalcResultPanel entry={selectedEntry} />
 
