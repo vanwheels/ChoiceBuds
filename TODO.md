@@ -27,15 +27,6 @@ Done when:
   Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
-- **[Calc Load From Team Sort] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  The calc's "Load from team" list should be grouped by regulation, with
-  the calc's current regulation first and the rest in descending order
-  (in an M-D calc: M-D, then M-C, M-B, M-A), and alphabetical within each
-  group. Put the sort in a util; wiring it in is one call site.
-  Done check: a test pins the group order and the in-group sort.
-  Manual verification: no · Review: no
-
 - **[Calc Type Override] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   Scoping only; the leg ends at the plan. The calc needs a way to change a

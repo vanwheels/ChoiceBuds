@@ -158,6 +158,12 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
 
+## [Calc Load From Team Sort] — Leg 1 (2026-12-03)
+
+The calc's Load from Team list is now grouped by regulation (current first, the rest newest-first)
+and alphabetical within each group, via `utils/teamSort.ts`'s `sortTeamsForCalc`. See commit
+804841a6facef4a624b8739d767cb6230ff6a2ba.
+
 ## [Calc Item Tooltip Dismiss] — Leg 1 (2026-12-03)
 
 Picking an option in a calc autocomplete now clears its hover tooltip, since the picked row unmounts
