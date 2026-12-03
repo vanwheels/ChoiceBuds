@@ -147,6 +147,14 @@ export interface CalcSideConditions {
   isBattery: boolean;
   isPowerSpot: boolean;
   isSteelySpirit: boolean;
+  /**
+   * This side's Pokemon has an activated Flash Fire boost (1.5x attack on
+   * Fire moves). Kept as a side status, not read off the ability, because the
+   * boost persists after Mega Evolving into a form without Flash Fire
+   * (Houndoom, Heatran) and, in Champions, stacks with Mega Houndoom's Solar
+   * Power. Honored by the patched @smogon/calc (patches/@smogon+calc+*.patch).
+   */
+  isFlashFire: boolean;
 }
 
 /** All side conditions off - also the default `side` for callers of
@@ -168,6 +176,7 @@ export function defaultSideConditions(): CalcSideConditions {
     isBattery: false,
     isPowerSpot: false,
     isSteelySpirit: false,
+    isFlashFire: false,
   };
 }
 

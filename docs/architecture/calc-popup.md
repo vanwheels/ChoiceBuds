@@ -75,3 +75,12 @@ it (not `App.tsx`) so the engine stays behind the lazy-loaded tab boundary.
   name through `SHOWDOWN_FORM_TO_POKEAPI_SLUG` (`config/regulationRosters.ts`),
   so a bare default-form name ("Lycanroc") maps to the roster's suffixed
   slug (`.claude/rules/name-translation-tables.md`).
+- **Patched `@smogon/calc`**: the package is pinned to an exact version and
+  patched via `patch-package` (`patches/`, applied on `postinstall`). The
+  patch adds an `isFlashFire` Side flag giving Fire moves a 1.5× attack
+  modifier, because the calc applies only one attacker ability modifier and
+  an activated Flash Fire boost outlives Mega Evolution and stacks with Solar
+  Power. Bumping the package means regenerating the patch.
+- **Resets**: `useCalcState.ts` owns `clearAll`, `resetField` and the
+  per-Pokémon boost resets, each touching only its own section; all keep
+  the game type, a format choice like the regulation.

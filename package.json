@@ -5,6 +5,7 @@
   "type": "module",
   "main": "dist-electron/main.js",
   "scripts": {
+    "postinstall": "patch-package",
     "dev": "vite",
     "dev:web": "vite --config web/vite.config.ts",
     "dev:mobile": "node scripts/devMobile.mjs",
@@ -81,6 +82,7 @@
     "fake-indexeddb": "^6.2.5",
     "globals": "^17.7.0",
     "jsdom": "^30.0.1",
+    "patch-package": "^8.0.1",
     "pdfjs-dist": "^6.1.200",
     "playwright-core": "^1.61.1",
     "prettier": "^3.9.10",
@@ -92,7 +94,7 @@
     "vitest": "^4.1.10"
   },
   "dependencies": {
-    "@smogon/calc": "^0.11.0",
+    "@smogon/calc": "0.11.0",
     "electron-updater": "^6.8.9",
     "framer-motion": "^13.1.1",
     "html-to-image": "^1.11.13",

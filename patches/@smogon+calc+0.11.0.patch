@@ -1,0 +1,79 @@
+diff --git a/node_modules/@smogon/calc/dist/desc.d.ts b/node_modules/@smogon/calc/dist/desc.d.ts
+index f470d7f..a70452a 100644
+--- a/node_modules/@smogon/calc/dist/desc.d.ts
++++ b/node_modules/@smogon/calc/dist/desc.d.ts
+@@ -30,6 +30,7 @@ export interface RawDesc {
+     isPowerTrickAttacker?: boolean;
+     isPowerTrickDefender?: boolean;
+     isSteelySpiritAttacker?: boolean;
++    isFlashFireAttacker?: boolean;
+     isFriendGuard?: boolean;
+     isHelpingHand?: boolean;
+     isCritical?: boolean;
+diff --git a/node_modules/@smogon/calc/dist/desc.js b/node_modules/@smogon/calc/dist/desc.js
+index 57bec4f..d15d81f 100644
+--- a/node_modules/@smogon/calc/dist/desc.js
++++ b/node_modules/@smogon/calc/dist/desc.js
+@@ -784,6 +784,9 @@ function buildDescription(description, attacker, defender) {
+     if (description.isPowerTrickAttacker) {
+         output += 'with Power Trick ';
+     }
++    if (description.isFlashFireAttacker) {
++        output += 'Flash Fire boosted ';
++    }
+     if (description.isSteelySpiritAttacker) {
+         output += 'with an ally\'s Steely Spirit ';
+     }
+diff --git a/node_modules/@smogon/calc/dist/field.d.ts b/node_modules/@smogon/calc/dist/field.d.ts
+index 2faa6d5..794d17a 100644
+--- a/node_modules/@smogon/calc/dist/field.d.ts
++++ b/node_modules/@smogon/calc/dist/field.d.ts
+@@ -45,6 +45,7 @@ export declare class Side implements State.Side {
+     isBattery: boolean;
+     isPowerSpot: boolean;
+     isSteelySpirit: boolean;
++    isFlashFire: boolean;
+     isSwitching?: 'out' | 'in';
+     constructor(side?: State.Side);
+     clone(): Side;
+diff --git a/node_modules/@smogon/calc/dist/field.js b/node_modules/@smogon/calc/dist/field.js
+index 78803e4..7631136 100644
+--- a/node_modules/@smogon/calc/dist/field.js
++++ b/node_modules/@smogon/calc/dist/field.js
+@@ -102,6 +102,7 @@ var Side = (function () {
+         this.isBattery = !!side.isBattery;
+         this.isPowerSpot = !!side.isPowerSpot;
+         this.isSteelySpirit = !!side.isSteelySpirit;
++        this.isFlashFire = !!side.isFlashFire;
+         this.isSwitching = side.isSwitching;
+     }
+     Side.prototype.clone = function () {
+diff --git a/node_modules/@smogon/calc/dist/mechanics/gen789.js b/node_modules/@smogon/calc/dist/mechanics/gen789.js
+index d2c9135..8cb4660 100644
+--- a/node_modules/@smogon/calc/dist/mechanics/gen789.js
++++ b/node_modules/@smogon/calc/dist/mechanics/gen789.js
+@@ -1032,6 +1032,12 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc) {
+         atMods.push(6144);
+         desc.isSteelySpiritAttacker = true;
+     }
++    if (field.attackerSide.isFlashFire &&
++        move.hasType('Fire') &&
++        !(attacker.hasAbility('Flash Fire') && attacker.abilityOn)) {
++        atMods.push(6144);
++        desc.isFlashFireAttacker = true;
++    }
+     if ((defender.hasAbility('Thick Fat') && move.hasType('Fire', 'Ice')) ||
+         (defender.hasAbility('Water Bubble') && move.hasType('Fire')) ||
+         (defender.hasAbility('Purifying Salt') && move.hasType('Ghost'))) {
+diff --git a/node_modules/@smogon/calc/dist/state.d.ts b/node_modules/@smogon/calc/dist/state.d.ts
+index 16d8644..016819f 100644
+--- a/node_modules/@smogon/calc/dist/state.d.ts
++++ b/node_modules/@smogon/calc/dist/state.d.ts
+@@ -73,6 +73,7 @@ export declare namespace State {
+         isBattery?: boolean;
+         isPowerSpot?: boolean;
+         isSteelySpirit?: boolean;
++        isFlashFire?: boolean;
+         isSwitching?: 'out' | 'in';
+     }
+ }

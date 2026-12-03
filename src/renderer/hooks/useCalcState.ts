@@ -34,6 +34,10 @@ export type UseCalcStateReturn = Pick<
   | 'setField'
   | 'setPokemon1Side'
   | 'setPokemon2Side'
+  | 'clearAll'
+  | 'resetField'
+  | 'resetPokemon1Boosts'
+  | 'resetPokemon2Boosts'
 >;
 
 /**
@@ -97,6 +101,23 @@ export function useCalcState(gen: Generation): UseCalcStateReturn {
   const setPokemon2Side = (updates: Partial<CalcSideConditions>) =>
     setFieldState((prev) => ({ ...prev, pokemon2Side: { ...prev.pokemon2Side, ...updates } }));
 
+  // Resets keep the game type: it's a format choice like the regulation,
+  // not a battle condition, so clearing the board shouldn't flip Singles back.
+  const blankField = (prev: CalcFieldState): CalcFieldState => ({
+    ...defaultFieldState(),
+    gameType: prev.gameType,
+  });
+  const clearAll = () => {
+    setPokemon1State(defaultPokemonState());
+    setPokemon2State(defaultPokemonState());
+    setFieldState(blankField);
+  };
+  const resetField = () => setFieldState(blankField);
+  const resetPokemon1Boosts = () =>
+    setPokemon1State((prev) => ({ ...prev, boosts: defaultPokemonState().boosts }));
+  const resetPokemon2Boosts = () =>
+    setPokemon2State((prev) => ({ ...prev, boosts: defaultPokemonState().boosts }));
+
   return {
     pokemon1,
     pokemon2,
@@ -108,5 +129,9 @@ export function useCalcState(gen: Generation): UseCalcStateReturn {
     setField,
     setPokemon1Side,
     setPokemon2Side,
+    clearAll,
+    resetField,
+    resetPokemon1Boosts,
+    resetPokemon2Boosts,
   };
 }

@@ -34,6 +34,13 @@ export interface UseDamageCalcReturn {
   setField: (updates: Partial<Pick<CalcFieldState, 'gameType' | 'weather' | 'terrain'>>) => void;
   setPokemon1Side: (updates: Partial<CalcSideConditions>) => void;
   setPokemon2Side: (updates: Partial<CalcSideConditions>) => void;
+  /** Both Pokemon and the field back to defaults (game type and regulation kept); also clears the clicked result. */
+  clearAll: () => void;
+  /** Weather, terrain and both sides' conditions back to defaults; the Pokemon and game type are untouched. */
+  resetField: () => void;
+  /** That Pokemon's stat boosts back to +0; nothing else changes. */
+  resetPokemon1Boosts: () => void;
+  resetPokemon2Boosts: () => void;
   speciesOptions: string[];
   itemOptions: string[];
   /** Every item @smogon/calc knows, not just the Champions pool in `itemOptions`. */

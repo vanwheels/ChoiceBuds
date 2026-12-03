@@ -179,6 +179,10 @@ export function useDamageCalc(
     regulationId,
     setRegulationId,
     ...state,
+    clearAll: () => {
+      state.clearAll();
+      setSelectedResult(null);
+    },
     speciesOptions: options.speciesOptions,
     itemOptions: options.itemOptions,
     allItemOptions: options.allItemOptions,

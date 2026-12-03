@@ -1,0 +1,2 @@
+# patch-package patches apply to LF package files; a CRLF checkout breaks them.
+*.patch text eol=lf
