@@ -136,3 +136,8 @@ milestone.
   test setup, `useGameData` split, cached-move backfill retry cap, bare
   default-form names legal, calc forme toggle limited to in-battle forms —
   [post-mortem](docs/postmortems/test-hygiene-and-form-legality.md)
+- **README Media & Refresh** — 2026-10-31 to 2026-12-03 — Shipped —
+  `npm run media` regenerates four PNGs and two GIFs from a frozen real demo
+  team, README restructured to the public shape with hero GIF and captioned
+  screenshots, MIT `LICENSE`, media step in the release sequence —
+  [post-mortem](docs/postmortems/readme-media-and-refresh.md)

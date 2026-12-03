@@ -3,22 +3,18 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Current Milestone: README Media & Refresh
-
-Done when:
-- `npm run media` regenerates every file in `docs/media/` from the fixed demo
-  dataset, with no real user data.
-- `README.md` follows the `rules/docs.md` shape: badges, hero media, Try it /
-  Download, captioned screenshots, and the Credits section intact.
-- A `LICENSE` file matching `package.json`'s MIT declaration exists.
-
-`[Screenshot & GIF Script] — Leg 1` shipped before the 2026-11-24 deferral;
-`[README Refresh] — Leg 1` shipped 2026-12-02; `[Screenshot & GIF Script]`
-Legs 2-3 and `[README Refresh] — Leg 2` shipped 2026-12-03.
-
-All legs shipped; ready for `/close-milestone`.
-
 ## Unscheduled
+
+- **[Media Content-Ready Waits] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `.claude/rules/media-capture.md` says to wait for proof that content loaded
+  before capturing. `scripts/media.mjs` does that only for `teams.png`
+  (`waitForMoveColors`). Type Matchup, Speed Tiers, `teams-mobile.png` and
+  both GIFs rely on `networkidle` plus fixed sleeps. Give each one a
+  condition that proves its pictured content has rendered.
+  Done check: `npm run media` passes twice, and each new wait fails if its
+  content is removed. Manual verification: yes (Vanny views the six files) ·
+  Review: no
 
 - **[Tauros-Paldea Slug Table] — Leg 1** *(Last touched: 2026-12-02 ·
   Re-checks: 0)*

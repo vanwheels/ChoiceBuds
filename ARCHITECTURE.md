@@ -89,6 +89,16 @@ strips quoted text, heredocs and here-strings before matching, so a commit
 message mentioning those commands passes. Node rather than Python so it needs
 no venv; its tests run in `npm run test`.
 
+## README media script
+
+`npm run media` (`scripts/media.mjs`) starts the web dev server, seeds
+IndexedDB with the frozen demo team in `scripts/media/demoTeam.json`, and
+writes the README's PNGs and GIFs to `docs/media/`. The GIFs come from
+Playwright video converted by the system `ffmpeg` (`scripts/media/gifs.mjs`).
+`scripts/media/freezeDemoTeam.mjs` builds that JSON by running a Showdown
+export through the real Import Team modal, so screenshots match a real import.
+Run it before tagging a release that changed a pictured screen.
+
 ## Feature deep-dives
 
 - [Tourney tab](docs/architecture/tourney-tab.md) — hand-authored event
