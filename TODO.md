@@ -3,17 +3,6 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Current Milestone: Calc Type Override & Form Fixes
-
-Done when:
-- Bare `aegislash` is gone from the M-A roster table while it and both
-  formes stay legal, and in the calc Meowstic and Meowstic-F each get a Mega
-  toggle for only their own Mega.
-- `CalcPokemonPanel.tsx` and `CalcPokemonPanelFields.tsx` are each under
-  300 lines with no visible change.
-- A calc type override changes damage and a species change clears it (in
-  the repo, checked in the app).
-
 ## Unscheduled
 
 - **[Click-Outside Dismiss] — Leg 1** *(Last touched: 2026-12-03 ·

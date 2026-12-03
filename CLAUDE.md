@@ -174,6 +174,9 @@ cross-device sync, web build, and gender/form handling.
   re-run it when a leg's approach reaches a file its plan didn't list,
   before the first edit. A leg adding to CLAUDE.md (~200 cap) or ARCHITECTURE.md (~one page) runs
   `wc -l` on it too and adds only a rule or linked summary, never history.
+- If a split leg's file is also in a later leg's file list, the split
+  targets ~250 lines. Before closing a leg, re-run `wc -l` on any file it
+  touched that a done-when line gives a line count for.
 - When planning a milestone, list `src` files over 500 lines (skipping data
   files and `_archived/`) and file a split leg for each one not yet filed.
 - After a split or move, grep `src` for each moved symbol's name in comments

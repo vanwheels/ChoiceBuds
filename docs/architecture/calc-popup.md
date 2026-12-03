@@ -16,6 +16,13 @@ The pure engine is `utils/damageCalcEngine.ts` (`computeSideResults`), with
 `damageCalcEntries.ts` (result entries) and `damageCalcStats.ts` (stat
 derivation) behind it; the engine re-exports their public API.
 
+- **Pokémon panel**: `CalcPokemonPanel.tsx` renders `CalcPanelHeader` and
+  the fields; usage ranking and auto-fill live in `useCalcPanelUsage`, the
+  Mega ability restore in `useCalcMegaToggle`, Copy Text/Save to Box in
+  `useCalcPanelExport`. `CalcPokemonPanelFields.tsx` stacks
+  `CalcSpeciesRow`, `CalcTypeOverride` and `CalcItemAbilityRow` above the
+  stat rows.
+
 - **Battle Log write-back**: `useOpponentEntryLink.ts` holds which opponent
   entry Pokémon 2 was loaded from and reports only the moves/ability/item
   that changed off a per-slot baseline, since the Battle Log unions reported
@@ -35,8 +42,8 @@ derivation) behind it; the engine re-exports their public API.
   fly, reusing `vgcPasteRowDisplay.ts`'s tiered roster lookup (direct match,
   then `normalizeSpeciesForAPI`'s slug fallback) plus `useMegaSprite.ts`'s
   cache for Mega formes, rather than duplicating that lookup.
-  `CalcPokemonPanelFields.tsx` renders the resolved species sprite plus an
-  item sprite (reusing `ItemSpriteBox.tsx`'s PokeAPI → Serebii → emoji
+  `CalcSpeciesRow.tsx` renders the resolved species sprite and
+  `CalcItemAbilityRow.tsx` an item sprite (reusing `ItemSpriteBox.tsx`'s PokeAPI → Serebii → emoji
   fallback chain). `speciesRosterState` is threaded down from `App.tsx`/
   `AppWeb.tsx` for this; `CalcPage.tsx` also calls `useMegaSpritePrefetch()`
   so Mega sprites resolve too. `CalcSideSprite.tsx` cross-fades the static
@@ -84,7 +91,10 @@ derivation) behind it; the engine re-exports their public API.
   kept, so a pick survives a regulation switch. A forme's Mega list is
   only the Megas it owns (`getOwnCalcMegaSlugs`) and turning Mega off
   reverts to `megaBase`, because `@smogon/calc` files every Tatsugiri Mega
-  under one root.
+  under one root. Meowstic's gendered calc Mega names (`meowstic-m-mega`,
+  `meowstic-f-mega`) are derived from `FEMALE_MEGA_SPECIES`, not
+  `CALC_MEGA_SLUG_ALIASES`, which sprite prefetch and VGCPastes parsing
+  read.
 - **Load from Team**: `utils/teamSort.ts`'s `sortTeamsForCalc` groups teams
   by regulation (the calc's current one first, then newest-first),
   alphabetical within each group.

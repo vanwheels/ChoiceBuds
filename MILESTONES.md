@@ -147,3 +147,8 @@ milestone.
   patched `@smogon/calc`, Load from Team grouped by regulation, four split
   legs, Calc Type Override scoped —
   [post-mortem](docs/postmortems/reg-m-d-live-and-calc-qol.md)
+- **Calc Type Override & Form Fixes** — 2026-12-03 — Shipped — calc Type
+  row overriding a Pokémon's typing (Soak, Protean, Burn Up), Meowstic's
+  gendered calc Mega toggles, duplicate bare Aegislash roster row dropped,
+  `CalcPokemonPanel` split —
+  [post-mortem](docs/postmortems/calc-type-override-and-form-fixes.md)
