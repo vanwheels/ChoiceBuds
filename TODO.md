@@ -27,12 +27,26 @@ Done when:
   Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
+- **[Damage Calc Engine Split] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `utils/damageCalcEngine.ts` is 647 lines, past the 500 hard cap, and Calc
+  Resets and Flash Fire adds to it. Split it by concern (state shapes and
+  defaults, result-entry builders, boosted-stat math, side results) with no
+  behavior change, and keep `useDamageCalc`'s re-exports working.
+  Done check: every resulting file under 300; suite, lint and type-check
+  pass. Manual verification: no · Review: yes (moves code many files import)
+
 - **[Calc Resets and Flash Fire] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   Hook side only. Add Clear All, Field-reset and boost-reset actions to the
   calc state, each resetting only its own section, and a Flash Fire boost
   flag per side. An activated Flash Fire boost persists after Mega Evolving
-  even when the Mega loses the ability (Houndoom, Heatran).
+  even when the Mega loses the ability (Houndoom, Heatran). In Champions
+  it's a separate Fire Boost status that stacks with Mega Houndoom's Solar
+  Power. `@smogon/calc` picks only one attacker ability modifier, so add
+  patch-package with a side flag that adds a 1.5× attack modifier to Fire
+  moves, the way its Flower Gift side flag does (decided 2026-12-03).
+  Runs after Damage Calc Engine Split.
   Done check: hook tests show each reset touches only its own state, and
   the flag boosts Fire damage for a Mega without Flash Fire.
   Manual verification: no · Review: no
