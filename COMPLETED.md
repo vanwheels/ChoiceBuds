@@ -162,6 +162,14 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since it shares a
   date with the README Media & Refresh archive above)
 
+## [CalcPokemonPanel Split] — Leg 1 (2026-12-03)
+
+Split `CalcPokemonPanel.tsx` (532 → 299) and `CalcPokemonPanelFields.tsx` (355 → 209): usage,
+Mega-ability restore and copy/save logic moved into three tested hooks, and the header, species and
+item/ability rows became their own components. User verified auto-fill and usage badges, the Mega
+ability restore, Copy Text/Save to Box, the gender toggle and team-tray/drag loads unchanged in the
+web app. See commit 79203ff781440e68f814236e638f2862812dfa59.
+
 ## [Meowstic Calc Mega Toggle] — Leg 1 (2026-12-03)
 
 `getOwnCalcMegaSlugs` now derives @smogon/calc's gendered Mega names (`meowstic-m-mega`,

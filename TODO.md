@@ -14,14 +14,6 @@ Done when:
 - A calc type override changes damage and a species change clears it (in
   the repo, checked in the app).
 
-- **[CalcPokemonPanel Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `components/calc/CalcPokemonPanel.tsx` is 532 lines, past the hard cap,
-  and `CalcPokemonPanelFields.tsx` is 352. Split both by concern before the
-  next leg that adds to either.
-  Done check: both under 300 with no visible change; suite passes.
-  Manual verification: yes · Review: yes (refactor)
-
 - **[Calc Type Override] — Leg 2** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   Add `typeOverride` to `CalcPokemonState`, clear it in `useCalcState` on a
