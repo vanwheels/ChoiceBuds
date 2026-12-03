@@ -154,6 +154,13 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D archives above)
 
+## [README Refresh] — Leg 2 (2026-12-03)
+
+Placed `team-import.gif` as the README hero and added a captioned 2x2
+Screenshots section (teams, type matchup, Trick Room speed tiers GIF,
+mobile). Vanny checked the rendered README on GitHub and approved it on the
+first pass. See commit 79f76196ae5a55948587a7e5a383fa67af9e04e8.
+
 ## [Screenshot & GIF Script] — Leg 3 (2026-12-03)
 
 CLAUDE.md's GitHub Releases sequence now opens with a step to run

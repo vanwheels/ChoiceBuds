@@ -14,15 +14,9 @@ Done when:
 
 `[Screenshot & GIF Script] — Leg 1` shipped before the 2026-11-24 deferral;
 `[README Refresh] — Leg 1` shipped 2026-12-02; `[Screenshot & GIF Script]`
-Legs 2-3 shipped 2026-12-03.
+Legs 2-3 and `[README Refresh] — Leg 2` shipped 2026-12-03.
 
-- **[README Refresh] — Leg 2** *(Last touched: 2026-12-02 · Re-checks: 0)*
-  Depends on `[Screenshot & GIF Script] — Leg 2` and `[README Refresh] — Leg
-  1`. Place the hero GIF and 3-4 captioned screenshots from `docs/media/`.
-  Exit condition: at most 2 revision passes; notes after that go to
-  Unscheduled.
-  Done check: Vanny approves the rendered README.
-  Manual verification: yes · Review: no
+All legs shipped; ready for `/close-milestone`.
 
 ## Unscheduled
 
