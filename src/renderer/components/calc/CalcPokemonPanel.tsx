@@ -34,8 +34,8 @@
  * every render, so the Item/Ability pickers and the Nature `<select>` show
  * every ranked alternative (with its ladder %), not just the #1 pick.
  * `moveOptions`/`onMoveUsageChange` exist purely for that ranking - the
- * actual move pickers live in the sibling CalcMoveGrid (rendered by
- * CalcPage, not here), so the computed move-percentage map is lifted up via
+ * actual move pickers live in CalcMoveGrid (rendered by CalcMovesRow,
+ * a sibling of this panel), so the computed move-percentage map is lifted up via
  * `onMoveUsageChange` rather than rendered in this component. Stat Points
  * don't fit that same annotate-a-dropdown shape (usage ranks whole 6-stat
  * spreads, not one stat at a time), so `usage.statSpreads` is instead
@@ -130,7 +130,7 @@ interface CalcPokemonPanelProps {
   vgcRealSetsState: UseVgcRealSetsCacheReturn;
   resolveSprite: (remoteUrl: string) => string;
   onChange: (updates: Partial<CalcPokemonState>) => void;
-  /** Lifts this panel's usage-ranked move percentages (keyed by normalizeSlug(name)) up to CalcPage, which forwards them into the sibling CalcMoveGrid - see this file's header comment. */
+  /** Lifts this panel's usage-ranked move percentages (keyed by normalizeSlug(name)) up to CalcPage, which forwards them through CalcMovesRow into CalcMoveGrid - see this file's header comment. */
   onMoveUsageChange?: (percentByName: Record<string, number>) => void;
 }
 
