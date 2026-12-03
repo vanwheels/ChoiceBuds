@@ -71,7 +71,7 @@ export function useRosterActions(
    * zero-network-cost best effort that can be empty for a species nobody's
    * looked at yet. This is a single on-demand "add one Pokemon to a team"
    * action, not a bulk operation, so a live getChampionsUsage fetch here is
-   * proportionate (same tier as the Calc page's autoFillFromUsage) and
+   * proportionate (same tier as useCalcPanelUsage.ts's autoFillFromUsage) and
    * guarantees a correct usage-based default even the first time a species
    * is ever added. Falls back to whatever order getEnrichedSpeciesOptions
    * already returned (learnset order, or its own cached-usage sort) if the

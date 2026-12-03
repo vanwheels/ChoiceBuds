@@ -10,21 +10,17 @@ import type { UseSpeciesRosterReturn } from '../../hooks/useSpeciesRoster';
 import type { UseVgcPastesCacheReturn } from '../../hooks/useVgcPastesCache';
 import type { UseCalcRealSetsLookupReturn } from '../../hooks/useCalcRealSetsLookup';
 import { realSetBundleToCalcUpdates } from '../../utils/calcTeamImport';
-import { toRegulationId } from '../../utils/pokemonRules';
-import { resolveCalcPokemonSpriteUrl } from '../../utils/calcSpriteResolve';
-import { getItemFallbackSpriteUrl, getItemSpriteUrl } from '../../utils/itemSprite';
-import TooltipContent from '../TooltipContent';
-import CalcAutocomplete from './CalcAutocomplete';
 import NaturePickerPanel from '../NaturePickerPanel';
 import CalcDropdown from './CalcDropdown';
 import CalcStatusPanel from './CalcStatusPanel';
 import NatureEffectLabel from './NatureEffectLabel';
-import SavedSetPicker from '../SavedSetPicker';
 import CalcStatRows from './CalcStatRows';
 import CalcCurrentHp from './CalcCurrentHp';
 import CalcStatSpreadChips from './CalcStatSpreadChips';
 import CalcRealSetsSection from './CalcRealSetsSection';
 import FormeToggle from './FormeToggle';
+import CalcSpeciesRow from './CalcSpeciesRow';
+import CalcItemAbilityRow from './CalcItemAbilityRow';
 
 interface CalcPokemonPanelFieldsProps {
   state: CalcPokemonState;
@@ -59,10 +55,7 @@ interface CalcPokemonPanelFieldsProps {
   onCycleGender: () => void;
 }
 
-// SPECIES/CONFIG FIELDS - split out of CalcPokemonPanel.tsx (File Cap Splits:
-// CalcPokemonPanel.tsx, see TODO.md) with no behavior change. All state and
-// handlers stay in CalcPokemonPanel.tsx; this is a pure JSX extraction, same
-// split shape as TeamCard.tsx/BoxPage.tsx's earlier splits.
+// Pure JSX: all state and handlers live in CalcPokemonPanel.tsx and its hooks.
 export default function CalcPokemonPanelFields({
   state,
   speciesOptions,
@@ -95,86 +88,23 @@ export default function CalcPokemonPanelFields({
   onMegaToggle,
   onCycleGender,
 }: CalcPokemonPanelFieldsProps) {
-  // Live preview only - Calc's own species text carries no national dex id
-  // the way a saved Team/Box entry's pokedexNumber does, so this resolves
-  // one on the fly against the shared roster (see utils/calcSpriteResolve.ts
-  // for why a plain roster lookup alone isn't enough).
-  const speciesSpriteUrl = resolveCalcPokemonSpriteUrl(
-    state.species,
-    state.gender,
-    speciesRosterState.roster,
-  );
-
-  // Synchronous cache-only read (same convention as the item/ability
-  // dropdowns' own usage ranking just below) - useGameData's background
-  // loader warms the item cache for every config/vgcData.ts item, so this
-  // is cold only for the
-  // brief window before that first background fetch completes.
-  const itemData = state.item ? gameDataState.getCachedItem(state.item) : null;
-  const itemFallbackSpriteUrl = state.item ? getItemFallbackSpriteUrl(state.item) : null;
-
   return (
     <>
-      <div className="flex gap-2 items-end">
-        <div
-          className="w-9 h-9 shrink-0 bg-zinc-800 rounded-lg border border-zinc-600 flex items-center justify-center overflow-hidden"
-          title={state.species || undefined}
-        >
-          {speciesSpriteUrl ? (
-            <img
-              src={resolveSprite(speciesSpriteUrl)}
-              alt={state.species}
-              loading="lazy"
-              className="w-7 h-7 object-contain [image-rendering:pixelated]"
-            />
-          ) : (
-            <span className="text-[9px] text-zinc-500">—</span>
-          )}
-        </div>
-        <div className="flex-1 relative min-w-0">
-          <CalcAutocomplete
-            label="Species (Forme)"
-            value={state.species}
-            options={speciesOptions}
-            placeholder="Search species..."
-            onChange={(species) => onChange({ species })}
-            onSelect={onSpeciesSelect}
-            renderOptionIcon={(option) => {
-              const url = resolveCalcPokemonSpriteUrl(option, '', speciesRosterState.roster);
-              return url ? (
-                <img
-                  src={resolveSprite(url)}
-                  alt=""
-                  loading="lazy"
-                  className="w-7 h-7 object-contain [image-rendering:pixelated]"
-                />
-              ) : null;
-            }}
-          />
-          {savedSetPickerSpecies && (
-            <SavedSetPicker
-              species={savedSetPickerSpecies}
-              sets={savedPokemonState.getSavedSetsForSpecies(savedSetPickerSpecies)}
-              resolveSprite={resolveSprite}
-              onPick={onPickSavedSet}
-              onBlank={onCloseSavedSetPicker}
-              onClose={onCloseSavedSetPicker}
-            />
-          )}
-        </div>
-        {megaGroup.length > 0 && (
-          <FormeToggle group={megaGroup} current={state.species} onSelect={onMegaToggle} />
-        )}
-        <div
-          className="w-9 h-9 shrink-0 bg-zinc-800 rounded-lg border border-zinc-600 flex items-center justify-center overflow-hidden cursor-pointer hover:border-accent-gold transition-colors"
-          onClick={onCycleGender}
-          title="Click to toggle gender"
-        >
-          {state.gender === 'M' && <span className="text-lg font-bold text-blue-400">♂</span>}
-          {state.gender === 'F' && <span className="text-lg font-bold text-pink-400">♀</span>}
-          {state.gender === '' && <span className="text-lg font-bold text-zinc-400">⌀</span>}
-        </div>
-      </div>
+      <CalcSpeciesRow
+        state={state}
+        speciesOptions={speciesOptions}
+        megaGroup={megaGroup}
+        savedSetPickerSpecies={savedSetPickerSpecies}
+        savedPokemonState={savedPokemonState}
+        speciesRosterState={speciesRosterState}
+        resolveSprite={resolveSprite}
+        onChange={onChange}
+        onSpeciesSelect={onSpeciesSelect}
+        onPickSavedSet={onPickSavedSet}
+        onCloseSavedSetPicker={onCloseSavedSetPicker}
+        onMegaToggle={onMegaToggle}
+        onCycleGender={onCycleGender}
+      />
 
       {formes.statFormes.length > 1 && (
         <FormeToggle
@@ -184,94 +114,18 @@ export default function CalcPokemonPanelFields({
         />
       )}
 
-      <div className="grid grid-cols-2 gap-2">
-        <div className="flex gap-2 items-end">
-          <div className="w-9 h-9 shrink-0 bg-zinc-800 rounded-lg border border-zinc-600 flex items-center justify-center overflow-hidden">
-            {itemData?.spriteUrl ? (
-              <img
-                src={resolveSprite(itemData.spriteUrl)}
-                alt={state.item}
-                loading="lazy"
-                className="w-6 h-6 object-contain [image-rendering:pixelated]"
-              />
-            ) : itemFallbackSpriteUrl ? (
-              // Fairy Feather and the Champions-new Mega Stones have no
-              // PokeAPI sprite - fall back to Serebii's itemdex sprite (see
-              // CLAUDE.md exception), same as ItemSpriteBox.tsx.
-              <img
-                src={resolveSprite(itemFallbackSpriteUrl)}
-                alt={state.item}
-                loading="lazy"
-                className="w-6 h-6 object-contain"
-              />
-            ) : state.item ? (
-              <span className="text-sm leading-none" role="img" aria-label="Unknown item">
-                🎒
-              </span>
-            ) : (
-              <span className="text-[9px] text-zinc-500">—</span>
-            )}
-          </div>
-          <div className="flex-1 min-w-0">
-            <CalcAutocomplete
-              label="Item"
-              value={state.item}
-              options={itemOptions}
-              maxResults={Infinity}
-              placeholder="None"
-              onChange={(item) => onChange({ item })}
-              usagePercentByName={itemPercentByName}
-              renderTooltip={(name) => (
-                <TooltipContent
-                  hoveredKey="item"
-                  selectedItem={name}
-                  itemData={gameDataState.getCachedItem(name)}
-                  selectedAbility=""
-                  abilityData={null}
-                  selectedMoves={[]}
-                  moveDataSlots={[]}
-                  moveBoosts={[]}
-                />
-              )}
-              renderOptionIcon={(option) => {
-                const url = getItemSpriteUrl(
-                  option,
-                  gameDataState.getCachedItem(option)?.spriteUrl,
-                );
-                return url ? (
-                  <img
-                    src={resolveSprite(url)}
-                    alt=""
-                    loading="lazy"
-                    className="w-6 h-6 object-contain [image-rendering:pixelated]"
-                  />
-                ) : null;
-              }}
-            />
-          </div>
-        </div>
-        <CalcAutocomplete
-          label="Ability"
-          value={state.ability}
-          options={abilityOptions}
-          placeholder="None"
-          onChange={(ability) => onChange({ ability })}
-          usagePercentByName={abilityPercentByName}
-          priorityOptions={legalAbilityOptions}
-          renderTooltip={(name) => (
-            <TooltipContent
-              hoveredKey="ability"
-              selectedItem=""
-              itemData={null}
-              selectedAbility={name}
-              abilityData={gameDataState.getCachedAbility(name, toRegulationId(regulation))}
-              selectedMoves={[]}
-              moveDataSlots={[]}
-              moveBoosts={[]}
-            />
-          )}
-        />
-      </div>
+      <CalcItemAbilityRow
+        state={state}
+        itemOptions={itemOptions}
+        abilityOptions={abilityOptions}
+        legalAbilityOptions={legalAbilityOptions}
+        itemPercentByName={itemPercentByName}
+        abilityPercentByName={abilityPercentByName}
+        gameDataState={gameDataState}
+        regulation={regulation}
+        resolveSprite={resolveSprite}
+        onChange={onChange}
+      />
 
       <div className="grid grid-cols-2 gap-2">
         <div className="flex flex-col gap-1">

@@ -75,7 +75,7 @@ export default function CalcPage({
   // Computed inside each side's CalcPokemonPanel (that's where the fetched
   // ChampionsUsageEntry lives) and lifted up here purely to reach the move
   // grids in CalcMovesRow, a sibling of CalcPokemonPanel rather than its
-  // child - see CalcPokemonPanel.tsx's header comment.
+  // child - see hooks/useCalcPanelUsage.ts's header comment.
   const [pokemon1MovePercentByName, setPokemon1MovePercentByName] = useState<
     Record<string, number>
   >({});

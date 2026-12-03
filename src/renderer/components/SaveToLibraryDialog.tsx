@@ -3,7 +3,7 @@
  * Shared confirm-with-a-name step in front of useSavedPokemon.ts's
  * addSavedPokemonBatch, used at both of today's save points (Save-to-Library
  * Name Prompt Leg 1, see TODO.md): Calc's "Save Set" button
- * (CalcPokemonPanel.tsx::handleSaveSet, which enriches first so this dialog
+ * (hooks/useCalcPanelExport.ts::startSave, which enriches first so this dialog
  * always has a real pokedexNumber/sprite to show) and Teams' PokemonCard
  * right-click "Save to Library" item. Replaces the prior silent
  * auto-generated label at both - the name typed here is what

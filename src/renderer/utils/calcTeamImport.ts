@@ -21,7 +21,7 @@
  * ImportedPokemonInfo, an OpponentPokemonEntry only ever carries what's
  * actually been revealed in-battle (species always, ability/item/moves only
  * once seen), so it deliberately leaves nature/Stat Points untouched rather
- * than guessing - CalcPokemonPanel.tsx's handleLoadOpponent layers a
+ * than guessing - useCalcPanelUsage.ts's fillOpponentGaps layers a
  * usage-based guess on top of this for exactly the fields still blank.
  *
  * `realSetBundleToCalcUpdates` is the equivalent mapping for a VGCPastes

@@ -50,7 +50,7 @@ export function useCalcRealSetsLookup(
   vgcRealSetsState: UseVgcRealSetsCacheReturn,
 ): UseCalcRealSetsLookupReturn {
   // Guards a slower, now-superseded lookup from clobbering a faster one -
-  // same pattern as CalcPokemonPanel.tsx's own autoFillRequestRef.
+  // same pattern as useCalcPanelUsage.ts's own requestRef.
   const requestRef = useRef(0);
   const [entry, setEntry] = useState<VgcRealSetsEntry | null>(null);
   const [isLoading, setIsLoading] = useState(false);

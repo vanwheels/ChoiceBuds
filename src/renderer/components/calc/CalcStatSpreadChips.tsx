@@ -1,7 +1,7 @@
 /**
  * CalcStatSpreadChips.tsx - Usage-Ranked Stat Point Spread Picker
  * Stat Points can't use the annotate-the-existing-dropdown pattern the other
- * three usage-ranked axes (Item/Ability/Nature) use in CalcPokemonPanel.tsx -
+ * three usage-ranked axes (Item/Ability/Nature) use (useCalcPanelUsage.ts) -
  * CalcStatRows has 6 free numeric inputs, no dropdown, and Champions usage
  * ranks whole 6-stat spreads rather than one stat at a time (Regular Calc
  * Usage-Data Auto-Populate Leg 2, see TODO.md). This renders each of
