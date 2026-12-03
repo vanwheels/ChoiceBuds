@@ -22,13 +22,30 @@ import {
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 375, height: 812 };
 
-/** Screens to capture. `tab` is the sidebar label to click first (null = landing tab). */
+/**
+ * Screens to capture. `tab` is the sidebar label to click first (null =
+ * landing tab). `fitHeight` grows the viewport to the page's full content
+ * height, for screens whose point is below the fold.
+ */
 const SHOTS = [
-  { name: 'teams.png', viewport: DESKTOP, tab: null },
+  { name: 'teams.png', viewport: DESKTOP, tab: null, fitHeight: true },
   { name: 'type-matchup.png', viewport: DESKTOP, tab: 'Type Matchup' },
   { name: 'speed-tiers.png', viewport: DESKTOP, tab: 'Speed Tiers' },
   { name: 'teams-mobile.png', viewport: PHONE, tab: null, mobile: true },
 ];
+
+/**
+ * The expanded team card runs two rows of three cards, past a 900px viewport;
+ * growing the viewport to the tallest element's scrollHeight brings the
+ * second row into frame.
+ */
+async function fitViewportToContent(page, width) {
+  const height = await page.evaluate(() =>
+    Math.max(...[...document.querySelectorAll('*')].map((el) => el.scrollHeight)),
+  );
+  await page.setViewportSize({ width, height });
+  await page.waitForLoadState('networkidle');
+}
 
 async function capture(browser, shot) {
   // Fresh context per shot: empty storage every time, so no run depends on the last.
@@ -47,6 +64,7 @@ async function capture(browser, shot) {
   if (shot.tab) await openTab(page, shot.tab, DEMO_TEAM_NAME);
   await page.waitForLoadState('networkidle');
   await page.evaluate(() => document.fonts.ready);
+  if (shot.fitHeight) await fitViewportToContent(page, shot.viewport.width);
   await page.screenshot({ path: path.join(OUT_DIR, shot.name) });
   console.log(`wrote docs/media/${shot.name}`);
   await context.close();
