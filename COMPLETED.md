@@ -154,6 +154,15 @@ Entries prior to this file's oldest are in:
   2026-12-02 boundary - named with the milestone slug since it shares a
   date with the Reg M-D archives above)
 
+## [Screenshot & GIF Script] — Leg 2 (2026-12-03)
+
+`npm run media` now records `team-import.gif` and `speed-tiers-trick-room.gif`
+(Playwright video to ffmpeg, 800px/12fps, both under 1 MB), and fixes Leg 1's
+Type Matchup/Speed Tiers PNGs, which had captured the empty team picker.
+Vanny checked all six files; the demo team itself still needs replacing
+(`[Demo Team Replacement] — Leg 1`). See commit
+f46fe89a8e1c59df5b68787e556410ed357ac8d2.
+
 ## [README Refresh] — Leg 1 (2026-12-02)
 
 Restructured `README.md` to the public README shape (badges, Try it /

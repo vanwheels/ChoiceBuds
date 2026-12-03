@@ -15,18 +15,15 @@ Done when:
 `[Screenshot & GIF Script] — Leg 1` shipped before the 2026-11-24 deferral;
 `[README Refresh] — Leg 1` shipped 2026-12-02.
 
-- **[Screenshot & GIF Script] — Leg 2** *(Last touched: 2026-12-03 ·
+- **[Demo Team Replacement] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
-  Built and committed; awaiting Vanny's manual check of `docs/media/` before
-  the COMPLETED.md entry.
-  Extend `npm run media` with scripted Playwright interactions recorded to
-  video and converted to GIF with `ffmpeg` (installed on Windows; the Mac is
-  unchecked): `team-import.gif` plus one more, each one interaction, 3-8s,
-  ~800px wide, 10-15 fps, a few MB max, all from `scripts/media/demoData.mjs`.
-  If GIF recording pushes `scripts/media.mjs` (128 lines) toward ~300, put it
-  in its own module under `scripts/media/`.
-  Done check: `npm run media` regenerates the four PNGs and both GIFs from
-  demo data, and the GIFs fit the size budget.
+  The invented demo team in `scripts/media/demoData.mjs` reads as
+  AI-generated: "Rain Goodstuffs" has no rain setter, and the six species
+  were never checked for Champions legality. Replace its roster and name with
+  a real-looking team, then rerun `npm run media`. Must land before
+  `[README Refresh] — Leg 2` puts the media on the README.
+  Blocked: Vanny's choice of team source.
+  Done check: Vanny approves the regenerated `docs/media/`.
   Manual verification: yes · Review: no
 
 - **[Screenshot & GIF Script] — Leg 3** *(Last touched: 2026-12-02 ·
