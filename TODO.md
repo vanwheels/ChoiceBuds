@@ -14,16 +14,6 @@ Done when:
 - A calc type override changes damage and a species change clears it (in
   the repo, checked in the app).
 
-- **[Aegislash Roster Duplicate] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  Found by Tauros-Paldea Slug Table: `REG_MA_SPECIES` still lists bare
-  `'aegislash'` beside `-blade`/`-shield`, though
-  `SHOWDOWN_FORM_TO_POKEAPI_SLUG` already maps the bare name to
-  `aegislash-shield` before the legality check. Drop the bare row.
-  Done check: a test in a new file (`pokemonRules.test.ts` is already 313
-  lines) keeps "aegislash" and both formes legal.
-  Manual verification: no · Review: no
-
 - **[Meowstic Calc Mega Toggle] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   Found by Tatsugiri Mega Form Binding's sibling check: neither Meowstic

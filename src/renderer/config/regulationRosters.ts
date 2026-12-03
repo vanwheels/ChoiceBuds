@@ -197,7 +197,6 @@ export const REG_MA_SPECIES: string[] = [
   'furfrou',
   'meowstic-male',
   'meowstic-female',
-  'aegislash',
   'aromatisse',
   'slurpuff',
   'clawitzer',
