@@ -82,8 +82,9 @@ highest-to-lowest priority within each section.
   Re-checks: 0)*
   Needs scoping. The calc needs a way to change a Pokémon's current typing
   for damage calcs: Protean and Color Change, plus Soak and Burn Up, all
-  change it. Scope the UI, how it interacts with Tera and STAB, and whether
-  it lives per side in the calc state.
+  change it. The override also changes STAB to match the new type (Tera
+  isn't in Champions, so it's out of scope). Scope the UI and whether it
+  lives per side in the calc state.
   Done check: a scope doc in `docs/investigations/` with the build legs
   filed. Manual verification: no · Review: no
 
