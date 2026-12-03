@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- **Calc:** Sirfetch'd now appears in the species picker in regulations that allow it.
+
 ## [0.19.2] - 2026-12-03
 
 Fixes for Pokémon whose default form goes by its plain name, plus a tidier calc forme toggle.

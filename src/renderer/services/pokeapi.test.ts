@@ -115,6 +115,7 @@ describe('normalizeSpeciesForAPI', () => {
 
   it('strips apostrophes and periods, and turns spaces into hyphens', () => {
     expect(normalizeSpeciesForAPI("Sirfetch'd")).toBe('sirfetchd');
+    expect(normalizeSpeciesForAPI('Sirfetch’d')).toBe('sirfetchd');
     expect(normalizeSpeciesForAPI('Mr. Mime')).toBe('mr-mime');
   });
 });

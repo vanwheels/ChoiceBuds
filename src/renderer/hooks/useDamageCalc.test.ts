@@ -120,6 +120,11 @@ describe('useDamageCalc', () => {
     expect(result.current.speciesOptions).not.toContain('Mewtwo');
   });
 
+  it('speciesOptions includes legal species whose calc name has a curly apostrophe', () => {
+    const { result } = setup({}, 'REG-MD');
+    expect(result.current.speciesOptions).toContain('Sirfetch’d');
+  });
+
   it("itemOptions/abilityOptions/natureOptions are sorted and sourced from @smogon/calc's real Gen 9 data", () => {
     const { result } = setup();
 

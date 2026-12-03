@@ -153,7 +153,7 @@ export function normalizeSpeciesForAPI(name: string, gender?: 'M' | 'F' | 'N' | 
   }
 
   // Handle common special cases
-  let normalized = nameLower.replace(/['']/g, ''); // Remove apostrophes
+  let normalized = nameLower.replace(/['’]/g, ''); // ASCII and curly (calc data uses U+2019)
   normalized = normalized.replace(/\s+/g, '-'); // Spaces to hyphens
   normalized = normalized.replace(/[.]/g, ''); // Remove periods
 

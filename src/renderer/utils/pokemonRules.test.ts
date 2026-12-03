@@ -25,6 +25,7 @@ describe('normalizeSlug', () => {
 
   it('strips apostrophes', () => {
     expect(normalizeSlug("Farfetch'd")).toBe('farfetchd');
+    expect(normalizeSlug('Sirfetch’d')).toBe('sirfetchd');
   });
 
   it('strips periods', () => {

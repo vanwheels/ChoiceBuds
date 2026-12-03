@@ -76,7 +76,8 @@ export interface ChampionsRuleset {
 }
 
 export function normalizeSlug(value: string): string {
-  return value.toLowerCase().trim().replace(/['']/g, '').replace(/[.]/g, '').replace(/\s+/g, '-');
+  // @smogon/calc spells Sirfetch’d/Farfetch’d with U+2019, Showdown text with ASCII.
+  return value.toLowerCase().trim().replace(/['’]/g, '').replace(/[.]/g, '').replace(/\s+/g, '-');
 }
 
 /**
