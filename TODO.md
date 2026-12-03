@@ -27,22 +27,6 @@ Done when:
   Done check: M-D sample teams load in the app. Manual verification: yes ·
   Review: no
 
-- **[Calc Resets and Flash Fire] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  Hook side only. Add Clear All, Field-reset and boost-reset actions to the
-  calc state, each resetting only its own section, and a Flash Fire boost
-  flag per side. An activated Flash Fire boost persists after Mega Evolving
-  even when the Mega loses the ability (Houndoom, Heatran). In Champions
-  it's a separate Fire Boost status that stacks with Mega Houndoom's Solar
-  Power. `@smogon/calc` picks only one attacker ability modifier, so add
-  patch-package with a side flag that adds a 1.5× attack modifier to Fire
-  moves, the way its Flower Gift side flag does (decided 2026-12-03).
-  `utils/damageCalcEngine.test.ts` is already 389 lines, so put new engine
-  tests in a new file rather than growing it.
-  Done check: hook tests show each reset touches only its own state, and
-  the flag boosts Fire damage for a Mega without Flash Fire.
-  Manual verification: no · Review: no
-
 - **[CalcPage Split] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   `components/calc/CalcPage.tsx` is 382 lines and the Clear All button

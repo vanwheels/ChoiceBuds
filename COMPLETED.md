@@ -158,6 +158,13 @@ Entries prior to this file's oldest are in:
   2026-12-03 boundary - named with the milestone slug since its range
   overlaps the archives above)
 
+## [Calc Resets and Flash Fire] — Leg 1 (2026-12-03)
+
+Added `clearAll`, `resetField` and per-Pokémon boost resets to `useCalcState` (each touches only its own
+section, game type kept) and an `isFlashFire` side flag honored by a pinned, patch-package-patched
+`@smogon/calc` that boosts Fire moves 1.5× for a Mega without Flash Fire. See commit
+a75de0cbfec13ffe0d4a95e295a01bec2fdd2aed.
+
 ## [Damage Calc Engine Split] — Leg 1 (2026-12-03)
 
 Split `utils/damageCalcEngine.ts` (647 lines) into `damageCalcState.ts`, `damageCalcEntries.ts` and
