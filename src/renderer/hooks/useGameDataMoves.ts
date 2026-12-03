@@ -51,23 +51,28 @@ export function useGameDataMoves({
     [cacheRef],
   );
 
-  const effectChanceRefetched = useRef(new Set<string>());
+  // Moves whose legacy cache entry has had its one backfill fetch this
+  // session. A failure isn't written back, so without this an offline user
+  // re-fires a failing request on every read; the next session tries again.
+  const legacyRefetched = useRef(new Set<string>());
 
   const getMoveData = useCallback(
     async (moveName: string, regulation: RegulationId): Promise<MoveData | null> => {
-      // An entry cached before effectChance was stored still renders (the
-      // calc's cache-only getCachedMove path relies on that), but this async
-      // path re-fetches it once per session so its chance text gains the
-      // number, keeping the old entry if that fetch fails. The attempted-set
-      // stops an offline user re-firing that fetch on every picker open;
-      // a failure isn't written back, so the next session tries again.
-      const cached = getCachedMove(moveName, regulation);
       const normalizedName = normalizeNameForAPI(moveName);
+      const cached = getCachedMove(moveName, regulation);
+      const attempted = legacyRefetched.current.has(normalizedName);
       if (cached) {
-        if (!isMissingEffectChance(cached) || effectChanceRefetched.current.has(normalizedName)) {
-          return cached;
-        }
-        effectChanceRefetched.current.add(normalizedName);
+        // An entry cached before effectChance was stored still renders (the
+        // calc's cache-only getCachedMove path relies on that), but this
+        // async path re-fetches it once so its chance text gains the number,
+        // keeping the old entry if that fetch fails.
+        if (!isMissingEffectChance(cached) || attempted) return cached;
+        legacyRefetched.current.add(normalizedName);
+      } else if (readCacheEntry(cacheRef.current?.moves, normalizedName)) {
+        // A live entry getCachedMove rejected for missing target/meta: it
+        // stays unusable after a failed backfill, so a capped read is a miss.
+        if (attempted) return null;
+        legacyRefetched.current.add(normalizedName);
       }
       const fresh = await runCachedFetch(
         setCache,
@@ -80,7 +85,7 @@ export function useGameDataMoves({
       );
       return fresh ? applyMoveReadBoundary(fresh, regulation) : cached;
     },
-    [getCachedMove, setCache, setIsLoading, setError],
+    [getCachedMove, cacheRef, setCache, setIsLoading, setError],
   );
 
   return { getCachedMove, getMoveData };
