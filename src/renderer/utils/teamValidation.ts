@@ -14,6 +14,7 @@ import {
   type RegulationId,
 } from './pokemonRules';
 import { normalizeSlug } from './pokemonRules';
+import { ALTERNATE_FORM_RESOURCE_ID_FLOOR } from '../config/pokeApiIds';
 
 const MAX_NICKNAME_LENGTH = 12;
 const REQUIRED_TEAM_SIZE = 6;
@@ -27,10 +28,6 @@ function label(nickname: string | undefined, species: string): string {
   return nickname ? `${nickname} (${species})` : species;
 }
 
-// PokeAPI gives every non-default form its own resource id from 10001 up,
-// so pokedexNumber alone isn't a dex number for Rotom-Wash or Greninja-Bond.
-const FIRST_FORM_RESOURCE_ID = 10000;
-
 /**
  * The Species Clause goes by National Dex number, so Rotom-Wash and
  * Rotom-Heat (or Greninja and Greninja-Bond) count as the same species.
@@ -40,7 +37,7 @@ const FIRST_FORM_RESOURCE_ID = 10000;
  */
 function speciesClauseKey(pokemon: ImportedPokemonInfo): string {
   const dex = pokemon.nationalDexNumber ?? pokemon.pokedexNumber;
-  if (dex < FIRST_FORM_RESOURCE_ID) return `dex:${dex}`;
+  if (dex < ALTERNATE_FORM_RESOURCE_ID_FLOOR) return `dex:${dex}`;
   return `species:${normalizeSlug(pokemon.showdownData.species)}`;
 }
 

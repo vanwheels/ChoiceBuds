@@ -50,9 +50,8 @@ import type { UseDatabaseReturn } from './useDatabase';
 import type { Team } from '../types/pokemon';
 import { fetchPokemonData, normalizeSpeciesForAPI } from '../services/pokeapi';
 import { runWithConcurrency } from '../utils/concurrency';
+import { ALTERNATE_FORM_RESOURCE_ID_FLOOR } from '../config/pokeApiIds';
 
-/** A default-form species' pokedexNumber is always below this - see this file's own header comment. */
-const NON_DEFAULT_FORM_ID_THRESHOLD = 10000;
 const CONCURRENCY = 4;
 
 interface AffectedSpecies {
@@ -61,7 +60,7 @@ interface AffectedSpecies {
 }
 
 function needsBackfill(p: { pokedexNumber: number; nationalDexNumber?: number }): boolean {
-  return p.nationalDexNumber === undefined && p.pokedexNumber >= NON_DEFAULT_FORM_ID_THRESHOLD;
+  return p.nationalDexNumber === undefined && p.pokedexNumber >= ALTERNATE_FORM_RESOURCE_ID_FLOOR;
 }
 
 export function usePokedexNumberSelfHeal(

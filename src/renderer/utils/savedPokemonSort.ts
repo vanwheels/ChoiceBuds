@@ -1,9 +1,5 @@
 import type { BoxSortMode, SavedPokemonEntry } from '../types/pokemon';
-
-// PokeAPI numbers every non-default form/gender resource from 10001 up, so
-// pokedexNumber at or past this line marks an alternate form (Rotom-Wash
-// 10009, Indeedee-F 10186) whether or not nationalDexNumber is present yet.
-const ALTERNATE_FORM_ID_FLOOR = 10000;
+import { ALTERNATE_FORM_RESOURCE_ID_FLOOR } from '../config/pokeApiIds';
 
 /**
  * Box's Alphabetical order: species, then label. Shared by BoxPage.tsx and
@@ -42,13 +38,18 @@ function dexNumberOf(entry: SavedPokemonEntry): number {
   return entry.pokemon.nationalDexNumber ?? entry.pokemon.pokedexNumber;
 }
 
+// Keyed on pokedexNumber, not nationalDexNumber, so it holds before the
+// self-heal backfill has run.
 function isAlternateForm(entry: SavedPokemonEntry): boolean {
-  return entry.pokemon.pokedexNumber >= ALTERNATE_FORM_ID_FLOOR;
+  return entry.pokemon.pokedexNumber >= ALTERNATE_FORM_RESOURCE_ID_FLOOR;
 }
 
 /**
  * The Box grid's order for a sort mode, before favorites float up. Custom is
  * the stored array order as-is. Returns a new array except in Custom mode.
+ * An unrecognized mode (hand-edited settings, or a downgrade after a newer
+ * build added one) falls back to Alphabetical rather than crashing the Box:
+ * useSettings.ts merges stored values over defaults without validating them.
  */
 export function sortSavedPokemonByMode(
   entries: SavedPokemonEntry[],
@@ -60,6 +61,7 @@ export function sortSavedPokemonByMode(
     case 'natdex':
       return sortSavedPokemonByNatDex(entries);
     case 'alphabetical':
+    default:
       return sortSavedPokemonAlphabetically(entries);
   }
 }

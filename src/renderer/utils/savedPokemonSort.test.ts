@@ -5,7 +5,12 @@ import {
   sortSavedPokemonByMode,
   sortSavedPokemonByNatDex,
 } from './savedPokemonSort';
-import type { ImportedPokemonInfo, SavedPokemonEntry, ShowdownPokemon } from '../types/pokemon';
+import type {
+  BoxSortMode,
+  ImportedPokemonInfo,
+  SavedPokemonEntry,
+  ShowdownPokemon,
+} from '../types/pokemon';
 
 const ZERO_EVS = { hp: 0, attack: 0, defense: 0, specialAttack: 0, specialDefense: 0, speed: 0 };
 
@@ -184,6 +189,15 @@ describe('sortSavedPokemonByNatDex', () => {
     expect(sortSavedPokemonByNatDex(input).map((e) => e.id)).toEqual(['gengar', 'incin']);
   });
 
+  it('sorts an alternate form missing nationalDexNumber after every base species', () => {
+    const input = [
+      dexEntry('wash', 'Rotom-Wash', 10009, undefined),
+      dexEntry('incin', 'Incineroar', 727, 727),
+      dexEntry('gengar', 'Gengar', 94, 94),
+    ];
+    expect(sortSavedPokemonByNatDex(input).map((e) => e.id)).toEqual(['gengar', 'incin', 'wash']);
+  });
+
   it('lets favorites float above dex order when composed with sortSavedPokemonByFavorite', () => {
     const input = [
       dexEntry('base', 'Rotom', 479, 479),
@@ -204,6 +218,11 @@ describe('sortSavedPokemonByMode', () => {
 
   it('keeps stored array order in custom mode', () => {
     expect(sortSavedPokemonByMode(entries, 'custom').map((e) => e.id)).toEqual(['z', 'a']);
+  });
+
+  it('falls back to alphabetical for an unrecognized stored mode', () => {
+    const unknownMode = 'some-future-mode' as BoxSortMode;
+    expect(sortSavedPokemonByMode(entries, unknownMode).map((e) => e.id)).toEqual(['a', 'z']);
   });
 
   it('applies the alphabetical sort in alphabetical mode', () => {
