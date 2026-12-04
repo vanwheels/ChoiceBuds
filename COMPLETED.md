@@ -165,3 +165,11 @@ Entries prior to this file's oldest are in:
   (the Calc Type Override & Form Fixes milestone's five legs, split out at
   its 2026-12-03 boundary - named with the milestone slug since it shares a
   date with the archives above)
+
+## [BoxPage Split] — Leg 1 (2026-12-03)
+
+Split `BoxPage.tsx` (540 to 189 lines) into `useBoxSort`, `useBoxSearch`, `useBoxNewBuild`,
+`useBoxPasteActions`, a pure `utils/boxChipMatch.ts` (now unit-tested) and
+`BoxMobileHeaderControls.tsx`, with no behavior change. Manually verified: sort-mode toggle, Custom
+drag order persisting, Mega-aware chip search, "+ New Build", Showdown-text paste, and the mobile
+popovers. See commit 89c56fea626b5dae9f792c8bb45f75e4586f88d1.

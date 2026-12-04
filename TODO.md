@@ -13,14 +13,6 @@ Done when:
 - Every `npm run media` capture waits on a condition proving its content
   rendered, and the script passes twice in a row.
 
-- **[BoxPage Split] — Leg 1** *(Last touched: 2026-12-03 · Re-checks: 0)*
-  `components/BoxPage.tsx` is 540 lines, past the 500-line hard cap, and Box
-  Nat Dex Sort edits it next. Split it by concern (module-level helpers and
-  sub-components out of the page body), targeting ~250 since a later leg
-  adds to it. Repoint comments that name moved symbols.
-  Done check: `BoxPage.tsx` at or under ~250 lines with no visible change;
-  suite passes. Manual verification: yes · Review: yes (refactor)
-
 - **[Box Nat Dex Sort] — Leg 1** *(Last touched: 2026-12-03 · Re-checks: 0)*
   Add `'natdex'` to `BoxSortMode` (`types/settings.ts`) as a third Box sort
   option alongside Alphabetical and Custom, on desktop and mobile Box. Order
