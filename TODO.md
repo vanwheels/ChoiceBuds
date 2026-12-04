@@ -13,18 +13,6 @@ Done when:
 - Every `npm run media` capture waits on a condition proving its content
   rendered, and the script passes twice in a row.
 
-- **[Box Nat Dex Sort] — Leg 1** *(Last touched: 2026-12-03 · Re-checks: 0)*
-  Add `'natdex'` to `BoxSortMode` (`types/settings.ts`) as a third Box sort
-  option alongside Alphabetical and Custom, on desktop and mobile Box. Order
-  by National Dex number, then base form before alternate forms, then form
-  name alphabetically; favorites still float to the top via
-  `sortSavedPokemonByFavorite`. The sort currently lives inside
-  `hooks/useBoxSort.ts`'s `useBoxSortMode`; pull the mode-to-order step into
-  `utils/savedPokemonSort.ts` so the test can pin it without React.
-  Done check: a test pins the order, forms and favorites included; re-run
-  `wc -l` on `BoxPage.tsx` (still ~250). Manual verification: yes · Review:
-  yes (persisted setting value)
-
 - **[Click-Outside Dismiss] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   `hooks/useDismissable.ts` already handles Escape + outside click and 18

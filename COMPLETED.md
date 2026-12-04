@@ -166,6 +166,14 @@ Entries prior to this file's oldest are in:
   its 2026-12-03 boundary - named with the milestone slug since it shares a
   date with the archives above)
 
+## [Box Nat Dex Sort] — Leg 1 (2026-12-03)
+
+Added a National Dex Box sort (dex number, base form first, then form name,
+favorites on top) via `savedPokemonSort.ts`'s `sortSavedPokemonByMode`, with
+review fixes for an unknown stored mode and a shared alternate-form id floor.
+Manually verified on desktop and mobile Box: dex/form order, favorites, and
+persistence across reload. See commits 61d3892 and 991d4f8.
+
 ## [BoxPage Split] — Leg 1 (2026-12-03)
 
 Split `BoxPage.tsx` (540 to 189 lines) into `useBoxSort`, `useBoxSearch`, `useBoxNewBuild`,
