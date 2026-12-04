@@ -36,12 +36,14 @@ export interface PlayerProfile {
 /**
  * Box Tab's persisted browsing order (Box Tab: Reorder, see TODO.md) -
  * 'alphabetical' is BoxPage.tsx's original always-on species+label sort;
+ * 'natdex' orders by National Dex number, base form first (utils/
+ * savedPokemonSort.ts's sortSavedPokemonByNatDex);
  * 'custom' switches to a drag-reordered order held directly in
  * SavedPokemonDatabase.savedPokemon's own array order (see
  * useSavedPokemon.ts::setSavedPokemonOrder) rather than a dedicated order
  * field, same as TeamsDatabase.teams already works via useTeams.ts::setTeamOrder.
  */
-export type BoxSortMode = 'alphabetical' | 'custom';
+export type BoxSortMode = 'alphabetical' | 'natdex' | 'custom';
 
 /**
  * Account-wide "favorite Pokémon" showcase pick for the public profile page
@@ -98,7 +100,7 @@ export interface AppSettings {
   showAnimatedSprites: boolean;
   boxSortMode: BoxSortMode;
   // Whether boxSortMode has ever been switched to 'custom' before - gates the
-  // one-time seed-from-current-alphabetical-view behavior in useBoxSort.ts's
+  // one-time seed-from-current-view behavior in useBoxSort.ts's
   // sort-mode toggle (see useSavedPokemon.ts::setSavedPokemonOrder) so a
   // later toggle back to Custom never clobbers an already-dragged order.
   boxCustomOrderSeeded: boolean;

@@ -8,6 +8,7 @@
  */
 
 import type { BoxSortMode } from '../types/pokemon';
+import { BOX_SORT_MODE_OPTIONS } from '../config/boxSortModes';
 import type { TagChip } from '../types/tagChip';
 import { ALL_TYPES } from '../config/typeEffectiveness';
 import MobileFilterPopover from './MobileFilterPopover';
@@ -51,10 +52,10 @@ export default function BoxMobileHeaderControls({
       <MobileFilterPopover
         label="Sort builds"
         icon={<FilterIcon />}
-        isActive={sortMode === 'custom'}
+        isActive={sortMode !== 'alphabetical'}
       >
         <div className="flex flex-col gap-1">
-          {(['alphabetical', 'custom'] as const).map((mode) => (
+          {BOX_SORT_MODE_OPTIONS.map(({ mode, label }) => (
             <button
               key={mode}
               onClick={() => onSetSortMode(mode)}
@@ -64,7 +65,7 @@ export default function BoxMobileHeaderControls({
                   : 'text-zinc-300 hover:bg-zinc-800'
               }`}
             >
-              {mode === 'alphabetical' ? 'Alphabetical' : 'Custom order'}
+              {label}
             </button>
           ))}
         </div>

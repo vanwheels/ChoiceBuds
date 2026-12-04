@@ -1,4 +1,5 @@
 import type { BoxSortMode } from '../types/pokemon';
+import { BOX_SORT_MODE_OPTIONS } from '../config/boxSortModes';
 import type { TagChip } from '../types/tagChip';
 import TagChipInput from './TagChipInput';
 
@@ -16,7 +17,7 @@ interface BoxPageToolbarProps {
 
 // Desktop header: build count, chip search (TagChipInput, Search & Filter:
 // Tag-Chip Redesign Leg 3 - see hooks/useBoxSearch.ts's header comment), and
-// the Alphabetical/Custom sort-mode toggle. Hidden below `md`, where
+// the sort-mode toggle (config/boxSortModes.ts). Hidden below `md`, where
 // BoxPage.tsx publishes BoxMobileHeaderControls.tsx (its own TagChipInput
 // instance, sharing the same `chips` state) into Sidebar.tsx's mobile top bar
 // instead.
@@ -57,7 +58,7 @@ export default function BoxPageToolbar({
           {/* Sort-mode toggle (Box Tab: Reorder Leg 7, see TODO.md) - same
               pill-button filter style TeamsPage.tsx uses for its format
               filters. */}
-          {(['alphabetical', 'custom'] as const).map((mode) => (
+          {BOX_SORT_MODE_OPTIONS.map(({ mode, label }) => (
             <button
               key={mode}
               onClick={() => onSetSortMode(mode)}
@@ -67,7 +68,7 @@ export default function BoxPageToolbar({
                   : 'bg-zinc-700 text-zinc-300 hover:bg-zinc-600'
               }`}
             >
-              {mode === 'alphabetical' ? 'Alphabetical' : 'Custom order'}
+              {label}
             </button>
           ))}
         </div>
