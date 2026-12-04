@@ -32,7 +32,7 @@ interface BoxPageOverlaysProps {
   onCloseAddToTeam: () => void;
 
   // Grid-level "Paste Pokémon"/"Paste Showdown Text" menu (Leg 5, see
-  // BoxPage.tsx's header comment).
+  // hooks/useBoxPasteActions.ts's header comment).
   pasteContextMenuPos: { x: number; y: number } | null;
   onClosePasteMenu: () => void;
   onPastePokemon: () => void;

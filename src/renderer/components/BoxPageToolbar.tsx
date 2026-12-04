@@ -15,12 +15,11 @@ interface BoxPageToolbarProps {
 }
 
 // Desktop header: build count, chip search (TagChipInput, Search & Filter:
-// Tag-Chip Redesign Leg 3 - see TODO.md and BoxPage.tsx's header comment),
-// and the Alphabetical/Custom sort-mode toggle - split out of BoxPage.tsx
-// (File Cap Splits: BoxPage.tsx, see TODO.md) with no behavior change.
-// Hidden below `md`, where BoxPage.tsx's useMobileHeaderActions call
-// publishes its own separate TagChipInput instance (sharing the same
-// `chips` state) into Sidebar.tsx's mobile top bar instead.
+// Tag-Chip Redesign Leg 3 - see hooks/useBoxSearch.ts's header comment), and
+// the Alphabetical/Custom sort-mode toggle. Hidden below `md`, where
+// BoxPage.tsx publishes BoxMobileHeaderControls.tsx (its own TagChipInput
+// instance, sharing the same `chips` state) into Sidebar.tsx's mobile top bar
+// instead.
 export default function BoxPageToolbar({
   displayedCount,
   chips,

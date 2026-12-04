@@ -37,7 +37,7 @@ export interface UseRosterActionsReturn {
   loadSavedSet: (team: Team, index: number, entry: SavedPokemonEntry) => Promise<boolean>;
   /**
    * Exposed standalone (not just used internally by swapSlot/addSlot) so a
-   * caller with no team/slot to write into yet - BoxPage.tsx's "+ New Build"
+   * caller with no team/slot to write into yet - useBoxNewBuild.ts (Box's "+ New Build")
    * (Box Tab Leg 2, see TODO.md) - can still get the same usage-based
    * default build for a species before it has anywhere to put it.
    *

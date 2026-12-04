@@ -14,7 +14,7 @@ function normalizeSearchText(text: string): string {
  * Teams Tab Search Bar (see TODO.md) - true when any roster slot's species
  * or nickname (case-insensitive, substring, ignoring spaces/hyphens/
  * punctuation) matches `query`. An empty/separators-only query always
- * matches, same "no filter active" convention as BoxPage.tsx's own search
+ * matches, same "no filter active" convention as useBoxSearch.ts's own search
  * input.
  */
 export function teamMatchesSearch(team: Team, query: string): boolean {

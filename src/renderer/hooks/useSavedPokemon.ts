@@ -40,7 +40,7 @@ export interface UseSavedPokemonReturn {
    * (a blank/omitted entry falls back to nickname-or-species, still deduped
    * by nextAvailableLabel below). `ids`, when given, supplies the entry id
    * per pokemonList index instead of a freshly generated
-   * `crypto.randomUUID()` - lets a caller (BoxPage.tsx's "+ New Build") know
+   * `crypto.randomUUID()` - lets a caller (useBoxNewBuild.ts, Box's "+ New Build") know
    * the id its new entry will land under before the save resolves, so it can
    * auto-expand that exact entry the instant the save succeeds.
    */
@@ -68,7 +68,7 @@ export interface UseSavedPokemonReturn {
   duplicateSavedPokemon: (id: string) => Promise<boolean>;
   /**
    * Overwrites the full stored order to match `orderedIds` (Box Tab:
-   * Reorder). Two callers: BoxPage.tsx's sort-mode toggle seeds Custom
+   * Reorder). Two callers: useBoxSort.ts's sort-mode setter seeds Custom
    * mode's first-ever order from the Alphabetical view at the moment of the
    * switch; BoxCard.tsx's framer-motion Reorder.Group calls it once per
    * completed drag with the grid's full new visual order. Only meaningful

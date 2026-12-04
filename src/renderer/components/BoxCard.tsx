@@ -45,7 +45,7 @@
  * Leg 1, see TODO.md), replacing the old native HTML5 draggable
  * implementation which never fired on touch at all. Only has an effect when
  * `canReorder` is true (BoxPage.tsx's Custom sort mode with no search filter
- * active - see its own header comment for why search disables it). The
+ * active - see hooks/useBoxSort.ts for why search disables it). The
  * whole tile (w-28, sprite+label, single click action) is draggable - low
  * click-ambiguity, unlike TeamCard's richer header, so no dedicated handle
  * is needed here.
@@ -70,9 +70,9 @@ interface BoxCardProps {
   onDuplicate: () => Promise<boolean>;
   onToggleFavorite: () => Promise<boolean>;
   onDelete: () => Promise<boolean>;
-  // BoxPage.tsx owns the Reorder.Group's local order state (it wraps every
-  // BoxCard), so this card only starts/commits its own drag - see its
-  // header comment above.
+  // BoxPage.tsx owns the Reorder.Group's local order state (useBoxSort.ts's
+  // useBoxReorder; it wraps every BoxCard), so this card only starts/commits
+  // its own drag - see its header comment above.
   canReorder: boolean;
   reorderHandlers: GridReorderHandlers;
   resolveSprite: (remoteUrl: string) => string;

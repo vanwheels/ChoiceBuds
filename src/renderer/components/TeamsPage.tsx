@@ -65,7 +65,7 @@ export default function TeamsPage({
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [isCatalogModalOpen, setIsCatalogModalOpen] = useState(false);
   // Teams Tab Search Bar (see TODO.md) - plain text, not persisted (same as
-  // BoxPage.tsx's own `search` state). Filters by species/nickname across a
+  // useBoxSearch.ts's own `search` state). Filters by species/nickname across a
   // team's roster (utils/teamSearch.ts), layered on top of the format
   // filter below rather than replacing it.
   const [search, setSearch] = useState('');
@@ -114,7 +114,7 @@ export default function TeamsPage({
 
   // Filter teams based on active format filter, then on the search bar
   // (species/nickname substring match, see utils/teamSearch.ts) - same
-  // composition order BoxPage.tsx layers its own search over sort-mode
+  // composition order useBoxSearch.ts layers its own search over sort-mode
   // selection.
   const formatFilteredTeams =
     activeFilter === 'All'

@@ -14,120 +14,24 @@
  * slots), so rulesetId falls back to the app's own defaultRegulation
  * setting, same source CalcPage.tsx uses for its own ruleset-less context.
  *
- * "+ New Build" (Box Tab Leg 2, see TODO.md): a dashed tile that opens
- * AddPokemonStatTable.tsx as a modal (Add Pokémon: Sortable Base-Stat Table
- * Leg 2, see TODO.md - previously SpeciesPickerCard.tsx, same swap
- * TeamCard.tsx's own "+ Add Pokémon" trigger got in that milestone's Leg 1),
- * except it has no team/slot to write into - species -> useRosterActions.ts's
- * buildSlot (same usage-based default a fresh roster slot gets) ->
- * SaveToLibraryDialog's name prompt -> addSavedPokemonBatch, then
- * toggleCardExpansion opens the brand-new entry straight into edit. The
- * entry's id is generated up front (rather than left to
- * addSavedPokemonBatch's own default) specifically so it's known before the
- * save resolves and can be handed to toggleCardExpansion the instant it does.
- * useRosterActions needs an `updateTeam` to construct (only used by its
- * other actions - swapSlot/addSlot/etc - none of which this page calls), so
- * a no-op stub stands in; buildSlot itself never touches it. No `savedPokemon`/
- * `onSelectSaved` passed through - same circular-flow reasoning
- * SpeciesPickerCard.tsx's header comment used to give for why this call site
- * never passed them.
+ * This file wires the page's hooks to its view components; each concern's
+ * rules live with its hook: sort mode, favorites and drag-reorder in
+ * hooks/useBoxSort.ts, chip/text search in hooks/useBoxSearch.ts (Mega-aware
+ * chip matching in utils/boxChipMatch.ts), "+ New Build" in
+ * hooks/useBoxNewBuild.ts, and the grid's right-click paste menu in
+ * hooks/useBoxPasteActions.ts.
  *
  * "Add to Team…" (Box Tab Leg 4, see TODO.md): a BoxCard's context menu
- * opens AddToTeamDialog, tracked here the same `useState` shape as
- * `pendingNewBuild` above (which entry's dialog is open, not a boolean -
- * only one can be open at a time). Picking a team there clones the entry's
- * pokemon (`utils/clonePokemon.ts::cloneSavedPokemon`, the same clone
+ * opens AddToTeamDialog, tracked here as which entry's dialog is open (not a
+ * boolean - only one can be open at a time). Picking a team there clones the
+ * entry's pokemon (`utils/clonePokemon.ts::cloneSavedPokemon`, the same clone
  * TeamCard.tsx::handlePasteNewPokemon uses for a clipboard paste) and
  * appends it via `teamsState.updateTeam` - a copy, not a move, so the Box
  * entry itself is untouched.
- *
- * Right-click-to-import (Box Tab Leg 5, see TODO.md): a right-click
- * anywhere in the grid container opens a two-item menu, same
- * click-coordinates `ContextMenu` and grid-level-paste pattern
- * `TeamCard.tsx`'s Leg 2 roster grid already established (`BoxCard.tsx`'s
- * own per-entry context menu stops propagation so a right-click landing on
- * an actual card never also opens this one). "Paste Pokémon" is a straight
- * port of `TeamCard.tsx::handlePasteNewPokemon` - `readPokemonFromClipboard`
- * + a fresh id - calling `addSavedPokemonBatch` instead of `updateTeam`, and
- * with no 6-slot room gate since Box has no roster-size constraint. "Paste
- * Showdown Text" reuses the same `parseShowdownText` ->
- * `enrichPokemonWithAPI` pipeline `ImportTeamModal.tsx`'s import path uses,
- * one Box entry per successfully-parsed block, but skips that modal's
- * saved-build review step entirely - both items commit immediately with no
- * confirmation dialog, and unparseable/empty clipboard content is a silent
- * no-op either way (matches the existing Paste Pokémon/Paste Team
- * convention elsewhere in the app; there's no toast system to surface an
- * error).
- *
- * Sort-mode toggle (Box Tab: Reorder Leg 7, see TODO.md): Alphabetical
- * (this page's original always-on species+label sort, still the default)
- * vs. Custom order, persisted as `settingsState.settings.boxSortMode`.
- * Custom order is plain array order in `savedPokemonState.savedPokemon`
- * itself - no dedicated order field, same as `TeamsDatabase.teams` via
- * `setTeamOrder` - so in Custom mode the grid renders that array as-is,
- * wrapped in a framer-motion `Reorder.Group` (Touch Drag-and-Drop: Framer
- * Motion Reorder Leg 1, see TODO.md) whose `BoxCard.tsx` items call
- * `setSavedPokemonOrder` with the full new order once a drag completes. The
- * very first switch to Custom mode seeds that array order from the current
- * Alphabetical view (`handleSetSortMode` below) so flipping modes doesn't
- * visually jump the grid; `settingsState.settings.boxCustomOrderSeeded`
- * gates that to a one-time seed so a later toggle back to Custom never
- * clobbers an already-dragged order.
- *
- * Search (Box Tab: Search Leg 8, see TODO.md; chip-based as of Search &
- * Filter: Tag-Chip Redesign Leg 3) filters `displayedEntries` *after*
- * sort-mode selection is applied - so in Custom mode the surviving matches
- * still render in whatever drag order they hold in the underlying array,
- * just with non-matching entries hidden rather than removed. Dragging is
- * disabled outright while a search filter is active (`isSearching` below) -
- * `setSavedPokemonOrder` persists whatever full order the Reorder.Group
- * hands it, so reordering a filtered subset would silently move every
- * matching entry ahead of every hidden one, unlike the old target-based
- * `reorderSavedPokemon` this replaced (which located the drop target in the
- * full underlying array, so hidden entries never moved). Chip resolution
- * (type/move/ability, each chip routed directly by its own category into
- * usePokemonTypeFilter/usePokemonMoveFilter/usePokemonAbilityFilter,
- * matched against the entry's underlying species) and the plain-text query
- * (matched against label OR species) are the same split
- * AddPokemonStatTable.tsx/SpeciesPickerCard.tsx use - see either file's
- * header comment for the full writeup, including why a still-pending chip
- * imposes no constraint yet rather than excluding everything. Two
- * `TagChipInput` instances share this one `chips`/`search` state - the
- * desktop toolbar's (`BoxPageToolbar.tsx`, hidden below `md`) and the
- * mobile popover's (`useMobileHeaderActions` below, hidden at `md` and
- * above) - each keeps its own typed-query text locally but both resolve
- * against the same shared chip array.
- *
- * Mega chip matching (Search & Filter: Tag-Chip Redesign Leg 5, see
- * TODO.md): an entry holding its own Mega Stone (`getMegaApiSlug`) also
- * matches a type/ability chip against the Mega form's own type/ability
- * (`matchesChipsWithMega` below), OR'd against the base species' own match
- * rather than replacing it - the entry is one card representing a build
- * that's both pre- and post-Mega depending on battle state, unlike
- * AddPokemonStatTable.tsx's Leg 4 (a separate Mega row per stone, where the
- * Mega's own type/ability fully substitutes the base species' instead).
- *
-
- * Favoriting (Box Tab: Favoriting Leg 1, see TODO.md): `SavedPokemonEntry.
- * favorite`, toggled via `BoxCard.tsx`'s own corner-star buttons, sorts
- * favorited entries to the top of `sortedEntries` - applied after either
- * Alphabetical or Custom ordering (`utils/savedPokemonSort.ts`'s
- * `sortSavedPokemonByFavorite`), same composition point/precedent as
- * `TeamsPage.tsx` layering `teamSort.ts`'s `sortTeams` over its
- * own base sort.
  */
 
-import { useMemo, useState } from 'react';
-import type { MouseEvent as ReactMouseEvent } from 'react';
-import { Generations, toID } from '@smogon/calc';
-import type {
-  BoxSortMode,
-  ImportedPokemonInfo,
-  SavedPokemonEntry,
-  SpeciesRosterEntry,
-} from '../types/pokemon';
-import type { TagChip } from '../types/tagChip';
-import { useGridReorder } from '../hooks/useGridReorder';
+import { useState } from 'react';
+import type { ImportedPokemonInfo } from '../types/pokemon';
 import type { UseSavedPokemonReturn } from '../hooks/useSavedPokemon';
 import type { UseGameDataReturn } from '../hooks/useGameData';
 import type { UseDatabaseReturn } from '../hooks/useDatabase';
@@ -135,31 +39,17 @@ import type { UseSpeciesRosterReturn } from '../hooks/useSpeciesRoster';
 import type { UseSpriteCacheReturn } from '../hooks/useSpriteCache';
 import type { UseSettingsReturn } from '../hooks/useSettings';
 import type { UseTeamsReturn } from '../hooks/useTeams';
-import { useRosterActions } from '../hooks/useRosterActions';
-import { usePokemonTypeFilter } from '../hooks/usePokemonTypeFilter';
-import { usePokemonMoveFilter } from '../hooks/usePokemonMoveFilter';
-import { usePokemonAbilityFilter } from '../hooks/usePokemonAbilityFilter';
-import { useMoveNameList } from '../hooks/useMoveNameList';
-import { useAbilityNameList } from '../hooks/useAbilityNameList';
-import { ALL_TYPES } from '../config/typeEffectiveness';
-import { normalizeNameForAPI } from '../services/pokeapiService';
-import { getMegaApiSlug } from '../config/megaEvolution';
-import { getMegaAbility } from '../config/megaAbilities';
-import { LATEST_REGULATION_ID, toRegulationId } from '../utils/pokemonRules';
-import { readPokemonFromClipboard } from '../utils/clipboardPayload';
-import { parseShowdownText } from '../services/parser';
-import { enrichPokemonWithAPI } from '../services/pokeapi';
-import {
-  sortSavedPokemonAlphabetically,
-  sortSavedPokemonByFavorite,
-} from '../utils/savedPokemonSort';
+import { useBoxSortMode, useBoxReorder } from '../hooks/useBoxSort';
+import { useBoxSearch } from '../hooks/useBoxSearch';
+import { useBoxNewBuild } from '../hooks/useBoxNewBuild';
+import { useBoxPasteActions } from '../hooks/useBoxPasteActions';
 import { useMobileHeaderActions } from '../hooks/useMobileHeaderActions';
+import { ALL_TYPES } from '../config/typeEffectiveness';
+import { toRegulationId } from '../utils/pokemonRules';
 import BoxPageToolbar from './BoxPageToolbar';
 import BoxPageGrid from './BoxPageGrid';
 import BoxPageOverlays from './BoxPageOverlays';
-import MobileFilterPopover from './MobileFilterPopover';
-import TagChipInput from './TagChipInput';
-import { SearchIcon, FilterIcon } from './icons/SidebarIcons';
+import BoxMobileHeaderControls from './BoxMobileHeaderControls';
 
 interface BoxPageProps {
   savedPokemonState: UseSavedPokemonReturn;
@@ -171,14 +61,6 @@ interface BoxPageProps {
   teamsState: UseTeamsReturn;
 }
 
-// buildSlot never calls updateTeam - see the header comment above.
-const NOOP_UPDATE_TEAM = async () => false;
-
-// Same gen/calc-dex lookup AddPokemonStatTable.tsx uses for its own Mega
-// rows (see that file's GEN_NUM) - resolves a Mega slug's own types/BST for
-// chip matching below, not for stats display here.
-const GEN_NUM = 9;
-
 export default function BoxPage({
   savedPokemonState,
   gameDataState,
@@ -189,147 +71,33 @@ export default function BoxPage({
   teamsState,
 }: BoxPageProps) {
   const rulesetId = toRegulationId(settingsState.settings.defaultRegulation);
-  const gen = Generations.get(GEN_NUM);
-  const rosterActions = useRosterActions(
-    NOOP_UPDATE_TEAM,
-    databaseState.getCachedEntry,
-    databaseState.setCacheEntry,
-    gameDataState.getEnrichedSpeciesOptions,
-    gameDataState.getChampionsUsage,
-    LATEST_REGULATION_ID,
-  );
 
-  const [search, setSearch] = useState('');
-  const [chips, setChips] = useState<TagChip[]>([]);
-  const [isPickerOpen, setIsPickerOpen] = useState(false);
-  const [isBuildingSpecies, setIsBuildingSpecies] = useState(false);
-  // Holds the freshly-built Pokémon and its pre-generated id between
-  // buildSlot resolving and the save-name dialog closing - see header comment.
-  const [pendingNewBuild, setPendingNewBuild] = useState<{
-    id: string;
-    pokemon: ImportedPokemonInfo;
-  } | null>(null);
+  const { sortMode, sortedEntries, setSortMode } = useBoxSortMode(savedPokemonState, settingsState);
+  const search = useBoxSearch(sortedEntries);
+  const { displayedEntries, isSearching } = search;
+  const { orderedEntryIds, canReorder, boxGridRef, getBoxHandlers } = useBoxReorder(
+    displayedEntries,
+    sortMode,
+    isSearching,
+    savedPokemonState.setSavedPokemonOrder,
+  );
+  const newBuild = useBoxNewBuild(savedPokemonState, gameDataState, databaseState);
+  const paste = useBoxPasteActions(savedPokemonState, databaseState);
+
   // Which Box entry's "Add to Team…" dialog is open - see header comment.
   const [addToTeamEntryId, setAddToTeamEntryId] = useState<string | null>(null);
-  // Grid-level "Paste Pokémon"/"Paste Showdown Text" menu (Leg 5, see
-  // header comment above).
-  const [pasteContextMenuPos, setPasteContextMenuPos] = useState<{ x: number; y: number } | null>(
-    null,
-  );
+  const addToTeamEntry = addToTeamEntryId
+    ? (savedPokemonState.savedPokemon.find((e) => e.id === addToTeamEntryId) ?? null)
+    : null;
 
-  const handleSelectNewSpecies = async (species: SpeciesRosterEntry, itemOverride?: string) => {
-    setIsPickerOpen(false);
-    setIsBuildingSpecies(true);
-    try {
-      const pokemon = await rosterActions.buildSlot(species.name, itemOverride);
-      setPendingNewBuild({ id: crypto.randomUUID(), pokemon });
-    } finally {
-      setIsBuildingSpecies(false);
-    }
+  const handleAddToTeam = async (teamId: string, cloned: ImportedPokemonInfo): Promise<boolean> => {
+    const team = teamsState.teams.find((t) => t.id === teamId);
+    if (!team) return false;
+    return teamsState.updateTeam(teamId, { pokemon: [...team.pokemon, cloned] });
   };
 
-  const handleSaveNewBuild = async (label: string): Promise<boolean> => {
-    if (!pendingNewBuild) return false;
-    const success = await savedPokemonState.addSavedPokemonBatch(
-      [pendingNewBuild.pokemon],
-      [label],
-      [pendingNewBuild.id],
-    );
-    if (success) savedPokemonState.toggleCardExpansion(pendingNewBuild.id);
-    return success;
-  };
-
-  const sortMode = settingsState.settings.boxSortMode;
-  // Custom mode renders savedPokemon's own array order as-is (BoxCard.tsx's
-  // drag handles rearrange that array directly via reorderSavedPokemon) -
-  // Alphabetical mode re-derives species-then-label order every render, same
-  // as CalcBoxPanel.tsx, for consistent browsing order across both surfaces.
-  // Favorites-first applies after either Alphabetical or Custom ordering
-  // (Box Tab: Favoriting, see TODO.md) - same composition point/precedent as
-  // TeamsPage.tsx layering sortTeams over its own base sort.
-  const sortedEntries = sortSavedPokemonByFavorite(
-    sortMode === 'custom'
-      ? savedPokemonState.savedPokemon
-      : sortSavedPokemonAlphabetically(savedPokemonState.savedPokemon),
-  );
-
-  // Search (see header comment) - chips route directly by category into
-  // usePokemonTypeFilter/usePokemonMoveFilter/usePokemonAbilityFilter, same
-  // pattern as AddPokemonStatTable.tsx/SpeciesPickerCard.tsx.
-  const moveNameList = useMoveNameList();
-  const abilityNameList = useAbilityNameList();
-  const moveOptions = useMemo(() => moveNameList.map(normalizeNameForAPI), [moveNameList]);
-  const abilityOptions = useMemo(() => abilityNameList.map(normalizeNameForAPI), [abilityNameList]);
-
-  const typeChipValues = chips.filter((c) => c.category === 'type').map((c) => c.value);
-  const moveChipValues = chips.filter((c) => c.category === 'move').map((c) => c.value);
-  const abilityChipValues = chips.filter((c) => c.category === 'ability').map((c) => c.value);
-
-  const typeMembers = usePokemonTypeFilter(typeChipValues);
-  const moveMembers = usePokemonMoveFilter(moveChipValues);
-  const abilityMembers = usePokemonAbilityFilter(abilityChipValues);
-
-  // Resolves one chip to its matching species set, or null while its
-  // category's hook is still fetching.
-  function resolvedSetForChip(chip: TagChip): Set<string> | null {
-    if (chip.category === 'type') return typeMembers.get(chip.value) ?? null;
-    if (chip.category === 'move') return moveMembers.get(chip.value) ?? null;
-    return abilityMembers.get(chip.value) ?? null;
-  }
-
-  const chipSets = chips.map(resolvedSetForChip);
-
-  // A still-pending chip (`set === null`) imposes no constraint yet rather
-  // than excluding everything, so results narrow progressively as each
-  // chip resolves - see AddPokemonStatTable.tsx's header comment.
-  const matchesChips = (speciesName: string): boolean =>
-    chipSets.every((set) => set === null || set.has(speciesName.toLowerCase()));
-
-  // Leg 5: a build holding its OWN Mega Stone also matches a type/ability
-  // chip against the Mega form's own type/ability, not just the base
-  // species' - Mega Evolution happens in-battle, so the build "is" both.
-  // OR'd per chip against the base check (matchesChips above) rather than
-  // replacing it outright - unlike AddPokemonStatTable.tsx's separate Mega
-  // row (which fully substitutes the Mega's own type/ability), a Box entry
-  // is one card, not a base-row/Mega-row pair, so either lens should count.
-  // Move chips are unaffected either way - Mega Evolution doesn't change a
-  // species' learnset.
-  const matchesChipsWithMega = (entry: SavedPokemonEntry): boolean => {
-    const { species, item } = entry.pokemon.showdownData;
-    const megaSlug = getMegaApiSlug(item, species);
-    if (!megaSlug) return matchesChips(species);
-
-    const megaSpecies = gen.species.get(toID(megaSlug));
-    const megaAbility = getMegaAbility(megaSlug);
-    const speciesLower = species.toLowerCase();
-
-    return chips.every((chip, i) => {
-      const set = chipSets[i];
-      if (set === null || set.has(speciesLower)) return true;
-      if (chip.category === 'type' && megaSpecies) {
-        return megaSpecies.types.some((t) => t.toLowerCase() === chip.value);
-      }
-      if (chip.category === 'ability' && megaAbility) {
-        return normalizeNameForAPI(megaAbility) === chip.value;
-      }
-      return false;
-    });
-  };
-
-  const matchesSearchText = (entry: SavedPokemonEntry): boolean =>
-    search.trim().length === 0 ||
-    entry.label.toLowerCase().includes(search.toLowerCase()) ||
-    entry.pokemon.showdownData.species.toLowerCase().includes(search.toLowerCase());
-
-  const displayedEntries = sortedEntries
-    .filter(matchesSearchText)
-    .filter((entry) => chips.length === 0 || matchesChipsWithMega(entry));
-
-  const isSearching = search.trim().length > 0 || chips.length > 0;
-
-  // Shared between the desktop grid and MobileBoxGrid.tsx (Box Mobile:
-  // Compact Grid + Swipe Deck leg, see TODO.md) so both surfaces render the
-  // exact same empty-state copy without duplicating the tag-pending check.
+  // Shared between the desktop grid and MobileBoxGrid.tsx so both surfaces
+  // render the exact same empty-state copy.
   const emptyStateContent =
     displayedEntries.length === 0 ? (
       isSearching ? (
@@ -344,155 +112,36 @@ export default function BoxPage({
       )
     ) : null;
 
-  // Box grid reorder (Touch Drag-and-Drop: Framer Motion Reorder Leg 1, see
-  // TODO.md) - local visual order of entry ids for the Reorder.Group below,
-  // synced from displayedEntries via the "adjust state during render"
-  // pattern (CalcTeamTray.tsx's preferredTeamId uses the same shape) rather
-  // than an effect, since displayedEntries is a fresh array every render and
-  // an effect keyed on it directly would re-fire (and stomp a live drag's
-  // own in-progress reorder) on every incidental re-render, not just a real
-  // change. Only meaningful in Custom mode with no search filter active -
-  // see the header comment's Search section for why dragging is disabled
-  // outright while isSearching.
-  const displayedEntryIdsKey = displayedEntries.map((e) => e.id).join('|');
-  const [orderedEntryIds, setOrderedEntryIds] = useState(() => displayedEntries.map((e) => e.id));
-  const [prevDisplayedEntryIdsKey, setPrevDisplayedEntryIdsKey] = useState(displayedEntryIdsKey);
-  if (displayedEntryIdsKey !== prevDisplayedEntryIdsKey) {
-    setPrevDisplayedEntryIdsKey(displayedEntryIdsKey);
-    setOrderedEntryIds(displayedEntries.map((e) => e.id));
-  }
-  const canReorderBox = sortMode === 'custom' && !isSearching;
-  const { containerRef: boxGridRef, getHandlers: getBoxHandlers } = useGridReorder({
-    orderedIds: orderedEntryIds,
-    setOrderedIds: setOrderedEntryIds,
-    onCommit: (ids) => savedPokemonState.setSavedPokemonOrder(ids),
-  });
-
-  const handleSetSortMode = async (mode: BoxSortMode) => {
-    if (mode === 'custom' && !settingsState.settings.boxCustomOrderSeeded) {
-      // First-ever switch to Custom: seed the stored array order from the
-      // current Alphabetical view so the grid doesn't visually jump, then
-      // never do this again (see header comment).
-      const alphabeticalIds = sortSavedPokemonAlphabetically(savedPokemonState.savedPokemon).map(
-        (e) => e.id,
-      );
-      await savedPokemonState.setSavedPokemonOrder(alphabeticalIds);
-      await settingsState.updateSettings({ boxSortMode: mode, boxCustomOrderSeeded: true });
-    } else {
-      await settingsState.updateSettings({ boxSortMode: mode });
-    }
-  };
-
-  const addToTeamEntry = addToTeamEntryId
-    ? (savedPokemonState.savedPokemon.find((e) => e.id === addToTeamEntryId) ?? null)
-    : null;
-
-  const handleAddToTeam = async (teamId: string, cloned: ImportedPokemonInfo): Promise<boolean> => {
-    const team = teamsState.teams.find((t) => t.id === teamId);
-    if (!team) return false;
-    return teamsState.updateTeam(teamId, { pokemon: [...team.pokemon, cloned] });
-  };
-
-  const handleGridContextMenu = (e: ReactMouseEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setPasteContextMenuPos({ x: e.clientX, y: e.clientY });
-  };
-
-  // "Paste Pokémon" (Leg 5) - straight port of
-  // TeamCard.tsx::handlePasteNewPokemon, minus its 6-slot room gate (Box has
-  // no roster-size constraint). Silently a no-op if the clipboard doesn't
-  // hold a ChoiceBuds Pokémon payload.
-  const handlePastePokemon = async () => {
-    const pasted = await readPokemonFromClipboard();
-    if (!pasted) return;
-    await savedPokemonState.addSavedPokemonBatch([{ ...pasted, id: crypto.randomUUID() }]);
-  };
-
-  // "Paste Showdown Text" (Leg 5) - same parse -> enrich pipeline
-  // ImportTeamModal.tsx's import path uses, minus its saved-build review
-  // step; one Box entry per successfully-parsed block. Silently a no-op if
-  // the clipboard is empty or doesn't parse as Showdown text.
-  const handlePasteShowdownText = async () => {
-    let text: string;
-    try {
-      text = await navigator.clipboard.readText();
-    } catch {
-      return;
-    }
-    if (!text.trim()) return;
-
-    const parseResult = parseShowdownText(text);
-    if (!parseResult.success || parseResult.pokemon.length === 0) return;
-
-    const enriched: ImportedPokemonInfo[] = [];
-    for (const pokemon of parseResult.pokemon) {
-      enriched.push(
-        await enrichPokemonWithAPI(
-          pokemon,
-          databaseState.getCachedEntry,
-          databaseState.setCacheEntry,
-        ),
-      );
-    }
-    await savedPokemonState.addSavedPokemonBatch(enriched);
-  };
-
-  // Mobile Compact Top Bar: Teams & Box leg (see TODO.md) - publishes this
-  // page's title/action buttons into Sidebar.tsx's mobile top bar in place
-  // of the stacked <header> below, which is hidden entirely below `md`.
-  // Saved-build count intentionally doesn't carry over to the compact bar,
-  // same reasoning as TeamsPage.tsx's own registration.
+  // Publishes title/action buttons into Sidebar.tsx's mobile top bar in place
+  // of the toolbar below, which is hidden below `md`. Saved-build count
+  // intentionally doesn't carry over, same as TeamsPage.tsx's registration.
   useMobileHeaderActions(
     'box',
     'Box',
-    <>
-      <MobileFilterPopover label="Search builds" icon={<SearchIcon />} isActive={isSearching}>
-        <TagChipInput
-          chips={chips}
-          onChipsChange={setChips}
-          typeOptions={[...ALL_TYPES]}
-          moveOptions={moveOptions}
-          abilityOptions={abilityOptions}
-          placeholder="Search builds..."
-          onQueryChange={setSearch}
-        />
-      </MobileFilterPopover>
-      <MobileFilterPopover
-        label="Sort builds"
-        icon={<FilterIcon />}
-        isActive={sortMode === 'custom'}
-      >
-        <div className="flex flex-col gap-1">
-          {(['alphabetical', 'custom'] as const).map((mode) => (
-            <button
-              key={mode}
-              onClick={() => handleSetSortMode(mode)}
-              className={`px-3 py-2 rounded-md text-left text-sm font-medium transition-colors ${
-                sortMode === mode
-                  ? 'bg-accent-gold text-zinc-900'
-                  : 'text-zinc-300 hover:bg-zinc-800'
-              }`}
-            >
-              {mode === 'alphabetical' ? 'Alphabetical' : 'Custom order'}
-            </button>
-          ))}
-        </div>
-      </MobileFilterPopover>
-    </>,
+    <BoxMobileHeaderControls
+      isSearching={isSearching}
+      chips={search.chips}
+      onChipsChange={search.setChips}
+      moveOptions={search.moveOptions}
+      abilityOptions={search.abilityOptions}
+      onQueryChange={search.setSearch}
+      sortMode={sortMode}
+      onSetSortMode={setSortMode}
+    />,
   );
 
   return (
     <div className="h-full flex flex-col">
       <BoxPageToolbar
         displayedCount={displayedEntries.length}
-        chips={chips}
-        onChipsChange={setChips}
+        chips={search.chips}
+        onChipsChange={search.setChips}
         typeOptions={[...ALL_TYPES]}
-        moveOptions={moveOptions}
-        abilityOptions={abilityOptions}
-        onQueryChange={setSearch}
+        moveOptions={search.moveOptions}
+        abilityOptions={search.abilityOptions}
+        onQueryChange={search.setSearch}
         sortMode={sortMode}
-        onSetSortMode={handleSetSortMode}
+        onSetSortMode={setSortMode}
       />
 
       <BoxPageGrid
@@ -506,34 +155,34 @@ export default function BoxPage({
         rulesetId={rulesetId}
         emptyStateContent={emptyStateContent}
         onAddToTeam={(entryId) => setAddToTeamEntryId(entryId)}
-        onNewBuild={() => setIsPickerOpen(true)}
-        isBuildingSpecies={isBuildingSpecies}
+        onNewBuild={newBuild.openPicker}
+        isBuildingSpecies={newBuild.isBuildingSpecies}
         boxGridRef={boxGridRef}
         getBoxHandlers={getBoxHandlers}
         orderedEntryIds={orderedEntryIds}
-        canReorder={canReorderBox}
-        onGridContextMenu={handleGridContextMenu}
+        canReorder={canReorder}
+        onGridContextMenu={paste.openPasteMenu}
       />
 
       <BoxPageOverlays
-        isPickerOpen={isPickerOpen}
-        onClosePicker={() => setIsPickerOpen(false)}
+        isPickerOpen={newBuild.isPickerOpen}
+        onClosePicker={newBuild.closePicker}
         roster={speciesRosterState.roster}
         rulesetId={rulesetId}
         resolveSprite={spriteCacheState.resolveSprite}
         getCachedEntry={databaseState.getCachedEntry}
-        onSelectSpecies={handleSelectNewSpecies}
-        pendingNewBuild={pendingNewBuild}
-        onSaveNewBuild={handleSaveNewBuild}
-        onClosePendingBuild={() => setPendingNewBuild(null)}
+        onSelectSpecies={newBuild.selectSpecies}
+        pendingNewBuild={newBuild.pendingNewBuild}
+        onSaveNewBuild={newBuild.saveNewBuild}
+        onClosePendingBuild={newBuild.clearPendingNewBuild}
         addToTeamEntry={addToTeamEntry}
         teams={teamsState.teams}
         onAddToTeam={handleAddToTeam}
         onCloseAddToTeam={() => setAddToTeamEntryId(null)}
-        pasteContextMenuPos={pasteContextMenuPos}
-        onClosePasteMenu={() => setPasteContextMenuPos(null)}
-        onPastePokemon={handlePastePokemon}
-        onPasteShowdownText={handlePasteShowdownText}
+        pasteContextMenuPos={paste.pasteContextMenuPos}
+        onClosePasteMenu={paste.closePasteMenu}
+        onPastePokemon={paste.pastePokemon}
+        onPasteShowdownText={paste.pasteShowdownText}
       />
     </div>
   );

@@ -98,7 +98,7 @@ export interface AppSettings {
   showAnimatedSprites: boolean;
   boxSortMode: BoxSortMode;
   // Whether boxSortMode has ever been switched to 'custom' before - gates the
-  // one-time seed-from-current-alphabetical-view behavior in BoxPage.tsx's
+  // one-time seed-from-current-alphabetical-view behavior in useBoxSort.ts's
   // sort-mode toggle (see useSavedPokemon.ts::setSavedPokemonOrder) so a
   // later toggle back to Custom never clobbers an already-dragged order.
   boxCustomOrderSeeded: boolean;
