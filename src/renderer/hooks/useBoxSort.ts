@@ -23,20 +23,38 @@
  */
 
 import { useState } from 'react';
+import type { RefObject } from 'react';
 import type { BoxSortMode, SavedPokemonEntry } from '../types/pokemon';
 import type { UseSavedPokemonReturn } from './useSavedPokemon';
 import type { UseSettingsReturn } from './useSettings';
 import { useGridReorder } from './useGridReorder';
+import type { GridReorderHandlers } from './useGridReorder';
 import {
   sortSavedPokemonAlphabetically,
   sortSavedPokemonByFavorite,
 } from '../utils/savedPokemonSort';
 
+export interface UseBoxSortModeReturn {
+  sortMode: BoxSortMode;
+  /** All saved entries in the current mode's order, favorites first. */
+  sortedEntries: SavedPokemonEntry[];
+  /** Persists the mode, seeding Custom order on its first-ever selection. */
+  setSortMode: (mode: BoxSortMode) => Promise<void>;
+}
+
+export interface UseBoxReorderReturn {
+  orderedEntryIds: string[];
+  /** False outside Custom mode or while a search filter is active. */
+  canReorder: boolean;
+  boxGridRef: RefObject<HTMLDivElement | null>;
+  getBoxHandlers: (id: string) => GridReorderHandlers;
+}
+
 /** Box's current sort mode, the sorted entry list, and a persisted setter. */
 export function useBoxSortMode(
   savedPokemonState: UseSavedPokemonReturn,
   settingsState: UseSettingsReturn,
-) {
+): UseBoxSortModeReturn {
   const sortMode = settingsState.settings.boxSortMode;
   // Alphabetical re-derives species-then-label order every render, same as
   // CalcBoxPanel.tsx, for consistent browsing order across both surfaces.
@@ -71,7 +89,7 @@ export function useBoxReorder(
   sortMode: BoxSortMode,
   isSearching: boolean,
   setSavedPokemonOrder: UseSavedPokemonReturn['setSavedPokemonOrder'],
-) {
+): UseBoxReorderReturn {
   // Synced from displayedEntries via the "adjust state during render"
   // pattern (CalcTeamTray.tsx's preferredTeamId uses the same shape) rather
   // than an effect: displayedEntries is a fresh array every render, so an

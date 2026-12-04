@@ -18,7 +18,9 @@ Done when:
   option alongside Alphabetical and Custom, on desktop and mobile Box. Order
   by National Dex number, then base form before alternate forms, then form
   name alphabetically; favorites still float to the top via
-  `sortSavedPokemonByFavorite`.
+  `sortSavedPokemonByFavorite`. The sort currently lives inside
+  `hooks/useBoxSort.ts`'s `useBoxSortMode`; pull the mode-to-order step into
+  `utils/savedPokemonSort.ts` so the test can pin it without React.
   Done check: a test pins the order, forms and favorites included; re-run
   `wc -l` on `BoxPage.tsx` (still ~250). Manual verification: yes · Review:
   yes (persisted setting value)

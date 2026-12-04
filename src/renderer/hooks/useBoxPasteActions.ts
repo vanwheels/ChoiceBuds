@@ -21,11 +21,20 @@ import { readPokemonFromClipboard } from '../utils/clipboardPayload';
 import { parseShowdownText } from '../services/parser';
 import { enrichPokemonWithAPI } from '../services/pokeapi';
 
+export interface UseBoxPasteActionsReturn {
+  /** Viewport coordinates of the open paste menu, or null when closed. */
+  pasteContextMenuPos: { x: number; y: number } | null;
+  openPasteMenu: (e: ReactMouseEvent<HTMLDivElement>) => void;
+  closePasteMenu: () => void;
+  pastePokemon: () => Promise<void>;
+  pasteShowdownText: () => Promise<void>;
+}
+
 /** Paste-menu position plus its open handler and the two paste actions. */
 export function useBoxPasteActions(
   savedPokemonState: UseSavedPokemonReturn,
   databaseState: UseDatabaseReturn,
-) {
+): UseBoxPasteActionsReturn {
   const [pasteContextMenuPos, setPasteContextMenuPos] = useState<{ x: number; y: number } | null>(
     null,
   );

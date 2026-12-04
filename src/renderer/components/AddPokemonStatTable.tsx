@@ -78,7 +78,7 @@
  * behavior - so TeamCard.tsx's existing "From Box" support carries over
  * unchanged.
  *
- * Also wired into BoxPage.tsx's own "+ New Build" flow (Leg 2, see
+ * Also wired into Box's "+ New Build" flow (hooks/useBoxNewBuild.ts; Leg 2, see
  * TODO.md), replacing SpeciesPickerCard there the same way it replaced it on
  * TeamCard.tsx. BoxPage omits `savedPokemon`/`onSelectSaved` - same reasoning
  * SpeciesPickerCard's header comment used to give for why Box's "+ New

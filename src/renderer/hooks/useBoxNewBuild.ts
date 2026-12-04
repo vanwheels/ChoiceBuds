@@ -31,12 +31,25 @@ export interface PendingNewBuild {
   pokemon: ImportedPokemonInfo;
 }
 
+export interface UseBoxNewBuildReturn {
+  isPickerOpen: boolean;
+  openPicker: () => void;
+  closePicker: () => void;
+  /** True while buildSlot is fetching the chosen species' default build. */
+  isBuildingSpecies: boolean;
+  pendingNewBuild: PendingNewBuild | null;
+  clearPendingNewBuild: () => void;
+  selectSpecies: (species: SpeciesRosterEntry, itemOverride?: string) => Promise<void>;
+  /** Saves the pending build under `label`, then expands it on success. */
+  saveNewBuild: (label: string) => Promise<boolean>;
+}
+
 /** Picker/building/pending-save state plus handlers for Box's "+ New Build". */
 export function useBoxNewBuild(
   savedPokemonState: UseSavedPokemonReturn,
   gameDataState: UseGameDataReturn,
   databaseState: UseDatabaseReturn,
-) {
+): UseBoxNewBuildReturn {
   const rosterActions = useRosterActions(
     NOOP_UPDATE_TEAM,
     databaseState.getCachedEntry,
