@@ -3,21 +3,63 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Unscheduled
+## Current Milestone: Small QoL & Media Tooling
+
+Done when:
+- The Box can be sorted by National Dex number, forms included, and
+  `BoxPage.tsx` is under ~250 lines.
+- Every dropdown, popover and popup closes on an outside click, except modals
+  holding unsaved typed input, which the audit doc lists as exceptions.
+- Every `npm run media` capture waits on a condition proving its content
+  rendered, and the script passes twice in a row.
+
+- **[BoxPage Split] — Leg 1** *(Last touched: 2026-12-03 · Re-checks: 0)*
+  `components/BoxPage.tsx` is 540 lines, past the 500-line hard cap, and Box
+  Nat Dex Sort edits it next. Split it by concern (module-level helpers and
+  sub-components out of the page body), targeting ~250 since a later leg
+  adds to it. Repoint comments that name moved symbols.
+  Done check: `BoxPage.tsx` at or under ~250 lines with no visible change;
+  suite passes. Manual verification: yes · Review: yes (refactor)
+
+- **[Box Nat Dex Sort] — Leg 1** *(Last touched: 2026-12-03 · Re-checks: 0)*
+  Add `'natdex'` to `BoxSortMode` (`types/settings.ts`) as a third Box sort
+  option alongside Alphabetical and Custom, on desktop and mobile Box. Order
+  by National Dex number, then base form before alternate forms, then form
+  name alphabetically; favorites still float to the top via
+  `sortSavedPokemonByFavorite`.
+  Done check: a test pins the order, forms and favorites included; re-run
+  `wc -l` on `BoxPage.tsx` (still ~250). Manual verification: yes · Review:
+  yes (persisted setting value)
 
 - **[Click-Outside Dismiss] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
-  Clicking outside a dropdown or popup should close it (e.g. the Add Pokémon
-  popup). Audit every dropdown/popup for the behavior and add it through one
-  shared hook rather than per-component handlers.
-  Done check: a hook test covers outside vs. inside clicks; each audited
-  popup closes on an outside click. Manual verification: yes · Review: no
+  `hooks/useDismissable.ts` already handles Escape + outside click and 18
+  pickers use it. Audit every dropdown/popover/popup into
+  `docs/investigations/click-outside-dismiss.md` (including which modals
+  Leg 2 covers and which are excluded for holding unsaved typed input), and
+  move components with their own outside-click handlers (`ContextMenu`,
+  `MobileFilterPopover`, `CalcDropdown`, etc.) onto the hook.
+  Done check: the audit doc exists; a hook test covers inside vs. outside
+  clicks; each migrated dropdown closes on an outside click. Manual
+  verification: yes · Review: no
 
-- **[Box Nat Dex Sort] — Leg 1** *(Last touched: 2026-12-03 ·
+- **[AddPokemonStatTable Split] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
-  Add National Dex number as a Box sort option.
-  Done check: a test pins the order, forms included. Manual verification:
-  yes · Review: no
+  `components/AddPokemonStatTable.tsx` is 527 lines, past the 500-line hard
+  cap, and Click-Outside Dismiss Leg 2 edits it. Split it by concern
+  (module-level helpers and sub-components out of the page body). Repoint
+  comments that name moved symbols.
+  Done check: under 300 with no visible change; suite passes.
+  Manual verification: yes · Review: yes (refactor)
+
+- **[Click-Outside Dismiss] — Leg 2** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `Modal.tsx`'s outside-click is opt-in via `onOverlayClick` so accidental
+  clicks don't discard typed input. Wire it on every modal the Leg 1 audit
+  doc doesn't exclude (exclusion rule: closing would lose text the user
+  typed), Add Pokémon included, and update `Modal.tsx`'s header comment.
+  Done check: each covered modal closes on a backdrop click, Add Pokémon
+  included; excluded modals don't. Manual verification: yes · Review: no
 
 - **[Media Content-Ready Waits] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
@@ -29,6 +71,8 @@ highest-to-lowest priority within each section.
   Done check: `npm run media` passes twice, and each new wait fails if its
   content is removed. Manual verification: yes (Vanny views the six files) ·
   Review: no
+
+## Unscheduled
 
 - **[Reg M-D Sample Teams] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 1)*
@@ -70,20 +114,6 @@ highest-to-lowest priority within each section.
 - **[RecordMatchForm Split] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   `components/battlelog/RecordMatchForm.tsx` is 696 lines, past the 500-line hard cap. Split it by concern
-  (module-level helpers and sub-components out of the page body).
-  Done check: under 300 with no visible change; suite passes.
-  Manual verification: yes · Review: yes (refactor)
-
-- **[BoxPage Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `components/BoxPage.tsx` is 540 lines, past the 500-line hard cap. Split it by concern
-  (module-level helpers and sub-components out of the page body).
-  Done check: under 300 with no visible change; suite passes.
-  Manual verification: yes · Review: yes (refactor)
-
-- **[AddPokemonStatTable Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `components/AddPokemonStatTable.tsx` is 527 lines, past the 500-line hard cap. Split it by concern
   (module-level helpers and sub-components out of the page body).
   Done check: under 300 with no visible change; suite passes.
   Manual verification: yes · Review: yes (refactor)
