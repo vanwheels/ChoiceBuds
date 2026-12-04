@@ -23,17 +23,17 @@
  * both at once - not a descendant of that scrolling box in the DOM anymore,
  * so it can't be clipped by it or count toward its scrollHeight. Since a
  * portaled node isn't a DOM descendant of the trigger's own wrapper either,
- * `useDismissable` (single-ref `contains()` check) can't tell "inside the
- * menu" from "outside" any more - outside-click/Escape handling is
- * reimplemented inline here with two refs (trigger + portaled menu) instead.
+ * the trigger is passed to `useDismissable` as an `ignoreRefs` entry so a
+ * click on it doesn't count as outside the menu.
  * Also dismisses on scroll/resize rather than trying to keep the menu's
  * position live-tracking the trigger while open - simpler, and a stale-
  * positioned open menu would be more confusing than one that just closes.
  */
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
+import { useDismissable } from '../hooks/useDismissable';
 import type { Team } from '../types/pokemon';
 import type { RegulationId } from '../utils/pokemonRules';
 import TeamValidationButton from './TeamValidationButton';
@@ -89,7 +89,15 @@ export default function TeamOverflowMenu({
   const [isOpen, setIsOpen] = useState(false);
   const [menuPos, setMenuPos] = useState<MenuPos | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+  // The trigger counts as inside so its own toggle click isn't undone by a
+  // mousedown dismiss. dismissOnScroll exempts scrolling inside the menu's
+  // own overflow body (the maxHeight below), so reading a long validation
+  // result doesn't close it; only an outside scroll does.
+  const menuRef = useDismissable<HTMLDivElement>(() => setIsOpen(false), {
+    enabled: isOpen,
+    ignoreRefs: [triggerRef],
+    dismissOnScroll: true,
+  });
 
   // Computed fresh every time the menu opens, off the trigger's real screen
   // position - runs before paint (useLayoutEffect) so the menu never flashes
@@ -111,44 +119,6 @@ export default function TeamOverflowMenu({
       right: window.innerWidth - rect.right,
       maxHeight: Math.max(MIN_MENU_HEIGHT, placeAbove ? spaceAbove : spaceBelow),
     });
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handlePointerDown = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (triggerRef.current?.contains(target) || menuRef.current?.contains(target)) return;
-      setIsOpen(false);
-    };
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
-    };
-    // Exempts scrolling *inside* the menu's own now-scrollable body (below)
-    // from dismissal - only an external scroll (the underlying teams list,
-    // the page) should close it, since that's what would otherwise leave a
-    // stale-positioned menu behind. Without this check, scrolling to read
-    // overflow content the maxHeight/overflow-y-auto below now makes
-    // reachable would immediately close the menu again, since a capturing
-    // window listener also sees scroll events from descendant scrollable
-    // regions.
-    const handleScrollOrResize = (e: Event) => {
-      if (e.target instanceof Node && menuRef.current?.contains(e.target)) return;
-      setIsOpen(false);
-    };
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    // capture: true so this also catches scroll events firing on a nested
-    // scrolling container (e.g. TeamsPage.tsx's teams-list div), not just
-    // window/document itself scrolling - scroll doesn't bubble, but a
-    // capturing listener still sees it on the way down.
-    window.addEventListener('scroll', handleScrollOrResize, true);
-    window.addEventListener('resize', handleScrollOrResize);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('scroll', handleScrollOrResize, true);
-      window.removeEventListener('resize', handleScrollOrResize);
-    };
   }, [isOpen]);
 
   return (

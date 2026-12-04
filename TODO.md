@@ -56,6 +56,16 @@ Done when:
 
 ## Unscheduled
 
+- **[Auth Modal Backdrop Close] — Leg 1** *(Last touched: 2026-12-03 ·
+  Re-checks: 0)*
+  `WebAuthScreen.tsx` closes on any backdrop click even while its
+  email/password fields hold typed text. That breaks the exclusion rule the
+  Click-Outside Dismiss audit (`docs/investigations/click-outside-dismiss.md`)
+  set for modals. Decide whether to drop its backdrop close or keep it
+  because the fields are short.
+  Done check: the behavior matches the decision. Manual verification: yes ·
+  Review: no
+
 - **[Reg M-D Sample Teams] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 1)*
   Blocked: the VGCPastes sheet had no M-D tab on 2026-12-03 (its tabs stop

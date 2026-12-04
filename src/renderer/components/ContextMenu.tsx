@@ -17,9 +17,10 @@
  * on top of that modal, not behind its own backdrop.
  */
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
+import { useDismissable } from '../hooks/useDismissable';
 
 export interface ContextMenuItem {
   label: string;
@@ -36,7 +37,9 @@ interface ContextMenuProps {
 }
 
 export default function ContextMenu({ x, y, items, onClose }: ContextMenuProps) {
-  const menuRef = useRef<HTMLDivElement>(null);
+  // dismissOnScroll: the menu is fixed at the click point, so a scroll would
+  // leave it floating over the wrong card.
+  const menuRef = useDismissable<HTMLDivElement>(onClose, { dismissOnScroll: true });
   const [pos, setPos] = useState({ top: y, left: x });
 
   // Clamped against the menu's own real rendered size (not an estimated
@@ -49,32 +52,7 @@ export default function ContextMenu({ x, y, items, onClose }: ContextMenuProps) 
     const left = Math.max(8, Math.min(x, window.innerWidth - rect.width - 8));
     const top = Math.max(8, Math.min(y, window.innerHeight - rect.height - 8));
     setPos({ top, left });
-  }, [x, y]);
-
-  useEffect(() => {
-    const handlePointerDown = (e: MouseEvent) => {
-      if (menuRef.current?.contains(e.target as Node)) return;
-      onClose();
-    };
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    const handleScrollOrResize = () => onClose();
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    // capture: true so this also catches scroll on a nested scrolling
-    // container (e.g. TeamsPage.tsx's teams-list div), not just
-    // window/document itself scrolling - scroll doesn't bubble, but a
-    // capturing listener still sees it on the way down.
-    window.addEventListener('scroll', handleScrollOrResize, true);
-    window.addEventListener('resize', handleScrollOrResize);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('scroll', handleScrollOrResize, true);
-      window.removeEventListener('resize', handleScrollOrResize);
-    };
-  }, [onClose]);
+  }, [x, y, menuRef]);
 
   return createPortal(
     <div

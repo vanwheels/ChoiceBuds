@@ -10,9 +10,10 @@
  * panel content instead of a fixed MenuRow list.
  */
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
+import { useDismissable } from '../hooks/useDismissable';
 
 interface MobileFilterPopoverProps {
   label: string;
@@ -41,7 +42,13 @@ export default function MobileFilterPopover({
   const [isOpen, setIsOpen] = useState(false);
   const [pos, setPos] = useState<PopoverPos | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  // Trigger counts as inside, so its onClick toggle isn't preceded by a
+  // mousedown dismiss that the same click would then undo.
+  const panelRef = useDismissable<HTMLDivElement>(() => setIsOpen(false), {
+    enabled: isOpen,
+    ignoreRefs: [triggerRef],
+    dismissOnScroll: true,
+  });
 
   useLayoutEffect(() => {
     if (!isOpen || !triggerRef.current) return;
@@ -55,32 +62,6 @@ export default function MobileFilterPopover({
       right: window.innerWidth - rect.right,
       maxHeight: Math.max(MIN_PANEL_HEIGHT, placeAbove ? spaceAbove : spaceBelow),
     });
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handlePointerDown = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (triggerRef.current?.contains(target) || panelRef.current?.contains(target)) return;
-      setIsOpen(false);
-    };
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
-    };
-    const handleScrollOrResize = (e: Event) => {
-      if (e.target instanceof Node && panelRef.current?.contains(e.target)) return;
-      setIsOpen(false);
-    };
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('scroll', handleScrollOrResize, true);
-    window.addEventListener('resize', handleScrollOrResize);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('scroll', handleScrollOrResize, true);
-      window.removeEventListener('resize', handleScrollOrResize);
-    };
   }, [isOpen]);
 
   return (
