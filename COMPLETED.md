@@ -188,3 +188,12 @@ Manually verified on `npm run dev:web`: Reg M-D Calc lookups for
 Tatsugiri-Droopy-Mega and Latias-Mega show sets. The live retest is
 deferred to `[Reg M-D Real Sets Live Retest] — Leg 1` because a GitHub
 Actions outage held the deploy. See commit 7be1603.
+
+## [Reg M-D Real Sets Live Retest] — Leg 1 (2026-12-07)
+
+Vanny checked the live site in a private window once `deploy-web.yml` had
+deployed bf850ed, which includes 7be1603: Reg M-D Calc lookups for
+Tatsugiri-Droopy-Mega and Latias-Mega show sets. Run 47900680940, held
+over from the outage, still shows as queued for 8431438 and can't be
+cancelled; if it ever runs, push to `main` again to redeploy. See commit
+bf850ed.

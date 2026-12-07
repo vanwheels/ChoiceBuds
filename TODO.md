@@ -14,17 +14,6 @@ Done when:
 - Every gap in `docs/investigations/reg-m-d.md` is closed or has its own
   TODO item.
 
-- **[Reg M-D Real Sets Live Retest] — Leg 1** *(Last touched: 2026-12-07 ·
-  Re-checks: 0)*
-  Reg M-D Sample Teams Leg 2 was verified on `dev:web` only, because a
-  GitHub Actions outage stuck its deploy (run 47900680940) in the queue.
-  Once `deploy-web.yml` has deployed commit 7be1603 or later, open the live
-  site in a private window: Reg M-D Calc lookups for Tatsugiri-Droopy-Mega
-  and Latias-Mega should show sets.
-  Blocked: GitHub Actions outage (deploy of 7be1603).
-  Done check: both lookups show sets live. Manual verification: yes ·
-  Review: no
-
 - **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-07 ·
   Re-checks: 2)*
   Close the remaining "Gaps to close after launch" in
