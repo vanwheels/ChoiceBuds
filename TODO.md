@@ -13,19 +13,6 @@ Done when:
 - Every `npm run media` capture waits on a condition proving its content
   rendered, and the script passes twice in a row.
 
-- **[Media Content-Ready Waits] — Leg 1** *(Last touched: 2026-12-07 ·
-  Re-checks: 0)*
-  `.claude/rules/media-capture.md` says to wait for proof that content loaded
-  before capturing. `scripts/media.mjs` does that only for `teams.png`
-  (`waitForMoveColors`). Type Matchup, Speed Tiers, `teams-mobile.png` and
-  both GIFs rely on `networkidle` plus fixed sleeps. Give each one a
-  condition that proves its pictured content has rendered.
-  Done check: `npm run media` passes twice, and each new wait fails if its
-  content is removed. Manual verification: yes (Vanny views the six files) ·
-  Review: no
-  Built and both checks run 2026-12-07; waiting on Vanny's view of the six
-  files before the COMPLETED.md entry.
-
 ## Unscheduled
 
 - **[Add Pokémon Mega Chip Tests] — Leg 1** *(Last touched: 2026-12-07 ·

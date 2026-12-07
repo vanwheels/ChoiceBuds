@@ -166,6 +166,14 @@ Entries prior to this file's oldest are in:
   its 2026-12-03 boundary - named with the milestone slug since it shares a
   date with the archives above)
 
+## [Media Content-Ready Waits] — Leg 1 (2026-12-07)
+
+Every `npm run media` screenshot and both GIFs now wait on a content-ready
+check (`scripts/media/ready.mjs`) instead of `networkidle` plus sleeps; the
+script passed twice, and each wait was shown to time out with its content
+missing. Vanny viewed all six `docs/media/` files and confirmed them. See
+commit cbd6227.
+
 ## [Click-Outside Dismiss] — Leg 2 (2026-12-07)
 
 Every modal the audit doc covers now passes `onOverlayClick`, Add Pokémon
