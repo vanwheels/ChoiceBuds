@@ -312,7 +312,8 @@ DM1 where they differ:
 1. ~~The other 21 Reg M-D species~~: 20 named by DM1 (§9), plus
    Greninja (Battle Bond) per GD (§10).
 2. ~~The M-D season rows~~: M-9 added (§10). M-10/M-11 waived by Vanny
-   (2026-12-02); add them when their dates matter.
+   (2026-12-02); add them when their dates matter
+   (`[Reg M-D Season Rows] — Leg 1`).
 3. ~~Mega Tatsugiri's ability name~~: Special Order (GD, §10).
 4. ~~Heatranite and Tatsugirinite on S7~~: S9 still doesn't list
    either, so confirmed on D2, D4 and VP instead, which all use those

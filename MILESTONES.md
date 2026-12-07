@@ -157,3 +157,8 @@ milestone.
   modals, content-ready waits for every `npm run media` capture, `BoxPage`
   and `AddPokemonStatTable` splits —
   [post-mortem](docs/postmortems/small-qol-and-media-tooling.md)
+- **Reg M-D Sample Teams** — 2026-12-07 — Shipped — Sample Team Catalog
+  Reg M-D tab with full sprite coverage, Tatsugiri and Battle Bond Greninja
+  real-set matching, live retest after a CI outage, last Reg M-D data gaps
+  closed on Showdown and VGCPastes —
+  [post-mortem](docs/postmortems/reg-m-d-sample-teams.md)

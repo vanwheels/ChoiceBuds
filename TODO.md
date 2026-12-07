@@ -3,18 +3,16 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Current Milestone: Reg M-D Sample Teams
-
-Done when:
-- M-D sample teams load in the catalog, and every M-D species and form
-  name the sheet's "Champions M-D" tab uses shows the right sprite.
-- Real sets for each M-D Mega and form the sheet uses (Tatsugiri's forms
-  and Megas, Heatran-Mega, Latias-Mega, Latios-Mega, Greninja) come from
-  the matching rows.
-- Every gap in `docs/investigations/reg-m-d.md` is closed or has its own
-  TODO item.
-
 ## Unscheduled
+
+- **[Reg M-D Season Rows] — Leg 1** *(Last touched: 2026-12-07 ·
+  Re-checks: 0)*
+  `config/seasons.ts` has M-9 but not M-10 or M-11, which Vanny waived on
+  2026-12-02 until their dates matter (`docs/investigations/reg-m-d.md`
+  gap 2). Add both rows once Serebii or Bulbapedia publishes the dates;
+  don't infer them. Blocked: dates not yet published.
+  Done check: both rows in `seasons.ts` with their source cited.
+  Manual verification: no · Review: no
 
 - **[Real Sets Cache Invalidation] — Leg 1** *(Last touched: 2026-12-07 ·
   Re-checks: 0)*
@@ -24,6 +22,9 @@ Done when:
   variants) or before new teams land on the sheet keeps its old,
   possibly empty, result. Decide between clearing a regulation's entries on
   catalog refresh and a version stamp that drops stale entries.
+  `useVgcPastesCache.ts` has the same gap one level up: its `version: 1`
+  stamp is never checked on load, so a row-parser change only reaches
+  rows on a manual Refresh. Cover both with the chosen mechanism.
   Done check: a cached empty entry is replaced after the chosen trigger.
   Manual verification: yes · Review: yes
 

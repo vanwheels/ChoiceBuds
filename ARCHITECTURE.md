@@ -124,5 +124,8 @@ Run it before tagging a release that changed a pictured screen.
   real Mega Evolution separately.
 - [Tag-chip search](docs/architecture/tag-chip-search.md) — shared chip
   matching for the team builder and Box, Mega-aware.
+- [VGCPastes catalog and real sets](docs/architecture/vgcpastes-catalog-and-real-sets.md)
+  — per-regulation sheet tabs; real sets match loosely on the sheet and
+  let each fetched paste decide the form.
 - Gender/form handling — two files must stay in sync
   (`.claude/rules/gender-form-handling.md`).
