@@ -177,3 +177,14 @@ Curly's Mega. Manually verified on the live web app: the Reg M-D tab loads
 its teams, and Tatsugiri forms and Megas, Latias, Heatran and Greninja rows
 all show sprites. Variants for Leg 2 are in
 `docs/investigations/reg-m-d-sample-teams.md`. See commit bf37059.
+
+## [Reg M-D Sample Teams] — Leg 2 (2026-12-07)
+
+Real sets now match the sheet's Tatsugiri strings for every Tatsugiri form
+and Mega, and plain "Greninja" rows for Greninja-Bond. Each fetched paste
+decides the form (stone for Mega, Battle Bond ability for Greninja-Bond),
+per Vanny's decision in `docs/investigations/reg-m-d-sample-teams.md`.
+Manually verified on `npm run dev:web`: Reg M-D Calc lookups for
+Tatsugiri-Droopy-Mega and Latias-Mega show sets. The live retest is
+deferred to `[Reg M-D Real Sets Live Retest] — Leg 1` because a GitHub
+Actions outage held the deploy. See commit 7be1603.
