@@ -110,8 +110,12 @@ const GENDER_TOKEN_BEFORE_MEGA_PATTERN = /-(f|female|m|male)-mega((-[a-z])?)$/i;
 // CURATED_MEGA_FORM_SLUGS only carries the "floette-mega" slug (the one
 // @smogon/calc's own dex actually uses, per that file's header comment), so
 // both text shapes need to resolve to it.
+// Tatsugiri has no form-less Mega slug, only one per form. Bare "Tatsugiri"
+// is Curly in Showdown (and config/megaEvolution.ts's base-species alias), so
+// the sheet's bare "Tatsugiri-Mega" (Reg M-D tab) shows Curly's Mega sprite.
 const MEGA_SLUG_TEXT_OVERRIDES: Record<string, string> = {
   'floette-eternal-mega': 'floette-mega',
+  'tatsugiri-mega': 'tatsugiri-curly-mega',
 };
 
 /**

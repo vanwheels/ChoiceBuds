@@ -8,7 +8,17 @@ import type { EVSpread, SpeciesRosterEntry } from '../types/pokemon';
 // useMegaSpritePrefetch() (a real hook, not callable from a plain unit test).
 vi.mock('../hooks/useMegaSprite', () => ({
   getCachedMegaSprite: vi.fn((slug: string) =>
-    ['absol-mega-z', 'floette-mega', 'meowstic-mega'].includes(slug)
+    [
+      'absol-mega-z',
+      'floette-mega',
+      'meowstic-mega',
+      'tatsugiri-curly-mega',
+      'tatsugiri-droopy-mega',
+      'tatsugiri-stretchy-mega',
+      'heatran-mega',
+      'latias-mega',
+      'latios-mega',
+    ].includes(slug)
       ? { id: 1, spriteUrl: `mega:${slug}`, shinySpriteUrl: `mega-shiny:${slug}` }
       : null,
   ),
@@ -147,5 +157,44 @@ describe('resolveCatalogSpriteEntry', () => {
 
   it('returns null when nothing resolves', () => {
     expect(resolveCatalogSpriteEntry('Not A Real Species', roster)).toBeNull();
+  });
+});
+
+// Every Reg M-D-specific species name the VGCPastes "Champions M-D" tab uses
+// (pulled 2026-12-07, see docs/investigations/reg-m-d-sample-teams.md).
+describe('resolveCatalogSpriteEntry: Reg M-D sheet names', () => {
+  const roster: SpeciesRosterEntry[] = [
+    'Tatsugiri-Curly',
+    'Tatsugiri-Droopy',
+    'Tatsugiri-Stretchy',
+    'Greninja',
+    'Greninja-Bond',
+    'Heatran',
+    'Latias',
+    'Latios',
+  ].map((name, i) => ({
+    name,
+    id: i + 1,
+    spriteUrl: name.toLowerCase(),
+    shinySpriteUrl: `${name.toLowerCase()}-shiny`,
+  }));
+
+  it.each([
+    ['Tatsugiri', 'tatsugiri-curly'],
+    ['Tatsugiri-Droopy', 'tatsugiri-droopy'],
+    ['Tatsugiri-Stretchy', 'tatsugiri-stretchy'],
+    ['Greninja', 'greninja'],
+    ['Heatran', 'heatran'],
+    ['Latias', 'latias'],
+    ['Latios', 'latios'],
+    ['Tatsugiri-Mega', 'mega:tatsugiri-curly-mega'],
+    ['Tatsugiri-Curly-Mega', 'mega:tatsugiri-curly-mega'],
+    ['Tatsugiri-Droopy-Mega', 'mega:tatsugiri-droopy-mega'],
+    ['Tatsugiri-Stretchy-Mega', 'mega:tatsugiri-stretchy-mega'],
+    ['Heatran-Mega', 'mega:heatran-mega'],
+    ['Latias-Mega', 'mega:latias-mega'],
+    ['Latios-Mega', 'mega:latios-mega'],
+  ])('resolves "%s" to %s', (sheetName, expected) => {
+    expect(resolveCatalogSpriteEntry(sheetName, roster)?.spriteUrl).toBe(expected);
   });
 });

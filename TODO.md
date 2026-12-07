@@ -26,6 +26,9 @@ Done when:
   Systems: `services/vgcPastes`, sample team catalog.
   Done check: the M-D tab loads in the catalog, and each variant's sprite
   resolves, with a test per variant. Manual verification: yes · Review: no
+  Blocked: Vanny's manual check of the live catalog's Reg M-D tab. Code,
+  tests and the variant list are in the repo; the COMPLETED.md entry waits on
+  that check.
 
 - **[Reg M-D Sample Teams] — Leg 2** *(Last touched: 2026-12-07 ·
   Re-checks: 0)*

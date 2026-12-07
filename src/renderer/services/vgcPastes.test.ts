@@ -214,21 +214,28 @@ describe('buildCatalogNotes', () => {
   });
 });
 
-// The sheet has no "Champions M-D" tab yet, and gviz serves its welcome tab
-// for unknown names - guards against a guessed tab entry going in early.
-describe('regulations without a sheet tab', () => {
+// The sheet added its "Champions M-D" tab by 2026-12-07 (171 teams). gviz
+// serves the welcome tab for an unknown name, so the exact tab name matters.
+describe('Reg M-D sheet tab', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
   });
 
-  it('leaves Reg M-D out of the catalog tab list', () => {
-    expect(VGC_PASTES_REGULATIONS).toEqual(['Reg M-A', 'Reg M-B', 'Reg M-C']);
+  it('lists Reg M-D after Reg M-C in the catalog tab list', () => {
+    expect(VGC_PASTES_REGULATIONS).toEqual(['Reg M-A', 'Reg M-B', 'Reg M-C', 'Reg M-D']);
   });
 
-  it('rejects a Reg M-D fetch without calling the sheet', async () => {
-    const fetchMock = vi.fn();
+  it('fetches the "Champions M-D" tab for Reg M-D', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: () => Promise.resolve(buildFixtureCsv([buildRow({ teamId: 'MD001' })])),
+    });
     vi.stubGlobal('fetch', fetchMock);
-    await expect(fetchVgcPasteRows('Reg M-D')).rejects.toThrow(/no Reg M-D tab/);
-    expect(fetchMock).not.toHaveBeenCalled();
+
+    const rows = await fetchVgcPasteRows('Reg M-D');
+    const url = new URL(fetchMock.mock.calls[0][0] as string);
+    expect(url.searchParams.get('sheet')).toBe('Champions M-D');
+    expect(rows.map((r) => r.id)).toEqual(['MD001']);
   });
 });

@@ -6,6 +6,7 @@
 - **Calc:** A Clear All button, a Field panel Reset and a Reset boosts button under each Pokémon's stats.
 - **Calc:** A Flash Fire toggle on each side of the Field panel. The boost carries over after Mega Evolving, so Mega Houndoom and Mega Heatran keep it, and it stacks with Mega Houndoom's Solar Power.
 - **Calc:** A Type row under each Pokémon's species for Soak, Protean, Color Change or Burn Up. Damage and STAB follow the new typing, an amber outline shows while it's changed, and picking a new species resets it.
+- **Teams:** The Sample Team Catalog now has a Reg M-D tab, with sprites for every Pokémon its teams use, including all of Tatsugiri's forms and Megas.
 - **Box:** A National Dex sort option next to Alphabetical and Custom order. Base forms come before their alternate forms, and favorites stay on top.
 
 ### Changed

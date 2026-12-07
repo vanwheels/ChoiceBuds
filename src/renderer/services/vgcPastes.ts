@@ -33,12 +33,12 @@ const SHEET_ID = '1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw';
 
 // Partial because the sheet adds a regulation's tab on its own schedule, not
 // ours. gviz silently serves the sheet's first (welcome) tab for an unknown
-// tab name, so a missing entry must stay missing rather than guessed - checked
-// 2026-11-24: no "Champions M-D" tab yet.
+// tab name, so a missing entry must stay missing rather than guessed.
 const REGULATION_TO_SHEET_TAB: Partial<Record<RegulationLabel, string>> = {
   'Reg M-A': 'Champions M-A',
   'Reg M-B': 'Champions M-B',
   'Reg M-C': 'Champions M-C',
+  'Reg M-D': 'Champions M-D',
 };
 
 /** Regulations the VGCPastes sheet has a tab for, oldest first - the catalog's tab list. */
