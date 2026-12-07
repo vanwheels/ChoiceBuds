@@ -17,7 +17,8 @@ AND together. Two consumers:
 - **`AddPokemonStatTable.tsx`** — serves Roster Swap, the "+ Add Pokémon"
   slot, and Box's "+ New Build" (all three call sites; `SpeciesPickerCard.tsx`
   no longer serves any of them as of Project Revision v2, though it's still
-  live for Battle Logger's opponent picker). A Mega form's own row matches
+  live for Battle Logger's opponent picker). Its filtering and row building
+  live in `hooks/useAddPokemonTableRows.ts`. A Mega form's own row matches
   an active type chip against the Mega slug's `calcSpecies.types` and an
   active ability chip against `getMegaAbility(slug)` (falling back to the
   base species' ability-tag membership when there's no confirmed override)

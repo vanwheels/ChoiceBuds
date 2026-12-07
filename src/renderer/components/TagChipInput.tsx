@@ -5,7 +5,7 @@
  * (matching/dedupe logic in utils/tagChipMatch.ts), and picking an option
  * adds a removable chip. Multiple chips are meant to AND together - that
  * combination lives in whichever picker wires this in (SpeciesPickerCard.tsx,
- * Box search, AddPokemonStatTable.tsx), not in this component.
+ * Box search, hooks/useAddPokemonTableRows.ts), not in this component.
  *
  * This is the only search input a consumer renders (Search & Filter:
  * Tag-Chip Redesign Leg 2 follow-up, see TODO.md - the first wiring pass
