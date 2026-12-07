@@ -166,6 +166,14 @@ Entries prior to this file's oldest are in:
   its 2026-12-03 boundary - named with the milestone slug since it shares a
   date with the archives above)
 
+## [AddPokemonStatTable Split] — Leg 1 (2026-12-07)
+
+Split the 527-line `AddPokemonStatTable.tsx` into a 130-line modal shell,
+`hooks/useAddPokemonTableRows.ts`, `AddPokemonStatTableGrid.tsx` and
+`AddPokemonFromBoxStrip.tsx`, with no behavior change. Manually verified
+the Add Pokémon modal (search, chips, sort, Mega rows, From Box, Box "+ New
+Build") looks and behaves as before. See commits cff4f61 and dc40067.
+
 ## [Click-Outside Dismiss] — Leg 1 (2026-12-07)
 
 `useDismissable` gained `enabled`/`ignoreRefs`/`dismissOnScroll`, and

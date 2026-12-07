@@ -13,15 +13,6 @@ Done when:
 - Every `npm run media` capture waits on a condition proving its content
   rendered, and the script passes twice in a row.
 
-- **[AddPokemonStatTable Split] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `components/AddPokemonStatTable.tsx` is 527 lines, past the 500-line hard
-  cap, and Click-Outside Dismiss Leg 2 edits it. Split it by concern
-  (module-level helpers and sub-components out of the page body). Repoint
-  comments that name moved symbols.
-  Done check: under 300 with no visible change; suite passes.
-  Manual verification: yes · Review: yes (refactor)
-
 - **[Click-Outside Dismiss] — Leg 2** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   `Modal.tsx`'s outside-click is opt-in via `onOverlayClick` so accidental
@@ -43,6 +34,15 @@ Done when:
   Review: no
 
 ## Unscheduled
+
+- **[Add Pokémon Mega Chip Tests] — Leg 1** *(Last touched: 2026-12-07 ·
+  Re-checks: 0)*
+  The Add Pokémon table's Mega chip matching (`matchesMegaChips` in
+  `hooks/useAddPokemonTableRows.ts`) has no tests; the split into a hook
+  makes it testable with `renderHook`. Cover type/ability chips against the
+  Mega's own values, the no-override ability fallback, and move chips using
+  the base species. The hook is at 301 lines, so put tests in their own file.
+  Done check: tests pass. Manual verification: no · Review: no
 
 - **[Auth Modal Backdrop Close] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
