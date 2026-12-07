@@ -14,22 +14,6 @@ Done when:
 - Every gap in `docs/investigations/reg-m-d.md` is closed or has its own
   TODO item.
 
-- **[Reg M-D Sample Teams] — Leg 1** *(Last touched: 2026-12-07 ·
-  Re-checks: 0)*
-  The VGCPastes sheet has a "Champions M-D" tab (171 teams, checked
-  2026-12-07). Add `'Reg M-D': 'Champions M-D'` to `services/vgcPastes.ts`'s
-  tab map and drop its "no M-D tab yet" comment. The tab names Tatsugiri's
-  Mega four ways (`Tatsugiri-Mega`, `Tatsugiri-Curly/Droopy/Stretchy-Mega`),
-  uses bare and named Tatsugiri forms, and has plain `Greninja`. Audit
-  catalog sprites for every M-D name the tab uses, fix misses, and list the
-  variants in `docs/investigations/reg-m-d-sample-teams.md` for Leg 2.
-  Systems: `services/vgcPastes`, sample team catalog.
-  Done check: the M-D tab loads in the catalog, and each variant's sprite
-  resolves, with a test per variant. Manual verification: yes · Review: no
-  Blocked: Vanny's manual check of the live catalog's Reg M-D tab. Code,
-  tests and the variant list are in the repo; the COMPLETED.md entry waits on
-  that check.
-
 - **[Reg M-D Sample Teams] — Leg 2** *(Last touched: 2026-12-07 ·
   Re-checks: 0)*
   `matchesSpecies` in `services/vgcRealSets.ts` matches on an exact

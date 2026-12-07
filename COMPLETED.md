@@ -168,3 +168,12 @@ Entries prior to this file's oldest are in:
 - [docs/archive/completed-2026-12-03-to-2026-12-07.md](docs/archive/completed-2026-12-03-to-2026-12-07.md)
   (the Small QoL & Media Tooling milestone's six legs, split out at its
   2026-12-07 boundary)
+
+## [Reg M-D Sample Teams] — Leg 1 (2026-12-07)
+
+The Sample Team Catalog now reads the sheet's "Champions M-D" tab, and the
+one sprite miss among its 121 species names, `Tatsugiri-Mega`, maps to
+Curly's Mega. Manually verified on the live web app: the Reg M-D tab loads
+its teams, and Tatsugiri forms and Megas, Latias, Heatran and Greninja rows
+all show sprites. Variants for Leg 2 are in
+`docs/investigations/reg-m-d-sample-teams.md`. See commit bf37059.
