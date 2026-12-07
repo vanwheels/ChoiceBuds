@@ -166,6 +166,17 @@ Entries prior to this file's oldest are in:
   its 2026-12-03 boundary - named with the milestone slug since it shares a
   date with the archives above)
 
+## [Click-Outside Dismiss] — Leg 1 (2026-12-07)
+
+`useDismissable` gained `enabled`/`ignoreRefs`/`dismissOnScroll`, and
+ContextMenu, MobileFilterPopover and TeamOverflowMenu moved onto it from inline
+listeners. `docs/investigations/click-outside-dismiss.md` audits every popover
+and splits Leg 2's modals. CalcDropdown was left alone because it was already
+on the hook through its panels. Manually verified: the overflow menu's trigger
+toggle, outside-click/Escape/scroll close, the context menu's outside-click and
+Escape close, and the mobile search popover staying open while typing. See
+commit b0b0508.
+
 ## [Box Nat Dex Sort] — Leg 1 (2026-12-03)
 
 Added a National Dex Box sort (dex number, base form first, then form name,

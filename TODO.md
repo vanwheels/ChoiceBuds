@@ -13,18 +13,6 @@ Done when:
 - Every `npm run media` capture waits on a condition proving its content
   rendered, and the script passes twice in a row.
 
-- **[Click-Outside Dismiss] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `hooks/useDismissable.ts` already handles Escape + outside click and 18
-  pickers use it. Audit every dropdown/popover/popup into
-  `docs/investigations/click-outside-dismiss.md` (including which modals
-  Leg 2 covers and which are excluded for holding unsaved typed input), and
-  move components with their own outside-click handlers (`ContextMenu`,
-  `MobileFilterPopover`, `CalcDropdown`, etc.) onto the hook.
-  Done check: the audit doc exists; a hook test covers inside vs. outside
-  clicks; each migrated dropdown closes on an outside click. Manual
-  verification: yes · Review: no
-
 - **[AddPokemonStatTable Split] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   `components/AddPokemonStatTable.tsx` is 527 lines, past the 500-line hard
