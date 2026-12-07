@@ -7,11 +7,11 @@
  * to the rows that mention it, fetches+parses only those pastes, and dedupes
  * the resulting move/item/ability/nature/EV bundles into an occurrence count.
  *
- * Species matching reuses `normalizeUsageCacheKey()`
- * (services/championsBattleData.ts) directly against the sheet's own
- * Showdown-format species text (VgcPasteTeamRow.species) - the scoping
- * session confirmed no new normalization is needed, since that section of
- * the sheet is copy-pasted straight out of Showdown exports already.
+ * Species matching keys through `toRealSetsSpeciesKey()` (below), which is
+ * `normalizeUsageCacheKey()` (services/championsBattleData.ts) plus a few
+ * PokeAPI-to-Showdown spelling aliases, against the sheet's own
+ * Showdown-format species text (VgcPasteTeamRow.species). The sheet match is
+ * exact except where `sheetTokenFeeds` documents a deliberate loosening.
  *
  * The fetch loop is deliberately sequential (a plain `for...of` with
  * `await`, never `Promise.all`) - CLAUDE.md's eighth exception requires
@@ -38,10 +38,58 @@ import type {
   VgcRealSetsEntry,
 } from '../types/pokemon';
 
-/** True when one of a row's own species tokens matches `targetSpecies` (key-normalized on both sides). */
+// PokeAPI-shaped spellings of names Showdown writes differently, so a lookup
+// arriving with either spelling shares one key and one cache entry.
+const SPECIES_KEY_ALIASES: Record<string, string> = {
+  'tatsugiri-curly': 'tatsugiri',
+  'greninja-battle-bond': 'greninja-bond',
+};
+
+/** Real-sets key for a species/Mega name: the usage-cache key with PokeAPI spellings folded onto Showdown's. */
+export function toRealSetsSpeciesKey(species: string): string {
+  const key = normalizeUsageCacheKey(species);
+  return SPECIES_KEY_ALIASES[key] ?? key;
+}
+
+function isTatsugiriKey(key: string): boolean {
+  return key === 'tatsugiri' || key.startsWith('tatsugiri-');
+}
+
+/**
+ * Whether a sheet species token can hold `targetKey`'s set. The sheet column
+ * is a pre-filter only: extractRealSetsForSpecies checks each fetched paste,
+ * so a loose match costs one extra fetch, never a wrong set. Loose on purpose
+ * (decided by Vanny, docs/investigations/reg-m-d-sample-teams.md):
+ * - Tatsugiri family-wide: the sheet writes bare "Tatsugiri" and form-less
+ *   "Tatsugiri-Mega", and a non-Mega token can still hold Tatsugirinite.
+ * - plain "Greninja" may be Battle Bond; the sheet never writes Greninja-Bond.
+ * Everything else stays exact, so a base lookup skips its Mega's rows.
+ */
+function sheetTokenFeeds(tokenKey: string, targetKey: string): boolean {
+  if (tokenKey === targetKey) return true;
+  if (isTatsugiriKey(tokenKey) && isTatsugiriKey(targetKey)) return true;
+  return tokenKey === 'greninja' && targetKey === 'greninja-bond';
+}
+
+/**
+ * The key a parsed paste member's set counts under. Mega comes from the held
+ * stone because parseShowdownText strips a Mega suffix back to base, and a
+ * plain-named Greninja with Battle Bond is Greninja-Bond (decided by Vanny).
+ */
+function pasteMemberKey(pokemon: ShowdownPokemon): string {
+  const megaSlug = getMegaApiSlug(pokemon.item, pokemon.species);
+  if (megaSlug) return toRealSetsSpeciesKey(megaSlug);
+  const key = toRealSetsSpeciesKey(pokemon.species);
+  if (key === 'greninja' && pokemon.ability?.trim().toLowerCase() === 'battle bond') {
+    return 'greninja-bond';
+  }
+  return key;
+}
+
+/** True when one of a row's own sheet species tokens could hold `targetSpecies`'s set - see sheetTokenFeeds. */
 export function matchesSpecies(rowSpecies: string[], targetSpecies: string): boolean {
-  const targetKey = normalizeUsageCacheKey(targetSpecies);
-  return rowSpecies.some((species) => normalizeUsageCacheKey(species) === targetKey);
+  const targetKey = toRealSetsSpeciesKey(targetSpecies);
+  return rowSpecies.some((species) => sheetTokenFeeds(toRealSetsSpeciesKey(species), targetKey));
 }
 
 /** Narrows a regulation's cached rows to only the ones that mention `targetSpecies`. */
@@ -114,7 +162,7 @@ export async function extractRealSetsForSpecies(
   matchingRows: VgcPasteTeamRow[],
   onProgress?: (progress: VgcRealSetsExtractionProgress) => void,
 ): Promise<VgcRealSetsEntry> {
-  const targetKey = normalizeUsageCacheKey(species);
+  const targetKey = toRealSetsSpeciesKey(species);
   const rawBundles: VgcRealSetBundle[] = [];
   let sampledTeamCount = 0;
   let processedRows = 0;
@@ -142,9 +190,7 @@ export async function extractRealSetsForSpecies(
       // in filterRowsBySpecies above) would never match anything parsed out
       // of the fetched paste text itself.
       const { pokemon } = parseShowdownText(paste.paste);
-      const match = pokemon.find(
-        (p) => normalizeUsageCacheKey(getMegaApiSlug(p.item, p.species) ?? p.species) === targetKey,
-      );
+      const match = pokemon.find((p) => pasteMemberKey(p) === targetKey);
       if (match) {
         sampledTeamCount++;
         rawBundles.push(toRealSetBundle(match));

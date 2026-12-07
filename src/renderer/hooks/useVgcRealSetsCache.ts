@@ -22,9 +22,9 @@ import type {
   VgcRealSetsCache,
   VgcRealSetsEntry,
 } from '../types/pokemon';
-import { normalizeUsageCacheKey } from '../services/championsBattleData';
 import {
   filterRowsBySpecies,
+  toRealSetsSpeciesKey,
   extractRealSetsForSpecies,
   type VgcRealSetsExtractionProgress,
 } from '../services/vgcRealSets';
@@ -93,7 +93,7 @@ export function useVgcRealSetsCache(): UseVgcRealSetsCacheReturn {
 
   const getCachedRealSets = useCallback(
     (regulation: RegulationLabel, species: string): VgcRealSetsEntry | null => {
-      const key = normalizeUsageCacheKey(species);
+      const key = toRealSetsSpeciesKey(species);
       return cache?.entriesByRegulation[regulation]?.[key] ?? null;
     },
     [cache],
@@ -120,7 +120,7 @@ export function useVgcRealSetsCache(): UseVgcRealSetsCacheReturn {
       try {
         const matchingRows = filterRowsBySpecies(availableRows, species);
         const entry = await extractRealSetsForSpecies(species, matchingRows, onProgress);
-        const key = normalizeUsageCacheKey(species);
+        const key = toRealSetsSpeciesKey(species);
         setCache((prev) => {
           const base = prev ?? createEmptyCache();
           return {

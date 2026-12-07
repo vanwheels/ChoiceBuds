@@ -37,3 +37,30 @@ Counts are team appearances on the tab.
 Other Mega spellings on the tab (`Floette-Eternal-Mega` and `Floette-Mega`,
 `Garchomp-Mega` and `Garchomp-Mega-Z`, `Raichu-Mega-X`/`-Y`) were already
 present in M-C and resolve unchanged.
+
+## Leg 2 proposal: which target each variant feeds
+
+Real-sets matching has two stages (`services/vgcRealSets.ts`).
+`filterRowsBySpecies` picks rows by the sheet's species column, then
+`extractRealSetsForSpecies` fetches each paste and keeps only the member
+whose own species (Mega re-derived from its held stone via
+`getMegaApiSlug`) equals the target. The paste stage is authoritative, so
+a sheet string that's ambiguous can feed several targets: the paste picks
+the form, and a wrong guess costs only one extra polite fetch.
+
+Targets reach the matcher as Showdown/calc names (`Tatsugiri`,
+`Tatsugiri-Droopy`, `Greninja-Bond`) or Mega slugs from `getMegaApiSlug`
+(`tatsugiri-curly-mega`, `latias-mega`).
+
+| Sheet string | Feeds | Why |
+|---|---|---|
+| Any Tatsugiri string (`Tatsugiri`, `-Droopy`, `-Stretchy`, `-Mega`, `-Curly-Mega`, `-Droopy-Mega`, `-Stretchy-Mega`) | every Tatsugiri target (3 forms, 3 Megas) | The sheet column is hand-typed: bare `Tatsugiri` may be any form, `Tatsugiri-Mega` names no form, and a non-Mega string can still hold Tatsugirinite in the paste. 22 rows at most, so the extra fetches are cheap. |
+| `Greninja` | `Greninja` and `Greninja-Bond` | No `Greninja-Bond` string is on the tab. In the paste, a Greninja with ability Battle Bond counts as `Greninja-Bond`, not base Greninja. |
+| `Heatran-Mega`, `Latias-Mega`, `Latios-Mega` | their Mega target only | Already exact; Leg 2 adds tests only. |
+
+Also: `Tatsugiri-Curly` (a PokeAPI-shaped name) keys as `Tatsugiri`, so
+both spellings share one cache entry. Every other species keeps exact
+matching, so a base Heatran lookup doesn't fetch the 15 Mega rows.
+
+Decided by Vanny, 2026-12-07: Tatsugiri matches family-wide, and Battle
+Bond (the ability) decides Greninja-Bond.

@@ -23,7 +23,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 import type { RegulationLabel, VgcRealSetsEntry } from '../types/pokemon';
-import { normalizeUsageCacheKey } from '../services/championsBattleData';
+import { toRealSetsSpeciesKey } from '../services/vgcRealSets';
 import type { UseVgcPastesCacheReturn } from './useVgcPastesCache';
 import type { UseVgcRealSetsCacheReturn } from './useVgcRealSetsCache';
 
@@ -81,7 +81,7 @@ export function useCalcRealSetsLookup(
           // sequential sample-paste fetch loop finishes. Overwritten by the
           // final, cached `result` below once the lookup completes.
           setEntry({
-            species: normalizeUsageCacheKey(species),
+            species: toRealSetsSpeciesKey(species),
             sampledTeamCount: sampleProgress.sampledTeamCount,
             bundles: sampleProgress.bundles,
             fetchedAt: Date.now(),
