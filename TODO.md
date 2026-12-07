@@ -14,17 +14,6 @@ Done when:
 - Every gap in `docs/investigations/reg-m-d.md` is closed or has its own
   TODO item.
 
-- **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-07 ·
-  Re-checks: 2)*
-  Close the remaining "Gaps to close after launch" in
-  `docs/investigations/reg-m-d.md`: the Heatranite/Tatsugirinite/
-  Latiasite/Latiosite spellings on Serebii's items page and a Bulbapedia
-  cross-check. Retry both sources once. If they're still unavailable, close
-  the gaps on Showdown's data plus the VGCPastes M-D tab, which uses all
-  four spellings (decided by Vanny, 2026-12-07). Systems: docs only.
-  Done check: every gap in that doc is closed or has its own TODO item.
-  Manual verification: no · Review: no
-
 ## Unscheduled
 
 - **[Real Sets Cache Invalidation] — Leg 1** *(Last touched: 2026-12-07 ·

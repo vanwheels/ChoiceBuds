@@ -197,3 +197,11 @@ Tatsugiri-Droopy-Mega and Latias-Mega show sets. Run 47900680940, held
 over from the outage, still shows as queued for 8431438 and can't be
 cancelled; if it ever runs, push to `main` again to redeploy. See commit
 bf850ed.
+
+## [Reg M-D Data Cross-check] — Leg 1 (2026-12-07)
+
+Retried Serebii's items page (still no Heatranite, Tatsugirinite,
+Latiasite or Latiosite) and Bulbapedia (still 403), then closed gaps 4, 5
+and 7 in `docs/investigations/reg-m-d.md` on Showdown's `items.ts`,
+`@smogon/calc` and the VGCPastes M-D tab, which all use the four
+spellings. See commit f98d9d1.
