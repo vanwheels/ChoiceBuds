@@ -166,6 +166,15 @@ Entries prior to this file's oldest are in:
   its 2026-12-03 boundary - named with the milestone slug since it shares a
   date with the archives above)
 
+## [Click-Outside Dismiss] — Leg 2 (2026-12-07)
+
+Every modal the audit doc covers now passes `onOverlayClick`, Add Pokémon
+included, and `Modal.tsx`'s header states the exclusion rule. Manually
+verified on web: Add Pokémon, Export, Export Image and Browse Sample Teams
+close on a backdrop click, Add Pokémon stays open on clicks inside its
+panel, and Import Team, Save to Library and Team Sheet PDF don't close. See
+commit 2a85e85.
+
 ## [AddPokemonStatTable Split] — Leg 1 (2026-12-07)
 
 Split the 527-line `AddPokemonStatTable.tsx` into a 130-line modal shell,

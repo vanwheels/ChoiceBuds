@@ -13,15 +13,6 @@ Done when:
 - Every `npm run media` capture waits on a condition proving its content
   rendered, and the script passes twice in a row.
 
-- **[Click-Outside Dismiss] — Leg 2** *(Last touched: 2026-12-03 ·
-  Re-checks: 0)*
-  `Modal.tsx`'s outside-click is opt-in via `onOverlayClick` so accidental
-  clicks don't discard typed input. Wire it on every modal the Leg 1 audit
-  doc doesn't exclude (exclusion rule: closing would lose text the user
-  typed), Add Pokémon included, and update `Modal.tsx`'s header comment.
-  Done check: each covered modal closes on a backdrop click, Add Pokémon
-  included; excluded modals don't. Manual verification: yes · Review: no
-
 - **[Media Content-Ready Waits] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   `.claude/rules/media-capture.md` says to wait for proof that content loaded
