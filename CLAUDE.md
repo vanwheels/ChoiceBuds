@@ -136,8 +136,9 @@ cross-device sync, web build, and gender/form handling.
 - **Verify a scoping premise about a data store before building on it:**
   grep the store's consumers and confirm the premise holds (see
   `docs/postmortems/calc-page-rework.md`).
-- **Deferred means tracked:** any "deferred" in a leg's COMPLETED.md entry
-  gets a matching TODO.md item in the same commit (see
+- **Deferred means tracked:** any "deferred" in a leg's COMPLETED.md entry,
+  and any gap an investigation or audit doc puts outside a leg's scope, gets
+  a matching TODO.md item in the same commit (see
   `docs/postmortems/calc-page-rework.md`).
 - **Table-driven fixes get a sibling check:** before closing a fix for one
   species/row in Mega, form or sprite code, ask which other rows share the

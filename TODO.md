@@ -3,16 +3,6 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
-## Current Milestone: Small QoL & Media Tooling
-
-Done when:
-- The Box can be sorted by National Dex number, forms included, and
-  `BoxPage.tsx` is under ~250 lines.
-- Every dropdown, popover and popup closes on an outside click, except modals
-  holding unsaved typed input, which the audit doc lists as exceptions.
-- Every `npm run media` capture waits on a condition proving its content
-  rendered, and the script passes twice in a row.
-
 ## Unscheduled
 
 - **[Add Pokémon Mega Chip Tests] — Leg 1** *(Last touched: 2026-12-07 ·
@@ -43,6 +33,34 @@ Done when:
   because the fields are short.
   Done check: the behavior matches the decision. Manual verification: yes ·
   Review: no
+
+- **[Box Entry Rename Backdrop Close] — Leg 1** *(Last touched: 2026-12-07 ·
+  Re-checks: 0)*
+  `BoxEntryModal` closes on a backdrop click mid-rename and drops the typed
+  draft, which breaks the typed-input exclusion in
+  `docs/investigations/click-outside-dismiss.md`. Either skip the backdrop
+  close while a rename draft is open or commit the draft on close.
+  Done check: a backdrop click mid-rename no longer loses the draft.
+  Manual verification: yes · Review: no
+
+- **[Calc Popup Outside-Click Close] — Leg 1** *(Last touched: 2026-12-07 ·
+  Re-checks: 0)*
+  `CalcPopup` has its own overlay shell with no outside-click close, so it's
+  the one popup the Click-Outside Dismiss milestone left out. It stays
+  mounted while hidden, so closing loses nothing. Decide whether a backdrop
+  click should hide it, and wire it if so.
+  Done check: the behavior matches the decision. Manual verification: yes ·
+  Review: no
+
+- **[Investigation Doc Gap Triage] — Leg 1** *(Last touched: 2026-12-07 ·
+  Re-checks: 0)*
+  Older investigation docs list out-of-scope gaps with no TODO item:
+  `live-calc-layout-rework-scope.md` (Battle Log auto-populate, doubles
+  support) and `live-calc-turn-order-speed-stage-boosts-scope.md` (defender
+  paralysis and Tailwind/weather Speed untracked). File each one that still
+  applies as its own item, and note the rest as superseded in the doc.
+  Done check: every listed gap has a TODO item or a superseded note.
+  Manual verification: no · Review: no
 
 - **[Reg M-D Sample Teams] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 1)*

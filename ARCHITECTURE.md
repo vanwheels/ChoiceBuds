@@ -34,7 +34,10 @@ Nested settings singletons need explicit field backfills
   and item legality are cumulative per-regulation allowlists
   (`regulationRosters.ts`, `regulationItems.ts`) that
   `utils/pokemonRules.ts` looks up; each regulation adds to the one before.
-- `components/` — presentational only.
+- `components/` — presentational only. Menus and popovers close through
+  `hooks/useDismissable` (outside click, Escape, scroll). Modals opt into
+  backdrop close with `Modal.tsx`'s `onOverlayClick`, except those holding
+  composed typed input, so a stray click can't lose work.
 
 → [renderer-layers.md](docs/architecture/renderer-layers.md)
 

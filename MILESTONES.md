@@ -152,3 +152,8 @@ milestone.
   gendered calc Mega toggles, duplicate bare Aegislash roster row dropped,
   `CalcPokemonPanel` split —
   [post-mortem](docs/postmortems/calc-type-override-and-form-fixes.md)
+- **Small QoL & Media Tooling** — 2026-12-03 to 2026-12-07 — Shipped — Box
+  National Dex sort, outside-click close for menus, popovers and non-form
+  modals, content-ready waits for every `npm run media` capture, `BoxPage`
+  and `AddPokemonStatTable` splits —
+  [post-mortem](docs/postmortems/small-qol-and-media-tooling.md)
