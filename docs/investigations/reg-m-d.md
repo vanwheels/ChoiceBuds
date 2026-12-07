@@ -6,8 +6,9 @@ Research for `TODO.md`'s `[Reg M-D Data Research] — Leg 1`, done
 (exception #2) and Showdown source reads (exception #7). Bulbapedia's
 "Ranked Battles Seasons in Pokémon Champions" and "Regulation Sets in
 Pokémon Champions" pages returned HTTP 403 to automated fetches, so
-nothing here is cross-checked against Bulbapedia yet. The post-launch
-re-check leg covers that.
+nothing here is cross-checked against Bulbapedia. A 2026-12-07 retry
+still got 403s, so Showdown and the VGCPastes M-D tab stand in for it
+(gap 5).
 
 Status of each change: **confirmed** means a primary source states it.
 **Provisional** means it comes from Showdown's mainline `data/`, which
@@ -33,6 +34,9 @@ datamine Vanny relayed (§9), and needs a Serebii re-check after launch.
 | GD | Launch game data diff, [`reg-m-d-game-data-diff.txt`](reg-m-d-game-data-diff.txt), from Vanny, "reliable" (§10) | 2026-12-02 |
 | S8 | serebii.net/pokemonchampions/rankedbattle/seasonm-9.shtml; regulationm-d.shtml and pokedex-champions/{tatsugiri,greninja,latias,latios} re-read | 2026-12-02 |
 | D3 | smogon/pokemon-showdown `data/mods/champions/learnsets.ts`, `moves.ts`, `abilities.ts` at master after 273d6e767 ("Implement Champions v1.3.0 data") and d5a4a8f1e (balance changes) | 2026-12-02 |
+| S9 | serebii.net/pokemonchampions/items.shtml re-read; Bulbapedia's two pages above retried (403) | 2026-12-07 |
+| D4 | smogon/pokemon-showdown `data/items.ts` at master 20923d437 | 2026-12-07 |
+| VP | VGCPastes sheet, "Champions M-D" tab (the tab `services/vgcPastes.ts` reads) | 2026-12-07 |
 
 Showdown's `data/mods/champions/` has no M-D changes yet. Its last commit
 was 2026-11-15, Last Resort. No source returned a 404 except
@@ -80,8 +84,8 @@ S4's "Newly Useable Pokémon" table, read in full, has only 7 rows:
 
 | Mega | Stone | Ability | Base stats | Status |
 |---|---|---|---|---|
-| Mega Heatran | Heatranite | Water Compaction (+2 Def when hit by a Water move) | 91/120/106/175/141/67 (700) | ability and stats confirmed (S3, S6). Stone name provisional (D1, D2; S7 doesn't list it yet) |
-| Mega Tatsugiri (Curly/Droopy/Stretchy) | Tatsugirinite | Premium Grade (+1 SpA on switch-in) | 68/65/90/135/125/92 (575), all three forms | stats confirmed (S6). Stone provisional (D1, D2). Ability name from Vanny, 2026-11-24. S6's ability field is still blank, and D1 holds placeholder base abilities (Commander/Storm Drain), the same pattern Reg M-C's Megas had before launch. Effect from S3 |
+| Mega Heatran | Heatranite | Water Compaction (+2 Def when hit by a Water move) | 91/120/106/175/141/67 (700) | ability and stats confirmed (S3, S6). Stone confirmed as Heatranite (D2, D4, VP; S9 still doesn't list it) |
+| Mega Tatsugiri (Curly/Droopy/Stretchy) | Tatsugirinite | Premium Grade (+1 SpA on switch-in) | 68/65/90/135/125/92 (575), all three forms | stats confirmed (S6). Stone confirmed as Tatsugirinite (D2, D4, VP). Ability name from Vanny, 2026-11-24. S6's ability field is still blank, and D1 holds placeholder base abilities (Commander/Storm Drain), the same pattern Reg M-C's Megas had before launch. Effect from S3 |
 
 - S3 says "4 Mega Evolutions". S4's four Mega rows are Mega Heatran plus
   three Mega Tatsugiri forms, so no Mega for an unnamed species is implied.
@@ -310,11 +314,20 @@ DM1 where they differ:
 2. ~~The M-D season rows~~: M-9 added (§10). M-10/M-11 waived by Vanny
    (2026-12-02); add them when their dates matter.
 3. ~~Mega Tatsugiri's ability name~~: Special Order (GD, §10).
-4. Heatranite and Tatsugirinite on S7, to confirm the provisional spelling.
-5. A Bulbapedia cross-check of everything above, once its pages are
-   reachable.
+4. ~~Heatranite and Tatsugirinite on S7~~: S9 still doesn't list
+   either, so confirmed on D2, D4 and VP instead, which all use those
+   spellings (VP: 15 and 13 sets). Decided by Vanny, 2026-12-07.
+5. ~~A Bulbapedia cross-check of everything above~~: Bulbapedia still
+   403s (S9), so closed on Showdown (D3, D4) plus VP per Vanny,
+   2026-12-07. VP has sets for 20 of the 24 M-D species (none yet for
+   Grumpig, Seviper, Kecleon or Porygon-Z) and for six of DM1's eight
+   items (none yet for Flame Orb or Adrenaline Orb). VP is usage data, so
+   a missing species or item there is no evidence against legality, and
+   nothing on it contradicts the doc.
 6. ~~Showdown's `champions` mod cross-check of the S5 balance changes~~:
    matches (D3, §10).
-7. Latiasite/Latiosite spelling against S7. ~~Mega Latias/Latios's
+7. ~~Latiasite/Latiosite spelling against S7~~: same as 4. S9 doesn't
+   list them; D2, D4 and VP (8 and 2 sets) spell them Latiasite and
+   Latiosite. ~~Mega Latias/Latios's
    abilities~~: Levitate (GD, §10).
 8. ~~DM1's eight hold items against S7~~: final per Vanny (2026-12-01).
