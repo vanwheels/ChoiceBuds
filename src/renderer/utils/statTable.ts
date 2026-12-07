@@ -2,10 +2,10 @@
  * statTable.ts - Pure Sort/BST Helpers for the Add Pokémon Sortable
  * Base-Stat Table (Add Pokémon: Sortable Base-Stat Table Leg 1, see TODO.md)
  *
- * Split out of AddPokemonStatTable.tsx so the actual sort/BST math is
- * unit-testable, matching the rest of the app's pure-utils testing
- * convention (CLAUDE.md) - the component itself only wires this to
- * search/legality filtering and rendering.
+ * Kept pure so the actual sort/BST math is unit-testable, matching the rest
+ * of the app's pure-utils testing convention (CLAUDE.md) -
+ * hooks/useAddPokemonTableRows.ts only wires this to search/legality
+ * filtering, and AddPokemonStatTableGrid.tsx to rendering.
  */
 import type { PokemonStats } from '../types/pokemon';
 

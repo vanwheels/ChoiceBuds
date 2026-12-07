@@ -11,7 +11,7 @@
  * usePokemonTypeFilter/usePokemonMoveFilter/usePokemonAbilityFilter, matched
  * against the entry's underlying species, Mega-aware via
  * utils/boxChipMatch.ts) and the plain-text query (matched against label OR
- * species) are the same split AddPokemonStatTable.tsx/SpeciesPickerCard.tsx
+ * species) are the same split useAddPokemonTableRows.ts/SpeciesPickerCard.tsx
  * use - see either file's header comment for the full writeup.
  *
  * Two `TagChipInput` instances share this one `chips`/`search` state - the
