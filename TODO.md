@@ -39,6 +39,17 @@ Done when:
 
 ## Unscheduled
 
+- **[Real Sets Cache Invalidation] — Leg 1** *(Last touched: 2026-12-07 ·
+  Re-checks: 0)*
+  `useVgcRealSetsCache.ts` keeps each (regulation, species) entry forever,
+  and refreshing the Sample Team Catalog doesn't clear it. So a lookup made
+  before a matching fix (Reg M-D Sample Teams Leg 2's Tatsugiri/Greninja
+  variants) or before new teams land on the sheet keeps its old,
+  possibly empty, result. Decide between clearing a regulation's entries on
+  catalog refresh and a version stamp that drops stale entries.
+  Done check: a cached empty entry is replaced after the chosen trigger.
+  Manual verification: yes · Review: yes
+
 - **[Add Pokémon Mega Chip Tests] — Leg 1** *(Last touched: 2026-12-07 ·
   Re-checks: 0)*
   The Add Pokémon table's Mega chip matching (`matchesMegaChips` in
