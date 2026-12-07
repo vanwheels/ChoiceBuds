@@ -52,7 +52,7 @@ export default function AddToTeamDialog({
   };
 
   return (
-    <Modal panelClassName="max-w-sm">
+    <Modal panelClassName="max-w-sm" onOverlayClick={onClose}>
       <div className="px-5 py-4 border-b border-zinc-700 flex items-center justify-between">
         <h2 className="text-base font-bold text-zinc-100">Add to Team</h2>
         <button

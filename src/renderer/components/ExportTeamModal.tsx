@@ -77,7 +77,7 @@ export default function ExportTeamModal({
   };
 
   return (
-    <Modal>
+    <Modal onOverlayClick={onClose}>
       <div className="px-6 py-4 border-b border-zinc-700 flex items-center justify-between">
         <h2 className="text-xl font-bold text-zinc-100">{title}</h2>
         <button onClick={onClose} className="text-zinc-400 hover:text-zinc-200 transition-colors">

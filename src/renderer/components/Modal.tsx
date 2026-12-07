@@ -19,12 +19,15 @@
  * (max-width/max-height) varies per modal, so it's the one thing left to the
  * caller via `panelClassName` rather than baked in here.
  *
- * Click-outside-to-close is opt-in via `onOverlayClick` (BoxEntryModal.tsx's
- * first consumer, Team Editor & Box Fixes Leg 2, see TODO.md) rather than
- * always-on, since most existing callers are forms/dialogs where an
- * accidental outside click shouldn't silently discard in-progress input.
- * The panel itself stops propagation so a click inside it never reaches the
- * overlay's own handler.
+ * Click-outside-to-close is opt-in via `onOverlayClick` rather than
+ * always-on, because an accidental outside click shouldn't silently discard
+ * text the user typed. The rule (docs/investigations/click-outside-dismiss.md):
+ * pass it unless closing would lose composed text - a name, a paste, form
+ * fields. A search/filter query doesn't count, so Add Pokémon and the other
+ * search modals pass it; ImportTeamModal, SaveToLibraryDialog and
+ * TeamSheetPdfModal deliberately don't. A new modal should pick a side by
+ * that rule, not by copying a neighbour. The panel stops propagation so a
+ * click inside it never reaches the overlay's handler.
  *
  * Renders through a portal to document.body rather than in place (Export
  * Modal Stacking Fix, see TODO.md): PokemonCard.tsx's root motion.div uses

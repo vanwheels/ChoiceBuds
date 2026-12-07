@@ -86,7 +86,7 @@ export default function AddPokemonStatTable({
     // could squeeze matching rows out of view below the fold. A fixed
     // height keeps the dialog's size constant regardless of result count -
     // the table's own overflow-auto area handles scrolling as before.
-    <Modal panelClassName="max-w-5xl h-[85vh]">
+    <Modal panelClassName="max-w-5xl h-[85vh]" onOverlayClick={onClose}>
       <div className="px-6 py-4 border-b border-zinc-700 flex items-center justify-between shrink-0">
         <h2 className="text-xl font-bold text-zinc-100">Add Pokémon</h2>
         <button onClick={onClose} className="text-zinc-400 hover:text-zinc-200 transition-colors">

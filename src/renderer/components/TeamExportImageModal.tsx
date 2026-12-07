@@ -129,7 +129,7 @@ export default function TeamExportImageModal({
   };
 
   return (
-    <Modal panelClassName="max-w-6xl max-h-[90vh]">
+    <Modal panelClassName="max-w-6xl max-h-[90vh]" onOverlayClick={onClose}>
       {/* Single consolidated top bar - title, poster controls, and export actions all in
           one row (deliberately OUTSIDE posterRef so none of it gets rasterized into the
           exported image). The standalone "Close" button was dropped - the X here already

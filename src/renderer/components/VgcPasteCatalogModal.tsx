@@ -86,7 +86,7 @@ export default function VgcPasteCatalogModal({
   }, [rows, searchQuery]);
 
   return (
-    <Modal panelClassName="max-w-2xl max-h-[85vh]">
+    <Modal panelClassName="max-w-2xl max-h-[85vh]" onOverlayClick={onClose}>
       {/* Modal Header */}
       <div className="px-6 py-4 border-b border-zinc-700 flex items-center justify-between">
         <h2 className="text-xl font-bold text-zinc-100">Browse Sample Teams</h2>

@@ -44,6 +44,16 @@ Done when:
   the base species. The hook is at 301 lines, so put tests in their own file.
   Done check: tests pass. Manual verification: no · Review: no
 
+- **[Modal Drag-Release Close] — Leg 1** *(Last touched: 2026-12-07 ·
+  Re-checks: 0)*
+  `Modal.tsx` closes on the overlay's `click`, and a click whose mousedown
+  started inside the panel and whose mouseup lands on the backdrop fires on
+  the overlay. So drag-selecting text in Add Pokémon's search box and
+  releasing outside the panel closes the modal. Close only when the
+  mousedown also started on the overlay.
+  Done check: a drag-release onto the backdrop doesn't close; a plain
+  backdrop click still does. Manual verification: yes · Review: no
+
 - **[Auth Modal Backdrop Close] — Leg 1** *(Last touched: 2026-12-03 ·
   Re-checks: 0)*
   `WebAuthScreen.tsx` closes on any backdrop click even while its

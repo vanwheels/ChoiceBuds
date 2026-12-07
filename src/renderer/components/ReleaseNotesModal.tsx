@@ -24,7 +24,7 @@ export default function ReleaseNotesModal({ releaseNotesState }: ReleaseNotesMod
   const { isLoading, currentReleaseNotes, markAsSeen } = releaseNotesState;
 
   return (
-    <Modal panelClassName="max-w-lg max-h-[80vh]">
+    <Modal panelClassName="max-w-lg max-h-[80vh]" onOverlayClick={markAsSeen}>
       <div className="px-6 py-4 border-b border-zinc-700 flex items-center justify-between">
         <h2 className="text-xl font-bold text-zinc-100">What's New in {CURRENT_APP_VERSION}</h2>
         <button

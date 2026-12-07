@@ -97,7 +97,7 @@ export default function FavoritePokemonEditor({
 
       <AnimatePresence>
         {isOpen && (
-          <Modal panelClassName="max-w-sm max-h-[85vh]">
+          <Modal panelClassName="max-w-sm max-h-[85vh]" onOverlayClick={handleClose}>
             <div className="flex items-center justify-between gap-2 border-b border-zinc-700 px-6 py-4">
               <h2 className="text-xl font-bold text-zinc-100">Favorite Pokémon</h2>
               <button

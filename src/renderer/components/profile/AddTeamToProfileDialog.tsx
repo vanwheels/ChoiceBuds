@@ -98,7 +98,7 @@ export default function AddTeamToProfileDialog({
   };
 
   return (
-    <Modal panelClassName="max-w-2xl max-h-[85vh]">
+    <Modal panelClassName="max-w-2xl max-h-[85vh]" onOverlayClick={onClose}>
       <div className="px-6 py-4 border-b border-zinc-700 flex items-center justify-between">
         <h2 className="text-xl font-bold text-zinc-100">Add Team</h2>
         <button

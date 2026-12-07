@@ -11,6 +11,7 @@
 ### Changed
 - **Calc:** The Load from Team list now shows the calc's current regulation first, then the other regulations newest-first, alphabetical within each.
 - **Settings:** The default regulation now moves to Reg M-D if it was set to the previous latest regulation. A deliberately chosen older regulation is kept.
+- **General:** Most dialogs, Add Pokémon included, now close when you click outside them. Dialogs holding typed text stay open.
 
 ### Fixed
 - **Calc:** Picking an item, ability, move or species now closes its hover tooltip right away.
