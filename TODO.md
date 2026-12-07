@@ -3,6 +3,53 @@
 Format follows the global Task Tracking rules; items are listed
 highest-to-lowest priority within each section.
 
+## Current Milestone: Reg M-D Sample Teams
+
+Done when:
+- M-D sample teams load in the catalog, and every M-D species and form
+  name the sheet's "Champions M-D" tab uses shows the right sprite.
+- Real sets for each M-D Mega and form the sheet uses (Tatsugiri's forms
+  and Megas, Heatran-Mega, Latias-Mega, Latios-Mega, Greninja) come from
+  the matching rows.
+- Every gap in `docs/investigations/reg-m-d.md` is closed or has its own
+  TODO item.
+
+- **[Reg M-D Sample Teams] — Leg 1** *(Last touched: 2026-12-07 ·
+  Re-checks: 0)*
+  The VGCPastes sheet has a "Champions M-D" tab (171 teams, checked
+  2026-12-07). Add `'Reg M-D': 'Champions M-D'` to `services/vgcPastes.ts`'s
+  tab map and drop its "no M-D tab yet" comment. The tab names Tatsugiri's
+  Mega four ways (`Tatsugiri-Mega`, `Tatsugiri-Curly/Droopy/Stretchy-Mega`),
+  uses bare and named Tatsugiri forms, and has plain `Greninja`. Audit
+  catalog sprites for every M-D name the tab uses, fix misses, and list the
+  variants in `docs/investigations/reg-m-d-sample-teams.md` for Leg 2.
+  Systems: `services/vgcPastes`, sample team catalog.
+  Done check: the M-D tab loads in the catalog, and each variant's sprite
+  resolves, with a test per variant. Manual verification: yes · Review: no
+
+- **[Reg M-D Sample Teams] — Leg 2** *(Last touched: 2026-12-07 ·
+  Re-checks: 0)*
+  `matchesSpecies` in `services/vgcRealSets.ts` matches on an exact
+  normalized key, so `Tatsugiri-Mega` or bare `Tatsugiri` rows never feed a
+  Droopy/Stretchy target, and Greninja (Battle Bond) may miss plain
+  `Greninja` rows. Using Leg 1's variant list, propose in the investigation
+  doc which target each variant feeds, get Vanny's call, then implement.
+  Systems: `services/vgcRealSets`.
+  Done check: tests written from the variant list pass, and the live
+  real-sets panel shows M-D sets for a Tatsugiri Mega and Latias-Mega.
+  Manual verification: yes · Review: no
+
+- **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-07 ·
+  Re-checks: 2)*
+  Close the remaining "Gaps to close after launch" in
+  `docs/investigations/reg-m-d.md`: the Heatranite/Tatsugirinite/
+  Latiasite/Latiosite spellings on Serebii's items page and a Bulbapedia
+  cross-check. Retry both sources once. If they're still unavailable, close
+  the gaps on Showdown's data plus the VGCPastes M-D tab, which uses all
+  four spellings (decided by Vanny, 2026-12-07). Systems: docs only.
+  Done check: every gap in that doc is closed or has its own TODO item.
+  Manual verification: no · Review: no
+
 ## Unscheduled
 
 - **[Add Pokémon Mega Chip Tests] — Leg 1** *(Last touched: 2026-12-07 ·
@@ -60,30 +107,6 @@ highest-to-lowest priority within each section.
   paralysis and Tailwind/weather Speed untracked). File each one that still
   applies as its own item, and note the rest as superseded in the doc.
   Done check: every listed gap has a TODO item or a superseded note.
-  Manual verification: no · Review: no
-
-- **[Reg M-D Sample Teams] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 1)*
-  Blocked: the VGCPastes sheet had no M-D tab on 2026-12-03 (its tabs stop
-  at Champions M-C).
-  Confirm the VGCPastes sheet has a "Champions M-D" tab, then add
-  `'Reg M-D': 'Champions M-D'` to `services/vgcPastes.ts`'s tab map and drop
-  its "no M-D tab yet" comment. If the tab still doesn't exist, mark this
-  item Blocked instead. Re-check Reg M-D Data Cross-check's sources in the
-  same pass and bump its counter.
-  Done check: M-D sample teams load in the app. Manual verification: yes ·
-  Review: no
-
-- **[Reg M-D Data Cross-check] — Leg 1** *(Last touched: 2026-12-03 ·
-  Re-checks: 2)*
-  Blocked: on 2026-12-03 Serebii's items page still didn't list the four
-  stones, and Bulbapedia's stone pages returned 403 to scripted fetches.
-  Close the remaining "Gaps to close after launch" in
-  `docs/investigations/reg-m-d.md`: the Heatranite/Tatsugirinite/
-  Latiasite/Latiosite spellings on Serebii's items page and a Bulbapedia
-  cross-check. The VGCPastes tab map is tracked separately under Reg M-D
-  Sample Teams.
-  Done check: every gap in that doc is closed or has its own TODO item.
   Manual verification: no · Review: no
 
 - **[TypeScript 7 Upgrade] — Leg 1** *(Last touched: 2026-12-02 ·
