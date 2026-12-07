@@ -13,6 +13,13 @@ import {
   DEMO_TEAMS_DATABASE,
   EMPTY_TEAMS_DATABASE,
 } from './demoData.mjs';
+import {
+  DEMO_SPECIES,
+  waitForEmptyTeams,
+  waitForImagesInView,
+  waitForSpeciesSprites,
+  waitForSpeedTiers,
+} from './ready.mjs';
 import { OUT_DIR, WEB_URL, importTeam, openTab, seed, waitForTeamsPage } from './session.mjs';
 
 // Recorded larger than the GIF and scaled down, so text stays crisp after
@@ -30,9 +37,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const importDemoTeam = (page, typeDelay) =>
   importTeam(page, DEMO_TEAM_NAME, DEMO_IMPORT_TEXT, typeDelay);
 
+/** How far below the viewport top the Speed Tiers GIF scrolls the Trick Room row. */
+const TRICK_ROOM_TOP = 40;
+
 /**
  * Each GIF: `db` is seeded before load, `prepare` gets the page to the
- * clip's first frame, `act` is the one interaction that's recorded.
+ * clip's first frame and ends on a content-ready wait (ready.mjs), `act` is
+ * the one interaction that's recorded and ends once its result has rendered,
+ * so the hold frames show it.
  */
 const GIFS = [
   {
@@ -47,21 +59,34 @@ const GIFS = [
       await seed(page, EMPTY_TEAMS_DATABASE);
       await page.reload();
       await waitForTeamsPage(page);
-      await page.waitForLoadState('networkidle');
+      await waitForEmptyTeams(page);
     },
-    act: (page) => importDemoTeam(page, 40),
+    act: async (page) => {
+      await importDemoTeam(page, 40);
+      await waitForSpeciesSprites(page, DEMO_SPECIES);
+    },
   },
   {
     name: 'speed-tiers-trick-room.gif',
     db: DEMO_TEAMS_DATABASE,
     prepare: async (page) => {
       await openTab(page, 'Speed Tiers', DEMO_TEAM_NAME);
+      await waitForSpeedTiers(page);
       // The reorder happens in the list below the field controls; scroll so
       // the Trick Room row sits at the top and the list fills the frame.
       await page.mouse.move(VIEWPORT.width / 2, VIEWPORT.height / 2);
-      const { y } = await page.getByText('Trick Room', { exact: true }).boundingBox();
-      await page.mouse.wheel(0, y - 40);
-      await sleep(500);
+      const label = page.getByText('Trick Room', { exact: true });
+      const { y } = await label.boundingBox();
+      await page.mouse.wheel(0, y - TRICK_ROOM_TOP);
+      // mouse.wheel doesn't wait for the scroll; the newly exposed sprites
+      // only count once the row has actually arrived.
+      const handle = await label.elementHandle();
+      await page.waitForFunction(
+        ([el, top]) => Math.abs(el.getBoundingClientRect().top - top) < 2,
+        [handle, TRICK_ROOM_TOP],
+        { timeout: 10000 },
+      );
+      await waitForImagesInView(page, DEMO_SPECIES.length);
     },
     act: async (page) => {
       const toggle = page.locator(
@@ -71,6 +96,7 @@ const GIFS = [
       await toggle.click();
       await sleep(1800);
       await toggle.click();
+      await waitForImagesInView(page, DEMO_SPECIES.length);
     },
   },
 ];

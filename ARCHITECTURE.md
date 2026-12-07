@@ -97,6 +97,9 @@ writes the README's PNGs and GIFs to `docs/media/`. The GIFs come from
 Playwright video converted by the system `ffmpeg` (`scripts/media/gifs.mjs`).
 `scripts/media/freezeDemoTeam.mjs` builds that JSON by running a Showdown
 export through the real Import Team modal, so screenshots match a real import.
+Every capture and GIF first frame waits on a content-ready check in
+`scripts/media/ready.mjs` (data rendered, sprites in view decoded), since
+`networkidle` can fire before late sprite loads land.
 Run it before tagging a release that changed a pictured screen.
 
 ## Feature deep-dives

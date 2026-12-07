@@ -10,6 +10,7 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { DEMO_TEAM_NAME, DEMO_TEAMS_DATABASE } from './media/demoData.mjs';
 import { captureGifs } from './media/gifs.mjs';
+import { waitForMobileTeams, waitForSpeedTiers, waitForTypeMatchup } from './media/ready.mjs';
 import {
   OUT_DIR,
   ensureServer,
@@ -28,13 +29,21 @@ const WIDE = { width: 1600, height: 900 };
 /**
  * Screens to capture. `tab` is the sidebar label to click first (null =
  * landing tab). `fitHeight` grows the viewport to the page's full content
- * height, for screens whose point is below the fold.
+ * height, for screens whose point is below the fold. `ready` runs last,
+ * right before the screenshot, and resolves once the pictured content has
+ * rendered (scripts/media/ready.mjs).
  */
 const SHOTS = [
-  { name: 'teams.png', viewport: WIDE, tab: null, fitHeight: true },
-  { name: 'type-matchup.png', viewport: DESKTOP, tab: 'Type Matchup' },
-  { name: 'speed-tiers.png', viewport: DESKTOP, tab: 'Speed Tiers' },
-  { name: 'teams-mobile.png', viewport: PHONE, tab: null, mobile: true },
+  { name: 'teams.png', viewport: WIDE, tab: null, fitHeight: true, ready: waitForMoveColors },
+  { name: 'type-matchup.png', viewport: DESKTOP, tab: 'Type Matchup', ready: waitForTypeMatchup },
+  { name: 'speed-tiers.png', viewport: DESKTOP, tab: 'Speed Tiers', ready: waitForSpeedTiers },
+  {
+    name: 'teams-mobile.png',
+    viewport: PHONE,
+    tab: null,
+    mobile: true,
+    ready: waitForMobileTeams,
+  },
 ];
 
 /**
@@ -91,7 +100,7 @@ async function capture(browser, shot) {
   await page.waitForLoadState('networkidle');
   await page.evaluate(() => document.fonts.ready);
   if (shot.fitHeight) await fitViewportToContent(page, shot.viewport.width);
-  if (!shot.mobile && !shot.tab) await waitForMoveColors(page);
+  await shot.ready(page);
   await page.screenshot({ path: path.join(OUT_DIR, shot.name) });
   console.log(`wrote docs/media/${shot.name}`);
   await context.close();
